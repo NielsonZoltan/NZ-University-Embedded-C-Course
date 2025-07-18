@@ -1,0 +1,38 @@
+/* Annotated STM32L412KBUx_FLASH.ld */
+
+MEMORY
+{
+  FLASH (rx)    : ORIGIN = 0x08000000, LENGTH = 128K
+  RAM   (xrw)   : ORIGIN = 0x20000000, LENGTH = 40K
+}
+
+/* .text: Code section */
+.text :
+{
+  KEEP(*(.isr_vector))
+  *(.text*)
+  *(.rodata*)
+} >FLASH
+
+/* .data: Initialized data copied from FLASH to RAM */
+.data : 
+{
+  _sdata = .;
+  *(.data*)
+  _edata = .;
+} >RAM AT> FLASH
+
+/* .bss: Zero-initialized data */
+.bss :
+{
+  _sbss = .;
+  *(.bss*)
+  *(COMMON)
+  _ebss = .;
+} >RAM
+
+/* custom section */
+.my_section :
+{
+  KEEP(*(.my_section))
+} >RAM
