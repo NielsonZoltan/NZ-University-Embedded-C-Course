@@ -14,13 +14,16 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 
 ## 📚 Weekly Breakdown
 
-| Week | Topic                             |
-|------|-----------------------------------|
-| 1    | C Basics, Memory, Bitwise Ops     |
-| 2    | GPIO, UART, CubeIDE Setup         |
-| 3    | Timers, Interrupts, HAL vs LL     |
-| 4    | SPI/I2C, Registers, CMSIS Layer   |
-| 5+   | To Be Announced                   |
+| Week | Topic                                   |
+|------|-----------------------------------------|
+| 1    | C Basics, Memory, Bitwise Ops           |
+| 2    | GPIO, UART, CubeIDE Setup               |
+| 3    | Timers, Interrupts, HAL vs LL           |
+| 4    | SPI/I2C, Registers, CMSIS Layer         |
+| 5    | ADC, PWM, Analog Peripherals            |
+| 6    | RTOS Introduction, FreeRTOS, Tasks      |
+| 7    | Low Power, Watchdog, Power Management   |
+| 8    | Project Structure, Debugging, Testing   |
 
 ---
 
