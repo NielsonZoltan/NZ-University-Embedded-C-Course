@@ -6,33 +6,63 @@ Welcome to Week 1 of the NZ Embedded C Course. This week focuses on building a s
 
 ## 🛠️ Environment Setup (Windows 11)
 
-### Option 1: MSYS2 + GCC
+### MSYS2 + GCC
 1. Download and install MSYS2: https://www.msys2.org
 2. Open MSYS2 terminal and run:
    ```sh
    pacman -Syu
+   ```
+   It will update and restart
+3. Open MSYS2 again and run:
+   ```sh
+   pacman -Syu
    pacman -S mingw-w64-x86_64-gcc
    ```
-3. Restart MSYS2 and use:
-   ```sh
-   gcc --version
-   ```
-
+   It will update a second time
+<!-- 
 ### Option 2: VS Code + C Extension
 - Install [VS Code](https://code.visualstudio.com/)
 - Add the **C/C++ Extension** from Microsoft
 - Create a folder and use `main.c` as entry point
 
----
+--- -->
 
-## ✅ Topics Covered
+<!-- ## ✅ Topics Covered
 
 - Basic C syntax (`main`, `printf`)
 - Data types, variables, scope
 - Pointers and arrays
 - Bitwise operations
 - Structs, enums, and typedef
-- Simulated I/O and delays
+- Simulated I/O and delays -->
+
+### Shell Commands
+
+These are commands you will use to navigate and edit files using the MSYS2 shell. 
+
+**Navigation and File Management:**
+- `ls` — List files and directories in the current directory
+- `cd <directory>` — Change to another directory
+- `pwd` — Print the current working directory
+- `cp <source> <destination>` — Copy files or directories
+- `mv <source> <destination>` — Move or rename files or directories
+- `rm <file>` — Remove (delete) a file
+- `rm -r <directory>` — Remove a directory and its contents
+- `touch <file>` — Create an empty file or update its timestamp
+- `mkdir <directory>` — Create a new directory
+
+**Viewing and Editing Files:**
+- `cat <file>` — Display the contents of a file
+- `nano <file>` — Edit a file using the nano text editor
+
+**Compiling:**
+- `gcc <file>.c -o <file>.exe` — Compiles your .c file into a .exe file
+- `./<file>.exe` — Runs the .exe file
+
+### Compiling and Running Code
+
+1. Open MSYS2 MINGW64 terminal
+2. Use the commands above to create a .c file, add day 1 code, compile, and run the code
 
 ---
 
