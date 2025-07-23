@@ -139,7 +139,7 @@ int main() {
     }
 }
 ```
-
+<!-- 
 ---
 
 ## 💾 Git Instructions
@@ -151,7 +151,7 @@ git add .
 git commit -m "Initial commit for week 1"
 git remote add origin git@github.com:YOUR_USERNAME/NZ-University-Embedded-C-Course.git
 git push -u origin main
-```
+``` -->
 
 ---
 
