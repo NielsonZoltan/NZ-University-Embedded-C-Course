@@ -48,11 +48,11 @@ These are commands you will use to navigate and edit files using the MSYS2 shell
 - `mv <source> <destination>` — Move or rename files or directories
 - `rm <file>` — Remove (delete) a file
 - `rm -r <directory>` — Remove a directory and its contents
-- `touch <file>` — Create an empty file or update its timestamp
 - `mkdir <directory>` — Create a new directory
 
 **Viewing and Editing Files:**
 - `cat <file>` — Display the contents of a file
+- `touch <file>` — Create an empty file or update its timestamp
 - `nano <file>` — Edit a file using the nano text editor
 
 **Compiling:**
