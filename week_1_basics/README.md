@@ -46,13 +46,13 @@ These are commands you will use to navigate and edit files using the MSYS2 shell
 - `pwd` — Print the current working directory
 - `cp <source> <destination>` — Copy files or directories
 - `mv <source> <destination>` — Move or rename files or directories
-- `rm <file>` — Remove (delete) a file
-- `rm -r <directory>` — Remove a directory and its contents
-- `mkdir <directory>` — Create a new directory
 
 **Viewing and Editing Files:**
 - `cat <file>` — Display the contents of a file
 - `touch <file>` — Create an empty file or update its timestamp
+- `mkdir <directory>` — Create a new directory
+- `rm <file>` — Remove (delete) a file
+- `rm -r <directory>` — Remove a directory and its contents
 - `nano <file>` — Edit a file using the nano text editor
 
 **Compiling:**
@@ -62,13 +62,25 @@ These are commands you will use to navigate and edit files using the MSYS2 shell
 ### Compiling and Running Code
 
 1. Open MSYS2 MINGW64 terminal
-2. Use the commands above to create a .c file, add day 1 code, compile, and run the code
+2. Use the commands above to create a .c file, add the code below, compile, and run the code
+
+### Test Code
+
+```c
+#include <stdio.h>
+
+int main()
+{
+        printf("Hello from MSYS2!\n");
+        return 0;
+}
+```
 
 ---
 
 ## 💡 Daily Progress
 
-### Day 1: Hello, World!
+### Day 1: Simple Counter
 ```c
 #include <stdio.h>
 
