@@ -89,6 +89,13 @@ void update_state() {
     counter++;
     printf("Counter: %d\n", counter);
 }
+
+int main()
+{
+        update_state();
+        update_state();
+        return 0;
+}
 ```
 
 ### Day 3: Pointers and Arrays
