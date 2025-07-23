@@ -94,6 +94,8 @@ int main() {
 
 ### Day 2: Variables and Memory
 ```c
+#include <stdio.h>
+
 volatile int button_state = 0;
 
 void update_state() {
@@ -112,6 +114,8 @@ int main()
 
 ### Day 3: Pointers and Arrays
 ```c
+#include <stdio.h>
+
 int nums[5] = {1, 2, 3, 4, 5};
 int *ptr = nums;
 
