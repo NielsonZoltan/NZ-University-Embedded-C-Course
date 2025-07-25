@@ -9,10 +9,10 @@ Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM
 ### STM32CubeIDE
 - Open STM32CubeIDE.
 - Create a new STM32 project:
-  - Board Selector: `NUCLEO-L412KB`
+  - Board Selector: `NUCLEO-L011K4`
   - Name: `week2_gpio_uart`
 - Generate code using the `.ioc` GUI:
-  - Enable an LED pin (e.g., `PA5`) as GPIO_Output
+  - Enable an LED pin (e.g., `PB3`) as GPIO_Output
   - Enable USART2 in Async mode (TX only for now)
 
 ---
@@ -28,9 +28,17 @@ Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM
 
 ---
 
+## Tips and Tricks
+- Your code goes in the `main.c` file
+- If you don't put your code within the `/* USER CODE BEGIN */` and `/* USER CODE END */` they will get deleted the next time you generate code
+- The function `HAL_GPIO_TogglePin()` Takes these arguments: `GPIOx` and `GPIO_PIN_x` Here's an example `HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_1);`
+
+---
+
 ## 💡 Tasks
 
-### Task 1: Blink LED on PA5
+### Task 1: Blink LED on PB3
+- In the `while` loop
 - Use HAL function `HAL_GPIO_TogglePin()`
 - Create a delay using `HAL_Delay(500)`
 
