@@ -125,23 +125,23 @@ for (int i = 0; i < 5; i++) {
 ```
 
 ### Day 4: Bitwise Operations
+Take a look at the code below and the code in the `bitwise_helpers.c` file. This is an example of 
 ```c
 #include <stdio.h>
 #include <stdint.h>
 #define LED_PIN 3
 
+// Sets the specified bit in the byte pointed to by ptr
 void set_bit(uint8_t *reg, uint8_t bit) {
-    *reg |= (1 << bit);
+    *reg |= (1 << bit); // Use bitwise OR to set the bit
 }
 
 int main() {
-    uint8_t reg = 0;
+    uint8_t reg = 0; // Initialize an 8-bit register to 0
 
+    // Set the bit at position LED_PIN (which is 3) in 'reg'
     set_bit(&reg, LED_PIN);
     printf("After set_bit: 0x%02X\n", reg);
-
-    // Additional operations can be added here as needed
-    // For example, clear_bit and toggle_bit can be called similarly
 
     return 0;
 }
