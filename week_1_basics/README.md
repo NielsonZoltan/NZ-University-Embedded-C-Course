@@ -125,7 +125,7 @@ for (int i = 0; i < 5; i++) {
 ```
 
 ### Day 4: Bitwise Operations
-Take a look at the code below and the code in the `bitwise_helpers.c` file. This is an example of 
+Take a look at the code below and the code in the `bitwise_helpers.c` file.
 ```c
 #include <stdio.h>
 #include <stdint.h>
