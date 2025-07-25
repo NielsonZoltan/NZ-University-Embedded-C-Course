@@ -231,7 +231,7 @@ git push -u origin main
 ``` -->
 
 ---
-
+<!-- 
 ## 🧪 Directory Structure
 
 ```plaintext
@@ -242,4 +242,4 @@ week1_basics/
     ├── pointers_array.c
     ├── gpio_simulation.c
     └── bitwise_helpers.c
-```
+``` -->
