@@ -116,12 +116,19 @@ int main()
 ```c
 #include <stdio.h>
 
-int nums[5] = {1, 2, 3, 4, 5};
-int *ptr = nums;
+int main() {
+    int nums[5] = {1, 2, 3, 4, 5}; // Declare and initialize an array of 5 integers
+    int *ptr = nums; // Pointer to the first element of the array
 
-for (int i = 0; i < 5; i++) {
-    printf("%d ", *(ptr + i));
+    // Loop through the array using pointer arithmetic
+    for (int i = 0; i < 5; i++) {
+        // Access array elements using pointer notation
+        printf("Value at index %d is %d\n", i, *(ptr + i));
+    }
+
+    return 0; // Indicate successful program termination
 }
+
 ```
 
 ### Day 4: Bitwise Operations
@@ -149,13 +156,36 @@ int main() {
 
 ### Day 5: Structs and Enums
 ```c
+#include <stdio.h>
+
+// Define a struct to hold pin configuration data
 typedef struct {
-    int pin;
-    int mode; // 0 = input, 1 = output
+    int pin;   // Pin number
+    int mode;  // Pin mode: 0 = input, 1 = output
 } PinConfig;
 
+// Function to configure a pin based on the PinConfig struct
 void configure_pin(PinConfig cfg) {
-    printf("Pin %d set to mode %d\n", cfg.pin, cfg.mode);
+    if (cfg.mode == 0)
+        printf("Pin %d set to INPUT mode\n", cfg.pin);
+    else if (cfg.mode == 1)
+        printf("Pin %d set to OUTPUT mode\n", cfg.pin);
+    else
+        printf("Pin %d set to UNKNOWN mode (%d)\n", cfg.pin, cfg.mode);
+}
+
+int main() {
+    // Create a PinConfig for an LED on pin 13 set as output
+    PinConfig led = { .pin = 13, .mode = 1 };   // output
+    // Create a PinConfig for a button on pin 2 set as input
+    PinConfig button = { .pin = 2, .mode = 0 }; // input
+
+    // Configure the LED pin
+    configure_pin(led);
+    // Configure the button pin
+    configure_pin(button);
+
+    return 0; // Indicate successful program termination
 }
 ```
 
