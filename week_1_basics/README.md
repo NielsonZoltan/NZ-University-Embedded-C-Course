@@ -85,10 +85,12 @@ int main()
 #include <stdio.h>
 
 int main() {
+    // Loop from 0 to 9
     for (int i = 0; i < 10; i++) {
+        // Print the current value of the counter
         printf("Counter: %d\n", i);
     }
-    return 0;
+    return 0; // Indicate successful program termination
 }
 ```
 
@@ -96,19 +98,21 @@ int main() {
 ```c
 #include <stdio.h>
 
+// Declare a global volatile variable to simulate a hardware state
 volatile int button_state = 0;
 
+// Function to update and print a static counter variable
 void update_state() {
-    static int counter = 0;
-    counter++;
-    printf("Counter: %d\n", counter);
+    static int counter = 0; // Static variable retains its value between calls
+    counter++; // Increment the counter
+    printf("Counter: %d\n", counter); // Print the current value
 }
 
 int main()
 {
-        update_state();
-        update_state();
-        return 0;
+        update_state(); // Call the function (counter becomes 1)
+        update_state(); // Call the function again (counter becomes 2)
+        return 0; // Indicate successful program termination
 }
 ```
 
@@ -191,18 +195,24 @@ int main() {
 
 ### Day 6: Software Blinky Simulation
 ```c
-#define LED_PIN 2
+#include <stdio.h>
+#include <stdint.h>
 
+#define LED_PIN 2 // Define which pin the LED is connected to
+
+// Simple delay function to simulate time passing (not accurate timing)
 void delay() {
-    for (volatile int i = 0; i < 100000; i++);
+    for (volatile int i = 0; i < 100000000; i++); // Busy-wait loop
 }
 
 int main() {
-    uint8_t GPIO_ODR = 0;
-    while (1) {
-        GPIO_ODR ^= (1 << LED_PIN);
+    uint8_t GPIO_ODR = 0; // Simulate an 8-bit Output Data Register for GPIO
+    // Loop 10 times to toggle the LED so it's not an infinite loop
+    for (volatile int i = 0; i < 10; i++) {
+        GPIO_ODR ^= (1 << LED_PIN); // Toggle the LED pin using XOR
+        // Print the current state of the LED (0 = off, 1 = on)
         printf("LED: %d\n", (GPIO_ODR >> LED_PIN) & 1);
-        delay();
+        delay(); // Wait before toggling again
     }
 }
 ```
