@@ -4,41 +4,116 @@ Welcome to Week 1 of the NZ Embedded C Course. This week focuses on building a s
 
 ---
 
+# Setting Up VS Code and C (Windows Only)
+
+## Download and Install Prerequisites
+
+1. **Download and install [Visual Studio Code](https://code.visualstudio.com/).**
+   - During installation, check the box that says **"Add to PATH"**.
+   - If you missed this, open VS Code, press `Ctrl+Shift+P`, type `shell command`, and select **"Shell Command: Install 'code' command in PATH"**.  
+   - This lets you launch VS Code from any terminal with `code .`.
+
+2. **Download and install [MSYS2](https://www.msys2.org/).**
+   - After installation, open **MSYS2 UCRT64** from the Start menu (`C:\msys64\ucrt64.exe`).
+   - The terminal prompt should say `UCRT64` in magenta, not `MSYS`.
+
+---
+
+## Install Extensions and Tools
+
+1. Open VS Code.
+2. Open the Extensions panel (`Ctrl+Shift+X`).
+3. Install the following extensions:
+   - **C/C++** (by Microsoft, for IntelliSense and debugging)
+   - **CMake Tools**
+   - (Optional) **Bookmarks** (by Alessandro Fragnani)
+
+---
+
+## Configure MSYS2 and Toolchain
+
+1. In the **MSYS2 UCRT64** terminal, update MSYS2:
+   ```sh
+   pacman -Syuu
+   ```
+   - If the terminal closes during the update, restart and repeat the command until finished.
+   - Regularly update your installation.
+
+2. Install the toolchain (compiler and tools):
+   ```sh
+   pacman -S mingw-w64-ucrt-x86_64-toolchain
+   ```
+
+3. Install libraries/tools as needed. To search:
+   ```sh
+   pacman -Ss <package_name>
+   ```
+   Example:
+   ```sh
+   pacman -Ss gsl
+   ```
+   To install:
+   ```sh
+   pacman -S mingw-w64-ucrt-x86_64-gsl
+   ```
+   - Always use packages with the prefix `mingw-w64-ucrt-x86_64-` for compilers and libraries.
+
+4. Verify the compiler:
+   ```sh
+   gcc --version
+   ```
+
+5. Add `C:\msys64\ucrt64\bin` to your Windows PATH.
+   - Go to System Properties → Environment Variables → Edit the `Path` variable under your user or system variables, and add the path.
+
+6. Restart VS Code.
+
+---
+
+## Project Setup
+
+1. In the **MSYS2 UCRT64** terminal, create a workspace directory:
+   ```sh
+   mkdir week1
+   cd week1
+   ```
+2. Then create a project directory:
+   ```sh
+   mkdir day1
+   cd day1
+   ```
+3. Start VS Code in this directory:
+   ```sh
+   code .
+   ```
+4. Create a new `.c` file in VS Code.
+- In VS Code, click the "New File" icon or use `Ctrl+N`, then save as `main.c`.
+    - You will use the examples below in the [Daily Progress](#daily-progress) section to copy/paste into your editor for compilation and learning.
+
+---
+
+## Debugging and Build Tasks
+- Open the Command Palette with `Ctrl+Shift+P` or press `F5`.
+- Type and select **C/C++: Select a C/C++ Compiler**.
+- Choose the GCC compiler from the list (e.g., `gcc.exe` from MSYS2).
+- This will create a `.vscode` folder with `tasks.json`.
+- Add your source files and configure your build tasks as needed.
+- To configure `tasks.json` for building C files, see the [VS Code C/C++ documentation](https://code.visualstudio.com/docs/cpp/config-mingw).
+
+---
+
+## Debugging
+
+- Press `F5` and select **C++ (GDB/LLDB)**.
+- Click to the left of the line number to set a breakpoint, then press `F5` to start debugging.
+
+---
+
 ## 🛠️ Environment Setup (Windows 11)
-
-### MSYS2 + GCC
-1. Download and install MSYS2: https://www.msys2.org
-2. Open MSYS2 terminal and run:
-   ```sh
-   pacman -Syu
-   ```
-   It will update and restart
-3. Open MSYS2 again and run:
-   ```sh
-   pacman -Syu
-   pacman -S mingw-w64-x86_64-gcc
-   ```
-   It will update a second time
-<!-- 
-### Option 2: VS Code + C Extension
-- Install [VS Code](https://code.visualstudio.com/)
-- Add the **C/C++ Extension** from Microsoft
-- Create a folder and use `main.c` as entry point
-
---- -->
-
-<!-- ## ✅ Topics Covered
-
-- Basic C syntax (`main`, `printf`)
-- Data types, variables, scope
-- Pointers and arrays
-- Bitwise operations
-- Structs, enums, and typedef
-- Simulated I/O and delays -->
 
 ### Shell Commands
 
-These are commands you will use to navigate and edit files using the MSYS2 shell. 
+These are commands you will use to navigate and edit files using the **MSYS2 UCRT64** shell.
 
 **Navigation and File Management:**
 - `ls` — List files and directories in the current directory
@@ -61,8 +136,8 @@ These are commands you will use to navigate and edit files using the MSYS2 shell
 
 ### Compiling and Running Code
 
-1. Open MSYS2 MINGW64 terminal
-2. Use the commands above to create a .c file, add the code below, compile, and run the code
+1. Open the **MSYS2 UCRT64** terminal.
+2. Use the commands above to create a .c file, add the code below, compile, and run the code.
 
 ### Test Code
 
@@ -98,9 +173,6 @@ int main() {
 ```c
 #include <stdio.h>
 
-// Declare a global volatile variable to simulate a hardware state
-volatile int button_state = 0;
-
 // Function to update and print a static counter variable
 void update_state() {
     static int counter = 0; // Static variable retains its value between calls
@@ -110,9 +182,9 @@ void update_state() {
 
 int main()
 {
-        update_state(); // Call the function (counter becomes 1)
-        update_state(); // Call the function again (counter becomes 2)
-        return 0; // Indicate successful program termination
+    update_state(); // Call the function (counter becomes 1)
+    update_state(); // Call the function again (counter becomes 2)
+    return 0; // Indicate successful program termination
 }
 ```
 
@@ -216,23 +288,16 @@ int main() {
     }
 }
 ```
-<!-- 
----
 
 ## 💾 Git Instructions
-
 ```bash
-cd students/YOUR_NAME/week1
-git init
 git add .
-git commit -m "Initial commit for week 1"
+git commit -m "<commit_message>"
 git remote add origin git@github.com:YOUR_USERNAME/NZ-University-Embedded-C-Course.git
 git push -u origin main
-``` -->
+```
 
----
-<!-- 
-## 🧪 Directory Structure
+## Directory Structure
 
 ```plaintext
 week1_basics/
@@ -242,4 +307,9 @@ week1_basics/
     ├── pointers_array.c
     ├── gpio_simulation.c
     └── bitwise_helpers.c
-``` -->
+└── students/
+    └── <your_name>/ <-- Your work goes in here
+        ├── hello_world.c
+        ├── pointers_array.c
+        ├── gpio_simulation.c
+        └── bitwise_helpers.c
