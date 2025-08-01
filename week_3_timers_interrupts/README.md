@@ -17,7 +17,8 @@ Welcome to Week 3 of the NZ Embedded C Course. This week is focused on understan
 ## 🛠️ Tasks
 
 ### Task 1: Use TIM2 to Blink an LED via Interrupt
-- Configure TIM2 for periodic update interrupt (1 Hz)
+- Configure TIM2 for periodic update interrupt (1 Hz) by setting the clock source as the internal clock.
+- Set the Prescaler to 31999 and the counter period to 999 (if you are running the timer at 32 MHz)
 - Implement `HAL_TIM_PeriodElapsedCallback()`
 - Toggle LED in the ISR
 
@@ -39,7 +40,7 @@ Welcome to Week 3 of the NZ Embedded C Course. This week is focused on understan
 - LL examples: `LL_GPIO_SetOutputPin()`, `LL_TIM_EnableCounter()`
 
 ---
-
+<!-- 
 ## 💾 Git Instructions
 
 ```bash
@@ -60,6 +61,6 @@ week3_timers_interrupts/
     ├── tim2_led_irq.c
     ├── button_capture_timer.c
     └── led_toggle_ll.c
-```
+``` -->
 
 > These examples show how to use TIM2 interrupts, external interrupts, and Low Layer drivers. Use these as scaffolding to build your own tests and understanding.
