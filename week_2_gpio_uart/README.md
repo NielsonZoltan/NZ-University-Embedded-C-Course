@@ -31,7 +31,7 @@ Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM
 ## Tips and Tricks
 - Your code goes in the `main.c` file
 - If you don't put your code within the `/* USER CODE BEGIN */` and `/* USER CODE END */` they will get deleted the next time you generate code
-- The function `HAL_GPIO_TogglePin()` Takes these arguments: `GPIOx` and `GPIO_PIN_x` Here's an example `HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_1);`
+- The function `HAL_GPIO_TogglePin()` Takes these arguments: `GPIOx` and `GPIO_PIN_x`. Here's an example `HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_1);`
 
 ---
 
@@ -43,7 +43,8 @@ Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM
 - Create a delay using `HAL_Delay(500)`
 
 ### Task 2: Toggle LED on Button Press
-- Configure button pin (e.g., `PA12`) as input with external interrupt
+- Configure button pin (e.g., `PA12`) as GPIO_EXTI with falling edge detection and set it to pull-up
+- Enable the EXI line interupt for your pin in NVIC settings
 - Implement `HAL_GPIO_EXTI_Callback()` in `stm32l4xx_it.c`
 
 ### Task 3: Send UART Text
@@ -51,7 +52,7 @@ Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM
 - Use `HAL_UART_Transmit()` to send a message every second
 
 ---
-
+<!-- 
 ## 💾 Git Instructions
 
 ```bash
@@ -74,6 +75,6 @@ week2_gpio_uart/
     └── uart_printf.c
 ```
 
-> Use these starter files as reference implementations. Copy them into your own project and modify as needed.
+> Use these starter files as reference implementations. Copy them into your own project and modify as needed. -->
 
 Happy blinking and typing over serial!
