@@ -48,7 +48,7 @@ Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM
 - Implement `HAL_GPIO_EXTI_Callback()` in `stm32l4xx_it.c`
 
 ### Task 3: Send UART Text
-- Retarget `printf()` to UART
+- Set the message with `char msg[] = ""`
 - Use `HAL_UART_Transmit()` to send a message every second
 
 ---
