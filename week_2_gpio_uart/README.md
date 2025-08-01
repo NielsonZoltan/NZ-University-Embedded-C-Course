@@ -43,7 +43,7 @@ Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM
 - Create a delay using `HAL_Delay(500)`
 
 ### Task 2: Toggle LED on Button Press
-- Configure button pin (e.g., `PC13`) as input with external interrupt
+- Configure button pin (e.g., `PA12`) as input with external interrupt
 - Implement `HAL_GPIO_EXTI_Callback()` in `stm32l4xx_it.c`
 
 ### Task 3: Send UART Text
