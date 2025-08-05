@@ -18,12 +18,13 @@ Welcome to Week 3 of the NZ Embedded C Course. This week is focused on understan
 
 ### Task 1: Use TIM2 to Blink an LED via Interrupt
 - Configure TIM2 for periodic update interrupt (1 Hz) by setting the clock source as the internal clock.
-- Set the Prescaler to 31999 and the counter period to 999 (if you are running the timer at 32 MHz)
+- Set the Prescaler to 31999 (if you are running the timer at 32 MHz) and the counter period to 999 
 - Implement `HAL_TIM_PeriodElapsedCallback()`
 - Toggle LED in the ISR
 
 ### Task 2: Use External Interrupt and Timestamp via TIM
 - Configure EXTI on `PC13` (user button)
+- Set your timer Prescaler to 31999 (if you are running the timer at 32 MHz) and your counter period to 9999
 - On button press, read timer value and print it via UART
 - Reset timer after each press
 
