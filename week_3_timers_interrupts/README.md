@@ -23,13 +23,14 @@ Welcome to Week 3 of the NZ Embedded C Course. This week is focused on understan
 - Toggle LED in the ISR
 
 ### Task 2: Use External Interrupt and Timestamp via TIM
-- Configure EXTI on `PC13` (user button)
+- Configure EXTI on `PA12` (or wherever you connect your button)
 - Set your timer Prescaler to 31999 (if you are running the timer at 32 MHz) and your counter period to 9999
 - On button press, read timer value and print it via UART
 - Reset timer after each press
 
 ### Task 3: Rewrite LED toggle using LL APIs
-- Use LL drivers to configure GPIO and timer
+- In your .ioc file goto Project Manager > Advanced Settings and select LL for GPIO
+- Setup a blinking LED using LL drivers
 - Compare setup time/code complexity vs HAL
 
 ---
