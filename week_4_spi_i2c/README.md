@@ -17,7 +17,7 @@ Welcome to Week 4 of the NZ Embedded C Course. This week covers two key serial c
 ## 🛠️ Tasks
 
 ### Task 1: SPI Loopback or External Echo
-- Configure SPI1 as Master
+- Configure SPI1 as Full-Duplex Master
 - Connect MISO to MOSI for loopback (or use second STM32)
 - Send byte and verify response
 - Use `HAL_SPI_TransmitReceive()`
@@ -44,7 +44,7 @@ Welcome to Week 4 of the NZ Embedded C Course. This week covers two key serial c
 
 ---
 
-## 💾 Git Instructions
+<!-- ## 💾 Git Instructions
 
 ```bash
 cd students/YOUR_NAME/week4
@@ -64,6 +64,6 @@ week4_spi_i2c/
     ├── spi_loopback.c
     ├── i2c_scanner.c
     └── spi_interrupt.c
-```
+``` -->
 
 > These starter examples will help you understand data transfer and protocol-level behavior. Use them with physical wiring or loopback headers.
