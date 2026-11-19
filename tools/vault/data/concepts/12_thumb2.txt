@@ -1,0 +1,88 @@
+@ 12 Thumb-2 Instruction Set | thumb2
+> The instructions a Cortex-M4 executes. You rarely write assembly, but reading disassembly is how you find out what the compiler really did.
+# Data movement
+MOV (Thumb) | Copy a register or an immediate into a register. | MVN (Thumb); MOVW and MOVT (Thumb)
+MVN (Thumb) | Move the bitwise NOT of a value. | MOV (Thumb)
+MOVW and MOVT (Thumb) | Load the low 16 bits (MOVW) and high 16 bits (MOVT) of a 32-bit constant. | MOV (Thumb)
+MRS (Thumb) | Read a special register (PRIMASK, CONTROL, PSP) into a general register. | Special Registers; MSR (Thumb)
+MSR (Thumb) | Write a general register into a special register. | Special Registers; MRS (Thumb)
+# Load and store
+LDR (Thumb) | Load a 32-bit word from memory into a register. | STR (Thumb); Load-Store Architecture
+STR (Thumb) | Store a 32-bit word from a register to memory. | LDR (Thumb)
+LDRB and STRB (Thumb) | Load or store a byte. | LDR (Thumb)
+LDRH and STRH (Thumb) | Load or store a halfword (16 bits). | LDR (Thumb)
+LDRSB and LDRSH (Thumb) | Load a byte or halfword and sign-extend it. | Sign Extension
+LDRD and STRD (Thumb) | Load or store two words at once. | LDR (Thumb)
+LDM and STM (Thumb) | Load or store several registers in one instruction. | PUSH and POP (Thumb)
+PUSH and POP (Thumb) | Save registers onto the stack and restore them, e.g. at function entry and exit. | Stack Frame
+LDR Literal Pool (Thumb) | LDR Rn, =value loads a constant the assembler places in a nearby literal pool. | LDR (Thumb)
+LDREX and STREX (Thumb) | Exclusive load and store, used to build lock-free atomic read-modify-write. | Atomic Operation; CLREX (Thumb)
+CLREX (Thumb) | Clear the exclusive monitor, cancelling a pending LDREX. | LDREX and STREX (Thumb)
+# Arithmetic
+ADD (Thumb) | Add two values. | ADC (Thumb); SUB (Thumb)
+ADC (Thumb) | Add with carry, for multi-word additions. | Carry
+SUB (Thumb) | Subtract. | SBC (Thumb)
+SBC (Thumb) | Subtract with carry (borrow). | Borrow
+RSB (Thumb) | Reverse subtract: operand minus register, often used to negate. | SUB (Thumb)
+MUL (Thumb) | Multiply, keeping the low 32 bits. | MLA and MLS (Thumb)
+MLA and MLS (Thumb) | Multiply-accumulate and multiply-subtract. | MUL (Thumb)
+UMULL and SMULL (Thumb) | 32 × 32 multiply giving a 64-bit result (unsigned / signed). | MUL (Thumb)
+UMLAL and SMLAL (Thumb) | 64-bit multiply-accumulate. | UMULL and SMULL (Thumb)
+SDIV and UDIV (Thumb) | Hardware signed and unsigned divide (2-12 cycles on Cortex-M4). Divide by zero gives 0 unless trapping is enabled. | Integer Division; UsageFault
+CMP (Thumb) | Compare: subtract and set the flags, discarding the result. | Condition Flags; CMN (Thumb)
+CMN (Thumb) | Compare negative: add and set the flags. | CMP (Thumb)
+TST (Thumb) | Test bits: AND and set the flags, discarding the result. | Test a Bit; TEQ (Thumb)
+TEQ (Thumb) | Test equivalence: XOR and set the flags. | TST (Thumb)
+SSAT and USAT (Thumb) | Saturate a value to a signed or unsigned bit range. | Saturating Instructions
+QADD and QSUB (Thumb) | Saturating add and subtract. | Saturation Arithmetic
+# Logic and shifts
+AND (Thumb) | Bitwise AND. | Bitwise AND; BIC (Thumb)
+ORR (Thumb) | Bitwise OR. | Bitwise OR
+EOR (Thumb) | Bitwise exclusive OR. | Bitwise XOR
+BIC (Thumb) | Bit clear: AND with the complement of a mask. | Clear a Bit
+ORN (Thumb) | OR with the complement of a value. | ORR (Thumb)
+LSL (Thumb) | Logical shift left. | Shift Left
+LSR (Thumb) | Logical shift right. | Logical Shift Right
+ASR (Thumb) | Arithmetic shift right. | Arithmetic Shift Right
+ROR (Thumb) | Rotate right. | Rotate
+RRX (Thumb) | Rotate right by one through the carry flag. | ROR (Thumb)
+# Bit fields and bytes
+BFI (Thumb) | Bit field insert: copy bits from one register into a field of another. | Register Field Access
+BFC (Thumb) | Bit field clear: zero a field. | Clear a Bit
+UBFX and SBFX (Thumb) | Extract a bit field, zero- or sign-extended. | Register Field Access
+CLZ (Thumb) | Count leading zeros. | Leading Zero Count
+RBIT (Thumb) | Reverse the bit order of a word. | Bit Reversal
+REV (Thumb) | Reverse the byte order of a word (endianness swap). | Byte Swap
+REV16 and REVSH (Thumb) | Reverse bytes within each halfword / within a signed halfword. | Byte Swap
+UXTB and UXTH (Thumb) | Zero-extend a byte or halfword. | Zero Extension
+SXTB and SXTH (Thumb) | Sign-extend a byte or halfword. | Sign Extension
+# Branches
+B (Thumb) | Branch (jump), optionally on a condition like BEQ or BNE. | Conditional Branch
+Conditional Branch | A branch taken only if the flags match a condition: EQ, NE, GT, LT, HS, LO and so on. | Condition Flags; B (Thumb)
+BL (Thumb) | Branch with link: call a function, saving the return address in LR. | Link Register; BX (Thumb)
+BX (Thumb) | Branch to an address in a register; BX LR returns from a function. | Thumb Bit
+BLX (Thumb) | Call a function whose address is in a register (function pointer call). | Function Pointer
+CBZ and CBNZ (Thumb) | Compare with zero and branch, in one instruction. | Conditional Branch
+IT Block (Thumb) | If-then: makes up to four following instructions conditional. | Conditional Branch
+TBB and TBH (Thumb) | Table branch: the compiler's jump table for switch statements. | Switch Statement
+# System
+NOP (Thumb) | No operation: does nothing for a cycle. | Delay Loop
+WFI (Thumb) | Wait for interrupt: sleep until an interrupt arrives. | Sleep Instructions; Sleep Mode
+WFE (Thumb) | Wait for event: sleep until an event or interrupt. | SEV (Thumb)
+SEV (Thumb) | Send event, waking cores waiting in WFE. | WFE (Thumb)
+SVC (Thumb) | Supervisor call: triggers the SVCall exception. | SVCall
+BKPT (Thumb) | Breakpoint: halts the core if a debugger is attached, otherwise faults. | Software Breakpoint
+CPSID and CPSIE (Thumb) | Disable and enable interrupts by setting or clearing PRIMASK. | PRIMASK; Critical Section
+DMB (Thumb) | Data memory barrier: memory accesses before it complete before those after. | Memory Barrier
+DSB (Thumb) | Data synchronisation barrier: wait until all memory accesses finish. | Memory Barrier
+ISB (Thumb) | Instruction synchronisation barrier: flush the pipeline so changed settings take effect. | Memory Barrier
+Memory Barrier | An instruction that enforces ordering of memory accesses or pipeline effects. | DMB (Thumb); DSB (Thumb); ISB (Thumb)
+# FPU instructions
+VADD and VSUB (Thumb) | Floating-point add and subtract. | Floating-Point Unit
+VMUL and VDIV (Thumb) | Floating-point multiply and divide (VDIV takes 14 cycles). | Floating-Point Unit
+VFMA (Thumb) | Fused multiply-accumulate in floating point. | Floating-Point Unit
+VSQRT (Thumb) | Floating-point square root. | Floating-Point Unit
+VLDR and VSTR (Thumb) | Load and store a floating-point register. | Floating-Point Unit
+VMOV (Thumb) | Move between floating-point and general registers. | Floating-Point Unit
+VCVT (Thumb) | Convert between integer, fixed-point and float. | Fixed-Point Arithmetic
+VPUSH and VPOP (Thumb) | Save and restore floating-point registers on the stack. | Lazy Stacking

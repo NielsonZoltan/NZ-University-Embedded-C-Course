@@ -1,0 +1,33 @@
+---
+tags: [reference, bitfield, stm32l412, tim]
+status: stub
+gen: 54a9a22ef640
+---
+# TIM2_SMCR.MSM
+
+**Master/Slave mode**
+
+| | |
+|---|---|
+| Register | [[TIM2_SMCR]] |
+| Bits | `[7]` (1 bit) |
+| Access | read-write |
+| Reset value | `0` (`0x0`) |
+| CMSIS macros | `TIM_SMCR_MSM`, `TIM_SMCR_MSM_Msk`, `TIM_SMCR_MSM_Pos` |
+
+## In C
+```c
+TIM2->SMCR |= TIM_SMCR_MSM;    // set
+TIM2->SMCR &= ~TIM_SMCR_MSM;   // clear
+if (TIM2->SMCR & TIM_SMCR_MSM) { }  // test
+```
+
+## Related
+- [[TIM2_SMCR]]
+
+## My notes
+
+
+## Sources
+- `STM32L412.svd` (STM32CubeIDE device database); RM0394 (STM32L41xxx/42xxx/43xxx/44xxx/45xxx/46xxx reference manual)
+- CMSIS device header `stm32l412xx.h` (STMicroelectronics/cmsis_device_l4)

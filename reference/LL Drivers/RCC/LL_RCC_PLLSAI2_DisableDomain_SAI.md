@@ -1,0 +1,30 @@
+---
+tags: [reference, function, ll, module-rcc]
+status: stub
+gen: 4bf15b443e83
+---
+# LL_RCC_PLLSAI2_DisableDomain_SAI
+
+**Disable PLLSAI2 output mapped on SAI domain clock**
+
+```c
+void LL_RCC_PLLSAI2_DisableDomain_SAI(void);
+```
+
+## Returns
+None
+
+## Notes from ST
+- In order to save power, when of the PLLSAI2 is not used, should be 0
+
+## Registers it touches
+- `PLLSAI2CFGR` `PLLSAI2PEN`
+
+## Related
+- [[LL RCC Driver]]
+
+## My notes
+
+
+## Sources
+- ST `stm32l4xx-hal-driver` (github.com/STMicroelectronics/stm32l4xx-hal-driver), doxygen comments; UM1884 (STM32L4 HAL and LL drivers user manual); `stm32l4xx_ll_rcc.h`

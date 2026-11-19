@@ -1,0 +1,54 @@
+@ 24 Signal Processing and Control | dsp
+> Cleaning up sensor data and controlling things with feedback. Bridges into the motor control course.
+# Sampling
+Sampling | Measuring a signal at regular intervals. | Sample Rate; Aliasing
+Sample Rate | Samples per second. | Nyquist Frequency
+Nyquist Frequency | Half the sample rate: the highest frequency that can be represented. Sample at least twice the highest frequency (in practice 5-10×). | Aliasing; Sample Rate
+Aliasing | Frequencies above Nyquist folding down and appearing as false lower frequencies. | Anti-Aliasing Filter; Nyquist Frequency
+Signal-to-Noise Ratio {SNR} | How much stronger the signal is than the noise, in dB. | Decibel
+# Filters
+Digital Filter | Software that modifies a sampled signal, e.g. to remove noise. | FIR Filter; IIR Filter
+Moving Average Filter | The average of the last N samples. Simple and effective; N a power of 2 lets you divide by shifting. | Digital Filter; Ring Buffer
+Exponential Moving Average {EMA} | y += α(x - y): a one-line low-pass filter with no buffer. | IIR Filter; Low-Pass Filter
+Median Filter | The median of the last N samples. Removes spikes without smearing edges. | Digital Filter
+FIR Filter | Finite impulse response: output is a weighted sum of recent inputs. Always stable. | Digital Filter; Convolution
+IIR Filter | Infinite impulse response: uses past outputs as well as inputs. Efficient, but can be unstable. | Digital Filter; Biquad
+Biquad | A second-order IIR section; higher-order filters are built by cascading biquads. | IIR Filter
+Convolution | Sliding one sequence over another and summing products: how an FIR filter works. | FIR Filter
+Filter Group Delay | How much a filter delays a signal. Matters inside control loops. | Digital Filter
+Decimation | Reducing the sample rate after low-pass filtering. | Oversampling
+# Frequency domain
+Fourier Transform | Breaking a signal into its frequency components. | FFT
+FFT | Fast Fourier transform: an efficient algorithm to compute a signal's spectrum. | Fourier Transform; CMSIS-DSP
+Window Function | Tapering a block of samples (Hann, Hamming) before an FFT to reduce leakage. | FFT
+Spectrum | A plot of a signal's strength at each frequency. | FFT
+CMSIS-DSP | ARM's optimised DSP library for Cortex-M: filters, FFTs, matrices, fixed and floating point. | CMSIS; DSP Instructions
+# Control
+Control System | A system that drives an output toward a target. | Open-Loop Control; Closed-Loop Control
+Open-Loop Control | Acting without measuring the result. | Closed-Loop Control
+Closed-Loop Control {feedback control} | Measuring the output and correcting the input to reduce error. | PID Controller; Setpoint
+Setpoint | The target value a controller is trying to reach. | Error Signal
+Error Signal | Setpoint minus measured value. | Closed-Loop Control
+PID Controller | Output = Kp × error + Ki × integral of error + Kd × derivative of error. | Proportional Control; Integral Windup
+Proportional Control | Output proportional to the error. Alone it usually leaves a steady-state error. | PID Controller
+Integral Action | Accumulating error to remove steady-state error. | PID Controller; Integral Windup
+Derivative Action | Reacting to the rate of change of error, damping overshoot; sensitive to noise. | PID Controller
+Integral Windup | The integral growing huge while the output is saturated, causing big overshoot. Clamp it. | Anti-Windup
+Anti-Windup | Stopping or limiting the integral while the output is saturated. | Integral Windup
+PID Tuning | Choosing Kp, Ki and Kd, e.g. by Ziegler-Nichols or by hand. | PID Controller
+Control Loop Rate | How often the controller runs. Must be fast and steady relative to the system. | Periodic Interrupt; Jitter
+Overshoot | The output going past the setpoint before settling. | PID Tuning
+Settling Time | How long the output takes to stay within a band around the setpoint. | Overshoot
+Steady-State Error | The error left once the system has settled. | Integral Action
+Bang-Bang Control | Fully on or fully off, like a thermostat. Usually with hysteresis. | Hysteresis
+Feedforward | Adding a predicted output based on the setpoint, so feedback only corrects what's left. | PID Controller
+Kalman Filter | Optimally combining a model with noisy measurements to estimate a state. | Sensor Fusion
+Sensor Fusion | Combining several sensors (e.g. accelerometer and gyro) for a better estimate. | Kalman Filter; Complementary Filter
+Complementary Filter | Blending a fast but drifting sensor with a slow but stable one through high- and low-pass filters. | Sensor Fusion
+# Maths on MCUs
+Lookup Table Interpolation | Linear interpolation between table entries for fast function evaluation. | Lookup Table
+CORDIC | An algorithm computing sin, cos and atan with only shifts and adds. Some STM32s have a CORDIC unit. | Fixed-Point Arithmetic
+Integer Square Root | Computing a square root with integer operations only. | Fixed-Point Arithmetic
+Scaling and Units | Choosing units (mV, mA, 0.1 °C) so integer maths keeps enough precision without overflow. | Fixed-Point Arithmetic
+Linear Interpolation | Estimating a value between two known points. | Lookup Table Interpolation
+Calibration Curve | A mapping (offset and gain, or a table) from raw readings to real units. | Calibration

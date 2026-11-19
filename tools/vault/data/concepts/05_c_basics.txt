@@ -1,0 +1,98 @@
+@ 05 C Language Basics | c
+> The core of the C language: types, operators, control flow and functions. Weeks 1 and 1.5 of the course.
+# The language
+C Language | A small, compiled systems language with direct access to memory. The standard language for firmware. | C Standard; Compiler
+C Standard | The ISO definition of C, revised as C89/C90, C99, C11, C17 and C23. | C99; C11; C23
+C89 {ANSI C, C90} | The first standard C. No // comments, declarations only at the top of blocks. | C Standard
+C99 | Added stdint.h, bool, // comments, inline, designated initialisers and declarations anywhere. | C Standard; Fixed-Width Integer Types
+C11 | Added _Static_assert, _Atomic, anonymous structs/unions, threads and _Generic. | C Standard; static_assert
+C17 {C18} | A bug-fix revision of C11 with no new features. | C11
+C23 | Added true/false/bool as keywords, nullptr, binary literals, typeof and attributes. | C Standard
+Translation Unit | One .c file after the preprocessor has pulled in its headers: what the compiler compiles in one go. | Preprocessor; Object File
+Statement | One instruction in C, usually ending in a semicolon. | Expression
+Expression | Anything that produces a value: a + b, f(x), x = 3. | Statement; Side Effect
+Side Effect | Something an expression changes beyond producing its value, like assigning a variable or writing a register. | Sequence Point
+Sequence Point | A point where all earlier side effects are complete, e.g. at the end of a full expression. | Side Effect; Undefined Behaviour
+Comment (C) | Text ignored by the compiler: /* ... */ or // to end of line (C99). | C99
+Identifier | A name for a variable, function or type: letters, digits and _, not starting with a digit. | Reserved Identifiers
+Reserved Identifiers | Names starting with _ and a capital letter or two underscores belong to the implementation. Don't define them. | Identifier
+Keyword (C) | A word reserved by the language: int, if, while, static, volatile and so on. | Identifier
+# Types
+Data Type | What kind of value a variable holds and how much memory it takes. | Integer Types; Floating-Point Types
+Integer Types | char, short, int, long, long long, signed and unsigned. Their sizes depend on the platform. | Fixed-Width Integer Types; Type Sizes on ARM
+Type Sizes on ARM | On ARM Cortex-M: char 1, short 2, int 4, long 4, long long 8, pointer 4 bytes. | Integer Types; sizeof
+Fixed-Width Integer Types | uint8_t, int16_t, uint32_t and friends from stdint.h: exact sizes on every platform. | stdint.h; Integer Types
+Plain char Signedness | Whether plain char is signed is up to the compiler: unsigned on ARM GCC, signed on x86. Use uint8_t for bytes. | Integer Types
+bool (C) | A true/false type from stdbool.h (a keyword in C23). Any non-zero value converts to true. | C99; C23
+Floating-Point Types | float, double and long double. | IEEE 754; Single Precision
+void | "No type": a function that returns nothing, takes nothing, or a generic pointer (void *). | Void Pointer
+size_t | The unsigned type of sizes and array indexes, returned by sizeof. | sizeof
+ptrdiff_t | The signed type of the difference between two pointers. | Pointer Arithmetic
+Enumeration {enum} | A set of named integer constants. Values start at 0 and count up unless set. | Switch Statement
+typedef | Gives an existing type a new name, e.g. typedef uint8_t byte_t. | Struct
+Type Qualifier | const, volatile, restrict and _Atomic: modifiers that change how a variable may be accessed. | const; volatile; restrict
+Literal | A value written directly in code: 42, 0x2A, 3.0f, 'A', "text". | Integer Literal Suffixes; Hex Literal
+Integer Literal Suffixes | U for unsigned, L for long, UL, LL: 10U, 1UL. Without them a literal is int. | Literal
+Hex Literal | A number written in hex: 0x2A. | Hexadecimal; Literal
+Binary Literal | 0b101010: a GCC extension, standard in C23. | C23; Literal
+Octal Literal Trap | A leading 0 makes a literal octal: 010 is 8, not 10. | Octal
+Character Literal | A single character in quotes: 'A' is the int 65. | ASCII
+String Literal | Text in double quotes: a read-only char array ending in '\0', usually stored in flash. | C String; Read-Only Data (.rodata)
+Escape Sequence | Backslash codes in literals: \n, \r, \t, \0, \\, \x41. | Control Characters
+# Operators
+Operator | A symbol that computes a value from operands. | Operator Precedence
+Operator Precedence | The order operators bind in. Traps: bitwise AND/OR are below ==, and shifts are below + and -. | Operator; Associativity
+Associativity | Which side groups first when operators have equal precedence. | Operator Precedence
+Arithmetic Operators | + - * / % (modulo). | Integer Division
+Integer Division | Integer / truncates toward zero: 7 / 2 is 3. | Arithmetic Operators; Modulo Operator
+Modulo Operator | % gives the remainder of integer division. Its sign follows the dividend. | Integer Division
+Increment and Decrement | ++ and --. Prefix changes the value first; postfix uses the old value first. | Side Effect
+Relational Operators | == != < > <= >=. They produce int 1 or 0. | Equality vs Assignment
+Equality vs Assignment | if (x = 5) assigns and is always true; if (x == 5) compares. | Relational Operators
+Logical Operators | && (AND), || (OR), ! (NOT), working on whole values as true/false. | Short-Circuit Evaluation
+Short-Circuit Evaluation | && stops at the first false operand and || at the first true, so the right side may never run. | Logical Operators
+Bitwise Operators | AND, OR, XOR, NOT, left and right shift, working on each bit. | Bitwise AND; Bitwise OR; Bitwise XOR; Bitwise NOT
+Bitwise AND | Each result bit is 1 only if both bits are 1. Used to clear and test bits. | AND Gate; Bit Mask
+Bitwise OR | Each result bit is 1 if either bit is 1. Used to set bits. | OR Gate; Set a Bit
+Bitwise XOR | Each result bit is 1 if the bits differ. Used to toggle bits. | XOR Gate; Toggle a Bit
+Bitwise NOT | ~ flips every bit. On a uint8_t it promotes to int first. | NOT Gate; Integer Promotion
+Shift Operators | x left-shifted or right-shifted by n bits. Shifting by the type's width or more is undefined. | Shift Left; Logical Shift Right
+Assignment Operators | = and the compound forms += -= *= /= %= AND= OR= XOR= and shift-assign. | Read-Modify-Write
+Conditional Operator {ternary} | cond ? a : b picks a value. | Expression
+Comma Operator | Evaluates two expressions and yields the second. Rarely needed. | Sequence Point
+sizeof | Compile-time size in bytes of a type or object. | size_t; Array Decay
+Address-of Operator | & gives a variable's address. | Pointer; Dereference
+Dereference | * follows a pointer to the value it points at. | Pointer; Address-of Operator
+Member Access | s.member on a struct, p->member through a pointer to a struct. | Struct; Pointer
+Cast | (type)value converts a value to another type explicitly. | Implicit Conversion
+Implicit Conversion | Conversions the compiler does automatically, like int to unsigned in mixed comparisons. | Usual Arithmetic Conversions; Cast
+Integer Promotion | Types smaller than int are converted to int before arithmetic, so uint8_t + uint8_t is computed as int. | Usual Arithmetic Conversions
+Usual Arithmetic Conversions | The rules that convert both operands to a common type, e.g. a signed int compared with an unsigned becomes unsigned. | Integer Promotion; Signed-Unsigned Comparison
+Signed-Unsigned Comparison | -1 < 1u is false: -1 converts to a huge unsigned value. | Usual Arithmetic Conversions
+# Control flow
+Control Flow | The order statements run in: sequence, branches and loops. | If Statement; Loop
+If Statement | Runs code only when a condition is true, with an optional else. | Control Flow
+Switch Statement | Jumps to the case matching a value. Without break, execution falls through to the next case. | Fallthrough; Enumeration
+Fallthrough | Running on into the next switch case because there is no break. | Switch Statement
+Loop | Code that repeats: for, while and do-while. | For Loop; While Loop
+For Loop | for (init; condition; step): the usual counted loop. | Loop
+While Loop | Repeats while a condition is true, checking it first. | Loop; Do-While Loop
+Do-While Loop | Runs the body once, then repeats while the condition is true. | Loop; Do-While(0) Macro
+Infinite Loop | A loop that never ends, like while (1). Every embedded main() ends in one. | Super Loop
+Break and Continue | break leaves a loop or switch; continue skips to the next iteration. | Loop
+goto | Jumps to a label. Mostly avoided, but sometimes used for cleanup paths in C. | Control Flow
+Return Statement | Ends a function, optionally giving back a value. | Function
+# Functions
+Function | A named block of code taking parameters and optionally returning a value. | Function Prototype; Pass by Value
+Function Prototype | A declaration of a function's name, return type and parameters, usually in a header. | Declaration vs Definition; Header File
+Function Definition | The function's body: the code that actually runs. | Function Prototype
+Parameter and Argument | A parameter is the variable in the definition; an argument is the value passed in a call. | Function
+Pass by Value | C copies arguments into parameters, so a function can't change the caller's variable unless given a pointer. | Pass by Pointer
+Pass by Pointer | Passing an address so the function can change the caller's variable or avoid copying a big struct. | Pointer; Pass by Value
+Empty Parameter List | In C before C23, f() means unspecified arguments; f(void) means none. | Function Prototype
+Recursion | A function calling itself. Usually avoided in firmware because stack use is hard to bound. | Stack Overflow
+Variadic Function | A function with a variable number of arguments, like printf, using stdarg.h. | printf()
+inline | A hint that a function's body may be inserted at each call. static inline functions are the safe replacement for many macros. | Macro vs Inline Function
+main Function | Where a C program starts. On an MCU it runs after the startup code and should never return. | Startup Code; Infinite Loop
+Callback | A function passed by pointer and called later when an event happens. | Function Pointer
+Pure Function | A function with no side effects whose result depends only on its arguments. Easy to test. | Side Effect; Unit Testing

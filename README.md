@@ -78,6 +78,7 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 ## 📁 Folder Structure
 
 - `weekX_*` folders: Weekly lessons with README + starter/example code
+- [`Firmware - Map.md`](Firmware%20-%20Map.md): Start of the **Obsidian vault**. Open this folder as a vault in Obsidian; `concepts/` has a note per idea, `reference/` covers every register, driver function and tool option
 - [`SKILLS_CHECKLIST.md`](SKILLS_CHECKLIST.md): Find your level, and see what "done" looks like
 - [`flashcards/`](flashcards/): Anki flashcards, ordered by learning dependency and tagged by priority (see its README)
 - [`ROADMAP.md`](ROADMAP.md): Proposed additions to the course

@@ -1,0 +1,41 @@
+@ 18 Analog Peripherals | analog
+> Turning voltages into numbers and back. Week 5 of the course.
+# ADC
+ADC {analog-to-digital converter} | Converts a voltage into a number. The STM32L412 has 12-bit SAR ADCs. | ADC Resolution; SAR ADC; STM32L412 ADC1
+SAR ADC | Successive-approximation ADC: finds the value one bit at a time with a comparator and a DAC. The type in most MCUs. | ADC
+Sigma-Delta ADC | An ADC that oversamples with a 1-bit modulator and filters: high resolution, lower speed. | ADC; Oversampling
+ADC Resolution | The number of bits: 12 bits gives 4096 steps; one LSB is Vref / 4096. | ADC; Least Significant Bit
+ADC Reference Voltage {VREF} | The voltage that full scale corresponds to. | Voltage Reference; VREFINT
+VREFINT | The internal reference voltage channel, used to work out the real VDDA. | ADC Reference Voltage; ADC Calibration
+ADC Raw to Volts | volts = raw × Vref / 4095 (or 4096): widen to 32 bits before multiplying. | Fixed-Point Arithmetic
+ADC Channel | One analog input the ADC can select. | ADC; Regular and Injected Channels
+ADC Sample Time | How long the ADC's sampling capacitor connects to the input. High-impedance sources need longer. | Source Impedance; ADC
+ADC Conversion Time | Sample time plus about 12.5 cycles for 12 bits. | ADC Sample Time
+Single Conversion Mode | The ADC converts once and stops. | Continuous Conversion Mode
+Continuous Conversion Mode | The ADC converts over and over. | Single Conversion Mode; DMA
+Scan Mode | Converting a sequence of channels one after another. | ADC Channel; DMA
+Regular and Injected Channels | Regular: the normal sequence. Injected: a high-priority group that can interrupt it (used in motor control). | ADC Channel
+ADC Trigger | What starts a conversion: software, or a hardware event like a timer TRGO. | Trigger Output; Timer
+ADC Calibration | A self-calibration run before use to remove offset error. | ADC
+End of Conversion {EOC} | The flag (and optional interrupt) saying a conversion result is ready. | ADC
+ADC Overrun | A new result arriving before the old one was read. | DMA
+Oversampling | Taking many samples and averaging to reduce noise and gain resolution. The STM32L4 ADC can do it in hardware. | ADC Resolution; Moving Average Filter
+Differential Input | Measuring the difference between two pins instead of against ground. | ADC
+Internal Temperature Sensor | An ADC channel connected to an on-chip temperature sensor; rough, needs calibration values. | Temperature Sensor
+ADC Input Scaling | Using a divider or amplifier so a signal fits within 0-Vref. | Voltage Divider
+Anti-Aliasing Filter | A low-pass filter before the ADC removing frequencies above half the sample rate. | Aliasing; Low-Pass Filter
+Quantisation | Rounding a continuous voltage to the nearest ADC step. | Quantisation Error
+Quantisation Error | The rounding error of quantisation: up to ±½ LSB. | Quantisation
+ADC Accuracy Terms | Offset, gain error, INL and DNL: how a real ADC differs from an ideal one. | ENOB
+ENOB {effective number of bits} | The resolution an ADC actually achieves once noise and distortion are counted. | ADC Resolution
+# DAC and analog parts
+DAC {digital-to-analog converter} | Converts a number into a voltage. The STM32L412 has no DAC; other STM32L4s do. | ADC; PWM as DAC
+PWM as DAC | Filtering a PWM signal with an RC low-pass to get a crude analog voltage. | PWM; Low-Pass Filter
+DAC Waveform Generation | Feeding a DAC from a table with DMA and a timer trigger to make sine or ramp waves. | DMA; Lookup Table
+Analog Comparator | Compares two voltages and outputs a digital result; can wake the MCU or trip a timer break. | STM32L412 COMP; Break Input
+Hysteresis | A gap between the switch-on and switch-off thresholds that stops chatter on noisy signals. | Schmitt Trigger; Analog Comparator
+Op-Amp Peripheral | The STM32L412's built-in op-amp, configurable as a follower or a gain amplifier. | Op-Amp; STM32L412 OPAMP
+Programmable Gain Amplifier {PGA} | An amplifier whose gain is set in software. | Op-Amp Peripheral
+Touch Sensing Controller {TSC} | STM32 peripheral measuring capacitance changes for touch buttons and sliders. | STM32L412 TSC
+Analog Ground | A clean ground reference for analog circuits, kept away from noisy digital currents. | Ground
+VDDA | The analog supply pin for the ADC and comparators. Filter it well. | ADC Reference Voltage

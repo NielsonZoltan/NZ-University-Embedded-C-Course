@@ -1,0 +1,95 @@
+@ 19 Serial Communication | comms
+> Talking to PCs, sensors and other chips. Weeks 2 and 4 of the course.
+# Fundamentals
+Serial vs Parallel | Serial sends one bit at a time on one line; parallel sends several bits at once on several lines. | Shift Register
+Synchronous Serial | Serial with a shared clock line (SPI, I2C). | Asynchronous Serial
+Asynchronous Serial | Serial without a clock line: both ends agree on the bit rate (UART). | Synchronous Serial; Baud Rate
+Full Duplex | Sending and receiving at the same time. | Half Duplex
+Half Duplex | Sending or receiving, one direction at a time. | Full Duplex
+Simplex | Data in one direction only. | Half Duplex
+Protocol | The agreed rules for exchanging data: framing, timing, meaning. | Framing
+Bus Topology | How devices connect: point-to-point, multi-drop bus, daisy chain. | I2C; RS-485
+Controller and Peripheral {master and slave} | The device that starts transfers (controller) and the one that responds (peripheral/target). | SPI; I2C
+Physical Layer | The electrical side of a link: voltages, wiring, connectors. | RS-232; RS-485
+Line Coding | How bits are represented on the wire, e.g. NRZ or Manchester. | Manchester Encoding
+Manchester Encoding | Each bit is a transition (low-high or high-low), so the clock can be recovered from the data. | Line Coding
+# UART
+UART | Universal asynchronous receiver-transmitter: serial with TX and RX lines, no clock. | USART; Baud Rate; UART Frame
+USART | A UART that can also run synchronously with a clock. The STM32's serial ports are USARTs. | UART; STM32L412 USART1
+LPUART | Low-power UART that can run from the LSE and wake the chip from Stop mode. | UART; Stop Mode
+Baud Rate | Symbols per second; for UART, bits per second (9600, 115200). | UART; Baud Rate Error
+Baud Rate Error | The mismatch between the two ends' bit rates. Keep it under about 2%. | Clock Accuracy; Baud Rate
+UART Frame | Idle high; a start bit (low), 5-9 data bits LSB first, optional parity, 1-2 stop bits (high). | UART; 8N1
+8N1 | The common frame format: 8 data bits, no parity, 1 stop bit. 10 bits per byte. | UART Frame
+Parity Bit | An extra bit making the count of 1s even or odd, to detect single-bit errors. | Parity
+Framing Error | A stop bit read as 0: wrong baud rate or noise. | UART Frame
+Overrun Error | A new byte arriving before the last one was read. | DMA; Ring Buffer
+Noise Error | The UART's oversampling saw disagreeing samples within a bit. | UART
+Break Condition | Holding the line low for longer than a frame, used as a special signal. | LIN
+UART Idle Line Detection | An interrupt when the line goes idle after data, marking the end of a variable-length message. | DMA; UART Receive with DMA
+UART Receive with DMA | DMA fills a circular buffer and the idle-line interrupt says a message ended: the robust way to receive. | DMA Circular Mode; UART Idle Line Detection
+Hardware Flow Control | RTS and CTS lines that tell the other side to pause sending. | UART
+Software Flow Control | XON and XOFF characters in the data stream that pause and resume sending. | UART
+Virtual COM Port {VCP} | A USB device that looks like a serial port on the PC. The ST-LINK on a Nucleo provides one. | ST-LINK; USB CDC
+TX/RX Crossover | Connect TX to RX and RX to TX, plus ground. | UART
+Serial Terminal | A PC program showing serial data (PuTTY, Tera Term, the CubeIDE console). | Virtual COM Port
+RS-232 | An old serial standard using ±3 to ±15 V, inverted. Needs a transceiver to meet an MCU pin. | Physical Layer; UART
+RS-485 | Differential, multi-drop serial for long, noisy industrial links (up to 1200 m). | Physical Layer; Modbus
+Transceiver | A chip converting logic-level signals to a physical layer like RS-485 or CAN. | RS-485
+# SPI
+SPI {serial peripheral interface} | Synchronous, full-duplex bus: SCK, MOSI, MISO and a chip select per device. Fast and simple. | SPI Mode; Chip Select; STM32L412 SPI1
+SPI Mode | CPOL (idle clock level) and CPHA (sampling edge) give modes 0-3; mode 0 is most common. | SPI
+SPI Signals | SCK clock, MOSI (controller out), MISO (controller in), CS/NSS chip select. Also called SDO/SDI/COPI/CIPO. | SPI
+Chip Select {CS, NSS} | Active-low line selecting which SPI device is listening. | SPI; Active Low
+SPI Daisy Chain | Several SPI devices connected output to input, sharing one chip select. | SPI
+Quad-SPI {QSPI} | SPI using 4 data lines, mostly for external flash; supports memory-mapped mode. | External Flash; Execute in Place
+SPI Full-Duplex Transfer | Every byte sent clocks a byte in; to read, you send dummy bytes. | SPI
+# I2C
+I2C | Two-wire bus (SDA, SCL), open-drain with pull-ups, 7-bit addresses, many devices. Slower than SPI. | I2C Address; I2C Speed; STM32L412 I2C1
+I2C Address | A 7-bit device address; the address byte is (addr shifted left 1) plus the R/W bit. HAL wants the shifted form. | I2C
+I2C Speed | Standard 100 kHz, Fast 400 kHz, Fast-mode Plus 1 MHz. | I2C
+I2C Start and Stop | START: SDA falls while SCL is high. STOP: SDA rises while SCL is high. | I2C
+Repeated Start | A START without a STOP first, to switch from writing a register address to reading. | I2C
+ACK and NACK | After each byte the receiver pulls SDA low (ACK); leaving it high (NACK) means no device or end of read. | I2C
+Clock Stretching | A peripheral holding SCL low to make the controller wait. | I2C
+I2C Pull-Up Sizing | Typical 4.7 kΩ; smaller for faster speeds or longer, more capacitive buses. | Pull-Up Resistor; I2C
+I2C Bus Recovery | Toggling SCL to free a device stuck holding SDA low after a reset. | I2C
+I2C Scanner | Code that tries every address and reports which ones ACK. | I2C; ACK and NACK
+Register-Based Device | Most sensors: write a register address, then read or write data at it. | I2C; SPI
+SMBus | System Management Bus: an I2C variant with timeouts and stricter levels, used in batteries and PCs. | I2C
+# Other buses
+CAN Bus | Controller Area Network: a robust differential multi-drop bus with message IDs and arbitration, used in vehicles and industry. | CAN Frame; Arbitration
+CAN Frame | An ID (11 or 29 bits), up to 8 data bytes (64 in CAN FD) and a CRC. | CAN Bus
+Arbitration | Resolving which device gets the bus when several start at once; in CAN, the lowest ID wins without data loss. | CAN Bus
+CAN FD | CAN with flexible data rate: faster data phase and up to 64 bytes. | CAN Bus
+LIN | Local Interconnect Network: a cheap single-wire automotive bus built on UART. | UART; CAN Bus
+USB | Universal Serial Bus: a host-controlled bus with device classes. The STM32L412 has a full-speed device controller. | USB Device; USB Class; STM32L412 USB_FS
+USB Device | The peripheral side of USB; the STM32 acts as a device to a PC host. | USB
+USB Class | Standard device types the host has drivers for: CDC (serial), HID (keyboard), MSC (storage). | USB CDC; USB HID
+USB CDC | The communications device class: makes the device appear as a serial port. | Virtual COM Port
+USB HID | Human interface device class: keyboards, mice, custom reports, no driver needed. | USB Class
+USB Enumeration | The host asking a new device for its descriptors and assigning it an address. | USB Descriptor
+USB Descriptor | Data a device returns describing itself: device, configuration, interface, endpoint, strings. | USB Enumeration
+USB Endpoint | A buffer for one direction of data flow on a USB device. | USB
+I2S | A serial bus for audio data: bit clock, word select and data. | DMA
+1-Wire | A single-wire bus (plus ground) from Maxim, used by temperature sensors like the DS18B20. | Bit-Banging
+IrDA | Infrared serial communication; STM32 USARTs include an IrDA mode. | USART
+Smartcard Interface | ISO 7816 mode of STM32 USARTs for talking to smart cards. | USART
+Ethernet | Wired networking. Not on the STM32L412, but common on larger MCUs. | TCP/IP
+TCP/IP | The internet protocol stack; on MCUs usually lwIP. | Ethernet
+Bluetooth Low Energy {BLE} | A low-power wireless protocol for short-range links to phones. | Wireless Module
+Wireless Module | A pre-certified radio module (Wi-Fi, BLE, LoRa) driven over UART or SPI. | AT Commands
+AT Commands | Text commands (starting with AT) used to control modems and wireless modules over UART. | Wireless Module
+# Protocol design
+Framing | Marking where messages start and end in a byte stream. | COBS; SLIP; Start Byte and Length
+Start Byte and Length | A simple frame: a start marker, a length, the data and a checksum. | Framing; Checksum
+COBS | Consistent overhead byte stuffing: removes all zero bytes so 0 can mark the end of a frame. | Framing
+SLIP | A simple framing that ends frames with a special byte and escapes it inside the data. | Framing
+Checksum | A simple sum of the data bytes to detect corruption. | CRC
+CRC {cyclic redundancy check} | A strong error-detecting code computed by polynomial division; CRC-16 and CRC-32 are common. | CRC Peripheral; Checksum
+Internet Checksum | The ones'-complement 16-bit sum used by IP, TCP and UDP. | Ones' Complement; Checksum
+Command Protocol | A set of commands and responses over a link, e.g. a text console or a binary packet format. | Command Line Interface
+Command Line Interface {CLI} | A text console over UART for typing commands to the firmware. | Command Protocol; Serial Terminal
+Modbus | A simple request/response industrial protocol over RS-485 (RTU) or TCP. | RS-485
+Timeout | Giving up on an expected response after a set time, so a missing device doesn't hang the firmware. | Non-Blocking Delay
+Message Acknowledgement | The receiver confirming a message arrived, so the sender can retry if not. | Timeout

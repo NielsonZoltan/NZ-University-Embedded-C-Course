@@ -1,0 +1,24 @@
+---
+tags: [reference, bitfield, stm32l412, comp]
+status: stub
+gen: b75750268abf
+---
+# COMP_COMP1_CSR.COMP1_HYST
+
+**Comparator 1 hysteresis selection bits**
+
+| | |
+|---|---|
+| Register | [[COMP_COMP1_CSR]] |
+| Bits | `[17:16]` (2 bits) |
+| Access | read-write |
+| Reset value | `0` (`0x0`) |
+
+## Related
+- [[COMP_COMP1_CSR]]
+
+## My notes
+
+
+## Sources
+- `STM32L412.svd` (STM32CubeIDE device database); RM0394 (STM32L41xxx/42xxx/43xxx/44xxx/45xxx/46xxx reference manual)

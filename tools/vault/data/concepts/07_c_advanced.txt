@@ -1,0 +1,60 @@
+@ 07 C Preprocessor UB and Style | c-advanced
+> The preprocessor, the build-time side of C; undefined behaviour, where C bites; and the rules teams use to stay out of trouble.
+# Preprocessor
+Preprocessor | The first build stage: handles #include, #define and #if before the compiler sees the code. | Macro; Conditional Compilation
+Header File | A .h file of declarations, macros and types shared between .c files. | Include Guard; Declaration vs Definition
+Include Guard | #ifndef X_H / #define X_H / #endif around a header so including it twice is harmless. | Header File; pragma once
+pragma once | A non-standard but widely supported replacement for include guards. | Include Guard
+Include Path | The folders the compiler searches for headers; added with -I. | Header File; gcc -I
+Angle vs Quote Includes | Angle brackets for system and library headers, quotes for your own (searched in the current folder first). | Include Path
+Macro | A #define: text substitution done by the preprocessor. | Object-Like Macro; Function-Like Macro
+Object-Like Macro | #define NAME value: a named constant. | Macro
+Function-Like Macro | #define F(x) ...: a macro with parameters. Parenthesise every use of a parameter and the whole body. | Macro Parenthesisation; Macro vs Inline Function
+Macro Parenthesisation | #define SQ(x) x*x makes SQ(1+2) = 5; write ((x)*(x)). | Function-Like Macro
+Macro Double Evaluation | A macro argument used twice is evaluated twice: SQ(i++) increments twice. | Function-Like Macro
+Macro vs Inline Function | static inline functions are type-checked and evaluate arguments once; prefer them to function-like macros. | inline; Function-Like Macro
+Do-While(0) Macro | Wrapping a multi-statement macro in do { } while (0) makes it act like one statement. | Function-Like Macro
+Stringification | # in a macro turns an argument into a string literal. | Token Pasting
+Token Pasting | ## in a macro glues two tokens into one. | Stringification
+Predefined Macros | __FILE__, __LINE__, __func__, __DATE__ and compiler macros like __GNUC__ and __ARM_ARCH. | Macro
+Conditional Compilation | #if, #ifdef, #elif, #else, #endif: including or leaving out code at build time. | Compile-Time Switch
+Compile-Time Switch | A macro (often 0 or 1) that turns a feature on or off at build time. | Conditional Compilation; Configuration Header
+Configuration Header | A config.h of compile-time switches and sizes included by every file. | Compile-Time Switch
+error Directive | #error stops the build with a message, e.g. when no valid option was configured. | Conditional Compilation
+pragma | #pragma: compiler-specific instructions, e.g. to change optimisation or silence a warning. | GCC Attributes
+static_assert | A compile-time check (C11) that fails the build if a condition is false. | C11
+Define vs Const | Use #define for sizes and compile-time switches; const variables when you want a type or to see the value in the debugger. | Macro; const
+X-Macro | A technique listing data once in a macro and expanding it several ways, e.g. an enum and its name strings. | Macro
+# Undefined behaviour
+Undefined Behaviour {UB} | Code the C standard gives no meaning to. The program may do anything, including seem to work. | Signed Overflow; Out-of-Bounds Access
+Implementation-Defined Behaviour | Behaviour the compiler must choose and document, like the size of int or right-shifting a negative number. | Undefined Behaviour
+Unspecified Behaviour | Behaviour with several allowed outcomes and no need to document which, like the order function arguments are evaluated. | Undefined Behaviour
+Signed Overflow | Overflowing a signed integer is undefined. The compiler may assume it never happens. | Undefined Behaviour; Integer Overflow
+Out-of-Bounds Access | Reading or writing past an array's end: undefined behaviour and a common source of corruption. | Buffer Overflow
+Strict Aliasing Rule | Accessing an object through a pointer to an incompatible type is undefined, which lets the compiler optimise. | Type Punning; gcc -fstrict-aliasing
+Shift Past Width | Shifting by the type's width or more, e.g. 1 shifted left by 32 on a 32-bit int, is undefined. | Shift Operators
+Unsequenced Modification | Changing a variable twice without a sequence point between, e.g. i = i++ + 1. | Sequence Point
+# Compiler and code
+Compiler Optimisation | Transformations the compiler makes to speed up or shrink code. Bugs that appear only at -O2 usually mean missing volatile or undefined behaviour. | Optimisation Level; volatile
+Optimisation Level | -O0 none, -Og debug-friendly, -O1/-O2/-O3 increasing speed, -Os smallest. | gcc -O; gcc -Os; gcc -Og
+Dead Code Elimination | The compiler removing code whose result is never used. | Compiler Optimisation
+Inlining | Replacing a function call with the function's body. | inline
+Loop Unrolling | Repeating a loop body to reduce loop overhead. | Compiler Optimisation
+Compiler Warning | A message about code that is legal but suspicious. Treat warnings as bugs. | gcc -Wall; gcc -Wextra
+GCC Attributes | __attribute__((...)) annotations: packed, aligned, section, weak, noreturn, unused. | Packed Struct; Weak Symbol
+Inline Assembly | Assembly written inside C with asm(). Used for a few special instructions. | Intrinsic Function
+Intrinsic Function | A compiler-provided function that maps directly to a CPU instruction, like __WFI or __REV. | CMSIS-Core Functions Index
+# Style and standards
+Coding Standard | A team's rules for writing C safely and consistently. | MISRA C; Barr Group Embedded C Coding Standard
+MISRA C | Guidelines for safe C in critical systems, widely used in automotive and industrial firmware. | Coding Standard; Static Analysis
+Barr Group Embedded C Coding Standard | A practical embedded C style guide focused on preventing bugs. | Coding Standard
+Naming Convention | Consistent naming, e.g. module prefixes (uart_init), g_ for globals, s_ for file statics. | Coding Standard
+Magic Number | An unexplained literal in code. Give it a named constant. | Object-Like Macro
+Const Correctness | Marking everything that shouldn't change as const, so the compiler catches mistakes. | const
+Defensive Programming | Checking inputs and assumptions so faults are caught early. | Assertion
+Assertion | A check that stops the program when an assumption is false: assert(x). | Defensive Programming; assert.h
+Code Review | Another person reading changes before they are merged. | Pull Request
+Code Smell | A sign of poor design, like a 300-line function or deep nesting. | Refactoring
+Refactoring | Restructuring code without changing what it does. | Unit Testing
+Self-Documenting Code | Code whose names and structure explain it, so comments explain why rather than what. | Naming Convention
+Doxygen | A tool and comment format that generates documentation from code. ST's HAL is documented with it. | HAL (Hardware Abstraction Layer)

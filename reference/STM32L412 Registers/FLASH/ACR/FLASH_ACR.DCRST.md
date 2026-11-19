@@ -1,0 +1,33 @@
+---
+tags: [reference, bitfield, stm32l412, flash]
+status: stub
+gen: 1f4a79d55855
+---
+# FLASH_ACR.DCRST
+
+**Data cache reset**
+
+| | |
+|---|---|
+| Register | [[FLASH_ACR]] |
+| Bits | `[12]` (1 bit) |
+| Access | read-write |
+| Reset value | `0` (`0x0`) |
+| CMSIS macros | `FLASH_ACR_DCRST`, `FLASH_ACR_DCRST_Msk`, `FLASH_ACR_DCRST_Pos` |
+
+## In C
+```c
+FLASH->ACR |= FLASH_ACR_DCRST;    // set
+FLASH->ACR &= ~FLASH_ACR_DCRST;   // clear
+if (FLASH->ACR & FLASH_ACR_DCRST) { }  // test
+```
+
+## Related
+- [[FLASH_ACR]]
+
+## My notes
+
+
+## Sources
+- `STM32L412.svd` (STM32CubeIDE device database); RM0394 (STM32L41xxx/42xxx/43xxx/44xxx/45xxx/46xxx reference manual)
+- CMSIS device header `stm32l412xx.h` (STMicroelectronics/cmsis_device_l4)

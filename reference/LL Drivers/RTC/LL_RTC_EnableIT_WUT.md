@@ -1,0 +1,33 @@
+---
+tags: [reference, function, ll, module-rtc]
+status: stub
+gen: c27c4436ee5a
+---
+# LL_RTC_EnableIT_WUT
+
+**Enable Wakeup timer interrupt**
+
+```c
+void LL_RTC_EnableIT_WUT(RTC_TypeDef *RTCx);
+```
+
+## Parameters
+- `RTCx`: RTC Instance
+
+## Returns
+None
+
+## Notes from ST
+- Bit is write-protected. @ref LL_RTC_DisableWriteProtection function should be called before.
+
+## Registers it touches
+- `RTC_CR` `WUTIE`
+
+## Related
+- [[LL RTC Driver]]
+
+## My notes
+
+
+## Sources
+- ST `stm32l4xx-hal-driver` (github.com/STMicroelectronics/stm32l4xx-hal-driver), doxygen comments; UM1884 (STM32L4 HAL and LL drivers user manual); `stm32l4xx_ll_rtc.h`

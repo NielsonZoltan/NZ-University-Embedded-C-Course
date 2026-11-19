@@ -1,0 +1,33 @@
+---
+tags: [reference, bitfield, stm32l412, gpio]
+status: stub
+gen: 8771a97c5720
+---
+# GPIOH_BSRR.BS11
+
+**Port x set bit y (y= 0..15)**
+
+| | |
+|---|---|
+| Register | [[GPIOH_BSRR]] |
+| Bits | `[11]` (1 bit) |
+| Access | write-only |
+| Reset value | `0` (`0x0`) |
+| CMSIS macros | `GPIO_BSRR_BS11`, `GPIO_BSRR_BS11_Msk`, `GPIO_BSRR_BS11_Pos` |
+
+## In C
+```c
+GPIOH->BSRR |= GPIO_BSRR_BS11;    // set
+GPIOH->BSRR &= ~GPIO_BSRR_BS11;   // clear
+if (GPIOH->BSRR & GPIO_BSRR_BS11) { }  // test
+```
+
+## Related
+- [[GPIOH_BSRR]]
+
+## My notes
+
+
+## Sources
+- `STM32L412.svd` (STM32CubeIDE device database); RM0394 (STM32L41xxx/42xxx/43xxx/44xxx/45xxx/46xxx reference manual)
+- CMSIS device header `stm32l412xx.h` (STMicroelectronics/cmsis_device_l4)

@@ -1,0 +1,50 @@
+@ 13 Memory Linker and Startup | memory
+> Where code and data end up, and everything that happens between reset and main(). Week 6 of the course.
+# Sections
+Section | A named block of code or data in an object file (.text, .data, .bss), placed by the linker. | Linker Script; Segment
+Segment | A group of sections loaded together, described in the ELF program headers. | Section
+Text Section (.text) | Machine code. Lives in flash. | Section; Flash Usage
+Read-Only Data (.rodata) | Read-only data such as const globals and string literals. Lives in flash. | const; String Literal
+Data Section (.data) | Initialised globals and statics. Stored in flash, copied to RAM at startup. | Startup Code; Load Address vs Run Address
+BSS Section (.bss) | Zero-initialised globals and statics. Zeroed in RAM at startup; takes no flash. | Startup Code
+Stack Section | The RAM reserved for the main stack, sized in the linker script. | Stack; Minimum Stack Size
+Heap Section | The RAM between the end of .bss and the stack, used by malloc. | Heap; sbrk
+noinit Section | A RAM section the startup code doesn't zero, so values survive a soft reset. | Reset Cause
+Custom Section | A section you create with __attribute__((section(".name"))) and place in the linker script. | GCC Attributes; Linker Script
+Load Address vs Run Address | LMA is where data is stored (flash); VMA is where it lives while running (RAM). .data has both. | Data Section (.data); Linker Script
+# Linker scripts
+Linker Script | The .ld file telling the linker where memory is and which sections go where. | MEMORY Command; SECTIONS Command
+MEMORY Command | Linker-script block naming memory regions with their origin and length, e.g. FLASH and RAM. | Linker Script
+SECTIONS Command | Linker-script block mapping input sections to output sections and regions. | Linker Script
+KEEP | Linker-script keyword stopping garbage collection from dropping a section, e.g. the vector table. | Garbage Collection of Sections
+Location Counter | The dot (.) in a linker script: the current address. | Linker Script
+Linker Symbol | A symbol defined in a linker script (like _sdata, _estack) that C code can use as an address. | Linker Script; Startup Code
+ALIGN (linker) | Rounds the location counter up to an alignment. | Alignment
+Minimum Stack Size | _Min_Stack_Size: the stack space the linker script reserves and checks there is room for. | Stack Section
+Minimum Heap Size | _Min_Heap_Size: the heap space the linker script reserves. | Heap Section
+Region Overflow Error | A linker error: the code or data no longer fits in FLASH or RAM. | Map File; Flash Usage
+# Startup
+Startup Code | Runs before main(): sets the stack pointer, copies .data, zeroes .bss, calls SystemInit and C++ constructors, then main. | Reset Handler; Startup File
+Startup File | startup_stm32l412xx.s: the vector table and Reset_Handler in assembly. | Startup Code; Vector Table
+Reset Handler | The first code to run after reset; it does the startup work and calls main. | Startup Code; Reset Exception
+SystemInit | CMSIS function called at startup to set up the FPU and the basic clock before main. | Startup Code; Clock Configuration
+Default Handler | A weak catch-all handler for every interrupt you didn't write a handler for. It usually loops forever. | Weak Symbol; Vector Table
+Reset | Bringing the chip to a known starting state. | Power-On Reset; Reset Cause
+Power-On Reset {POR} | The reset generated when power is first applied. | Reset; Brown-Out Reset
+Brown-Out Reset {BOR} | A reset generated when the supply drops below a threshold. | Brown-Out
+Reset Cause | Flags (in RCC CSR on STM32) recording why the chip last reset: pin, power-on, watchdog, software. | Reset; Independent Watchdog
+Boot Mode | What runs after reset: main flash, system memory (bootloader) or SRAM, selected by BOOT0. | BOOT0 Pin; System Memory Bootloader
+BOOT0 Pin | The pin (or option bit) choosing between user flash and the built-in bootloader at reset. | Boot Mode
+System Memory Bootloader | ST's ROM bootloader that can program flash over UART, USB or I2C. | Boot Mode; Bootloader
+Option Bytes | Non-volatile configuration bits in flash: read protection, watchdog defaults, BOR level, boot settings. | Read Protection; Flash Memory Interface
+Read Protection {RDP} | Option-byte setting that stops a debugger reading flash. Level 2 is permanent. | Option Bytes; Firmware Security
+# Memory use
+Memory Budget | Planning how much flash and RAM each part of the firmware may use. | Flash Usage; RAM Usage
+Stack Usage Analysis | Working out worst-case stack depth with -fstack-usage or by measurement. | Stack Painting; gcc -fstack-usage
+Stack Painting | Filling the stack with a pattern at startup and later checking how much was overwritten. | Stack Overflow
+Memory Test | Writing and reading patterns to check RAM works. | Alternating Bit Pattern
+Execute in Place {XIP} | Running code directly from (external) flash without copying it to RAM. | Quad-SPI
+RAM Function | Code copied into RAM and run from there, e.g. to keep running while flash is being written. | Custom Section
+CCM RAM | Core-coupled memory on some STM32s: RAM only the CPU can reach, fast and DMA-free. | SRAM
+SRAM2 | A second RAM block on STM32L4, with parity and retention in Standby mode. | SRAM; Standby Mode
+Memory Alignment of DMA Buffers | DMA buffers must be aligned to their transfer size. | DMA; Alignment

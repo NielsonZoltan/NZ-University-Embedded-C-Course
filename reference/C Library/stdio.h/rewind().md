@@ -1,0 +1,23 @@
+---
+tags: [reference, c-library, c-standard, header-stdio]
+status: stub
+gen: 35dec74ff3b9
+---
+# rewind()
+
+**Go back to the start of a stream**
+
+```c
+#include <stdio.h>
+void rewind(FILE *);
+```
+
+## Related
+- [[stdio.h]]
+- [[C Standard Library]]
+
+## My notes
+
+
+## Sources
+- newlib C library headers (GNU Tools for STM32, `arm-none-eabi/include`); ISO C standard (C17), clause 7

@@ -1,0 +1,33 @@
+---
+tags: [reference, bitfield, stm32l412, i2c]
+status: stub
+gen: 9d6f0b502fcf
+---
+# I2C1_TIMEOUTR.TIMOUTEN
+
+**Clock timeout enable**
+
+| | |
+|---|---|
+| Register | [[I2C1_TIMEOUTR]] |
+| Bits | `[15]` (1 bit) |
+| Access | read-write |
+| Reset value | `0` (`0x0`) |
+| CMSIS macros | `I2C_TIMEOUTR_TIMOUTEN`, `I2C_TIMEOUTR_TIMOUTEN_Msk`, `I2C_TIMEOUTR_TIMOUTEN_Pos` |
+
+## In C
+```c
+I2C1->TIMEOUTR |= I2C_TIMEOUTR_TIMOUTEN;    // set
+I2C1->TIMEOUTR &= ~I2C_TIMEOUTR_TIMOUTEN;   // clear
+if (I2C1->TIMEOUTR & I2C_TIMEOUTR_TIMOUTEN) { }  // test
+```
+
+## Related
+- [[I2C1_TIMEOUTR]]
+
+## My notes
+
+
+## Sources
+- `STM32L412.svd` (STM32CubeIDE device database); RM0394 (STM32L41xxx/42xxx/43xxx/44xxx/45xxx/46xxx reference manual)
+- CMSIS device header `stm32l412xx.h` (STMicroelectronics/cmsis_device_l4)

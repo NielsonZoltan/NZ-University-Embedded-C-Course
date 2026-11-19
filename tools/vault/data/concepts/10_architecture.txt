@@ -1,0 +1,70 @@
+@ 10 Computer Architecture | architecture
+> How a CPU, memory and buses work together. The general ideas behind the Cortex-M specifics in the next section.
+# CPU
+CPU {processor} | Fetches, decodes and executes instructions. | Instruction Set Architecture; Pipeline
+Microcontroller {MCU} | CPU, flash, RAM and peripherals on one chip. | Microprocessor; Peripheral
+Microprocessor | A CPU chip that needs external memory and peripherals; the heart of a PC or a Linux board. | Microcontroller
+System on Chip {SoC} | A chip integrating CPU, memory controllers, peripherals and often GPU and radios. | Microcontroller
+Instruction Set Architecture {ISA} | The instructions, registers and memory model a CPU presents to software. | ARMv7-M; RISC
+RISC | Reduced instruction set: simple, fixed-format instructions; memory accessed only by loads and stores. ARM is RISC. | CISC; Load-Store Architecture
+CISC | Complex instruction set, e.g. x86: instructions can operate on memory directly. | RISC
+Load-Store Architecture | Arithmetic works only on registers; separate load and store instructions move data to and from memory. | RISC; LDR (Thumb)
+CPU Register | A small, very fast storage location inside the CPU. | General-Purpose Registers
+Program Counter {PC} | The register holding the address of the next instruction. | CPU Register; B (Thumb)
+Stack Pointer {SP} | The register holding the top of the stack. | Stack; Main Stack Pointer
+Link Register {LR} | Holds the return address after a function call on ARM. | BL (Thumb); EXC_RETURN
+Status Register | Holds condition flags and CPU state; on Cortex-M it is xPSR. | xPSR; Condition Flags
+Condition Flags | N (negative), Z (zero), C (carry), V (overflow): set by arithmetic, tested by conditional branches. | Status Register; Overflow Flag
+Overflow Flag | Set when a signed result doesn't fit. | Condition Flags; Signed Overflow
+ALU | Arithmetic logic unit: the part of the CPU that adds, subtracts and does bitwise operations. | CPU
+Instruction Cycle | Fetch, decode, execute. | Pipeline
+Pipeline | Overlapping the fetch, decode and execute of successive instructions. Cortex-M4 has a 3-stage pipeline. | Instruction Cycle; Branch Penalty
+Branch Penalty | Cycles lost refilling the pipeline after a taken branch. | Pipeline
+Clock Cycle | One tick of the CPU clock. | System Clock
+Cycles per Instruction | How many clock cycles an instruction takes on average. | Clock Cycle
+Harvard Architecture | Separate buses for instructions and data, so both can be accessed at once. | Von Neumann Architecture
+Von Neumann Architecture | One shared bus and memory space for code and data. | Harvard Architecture
+Modified Harvard Architecture | Separate instruction and data buses but one shared address space: what Cortex-M uses. | Harvard Architecture
+# Memory
+Memory Hierarchy | Registers, cache, RAM, flash, storage: each level bigger and slower. | Cache
+Volatile Memory | Memory that loses its contents without power (RAM). | Non-Volatile Memory
+Non-Volatile Memory | Memory that keeps its contents without power (flash, EEPROM). | Flash Memory
+SRAM | Static RAM: fast, needs no refresh, used for MCU RAM. | Volatile Memory; DRAM
+DRAM | Dynamic RAM: dense but needs refreshing. Used in PCs, rare in MCUs. | SRAM
+Flash Memory | Non-volatile memory erased in pages or sectors and written in words. Holds MCU firmware. | Flash Erase and Program; Flash Wait States
+ROM | Read-only memory, programmed at manufacture. MCUs keep their system bootloader in it. | System Memory Bootloader
+Cache | A small fast memory holding recently used data. Cortex-M4 has none; the STM32 flash accelerator does a similar job. | Flash Accelerator; Cache Coherency
+Cache Coherency | Keeping cached copies consistent with memory, a problem with DMA on CPUs that have a cache. | Cache; DMA
+Address Space | The range of addresses a CPU can generate: 4 GiB on a 32-bit CPU. | Memory Map
+Memory Map | Which address ranges belong to flash, RAM and peripherals. | Address Space; STM32L412 Register Map
+Memory-Mapped I/O | Peripherals controlled by reading and writing addresses, just like memory. | Memory-Mapped Register
+Memory-Mapped Register | A hardware register at a fixed address, read and written through a volatile pointer. | Memory-Mapped I/O; volatile; Pointer to Register
+Port-Mapped I/O | Peripherals in a separate I/O address space reached with special instructions (x86). | Memory-Mapped I/O
+Unaligned Access | Reading a multi-byte value from an address not a multiple of its size. Cortex-M4 allows it for some instructions but it's slower. | Alignment
+Word Access | A 32-bit read or write. Some peripheral registers must be accessed only as words. | Word
+# Buses
+Bus | Shared wires carrying addresses, data and control between parts of a system. | Bus Matrix; AHB
+Bus Matrix | The interconnect letting several bus masters (CPU, DMA) reach several slaves at once. | Bus Master
+Bus Master | A device that can start bus transfers: the CPU, a DMA controller. | Bus Matrix; DMA
+AMBA | ARM's family of on-chip bus standards: AHB, APB, AXI. | AHB; APB
+AHB | Advanced High-performance Bus: the fast bus for memory, DMA and fast peripherals. | APB; Bus Matrix
+APB | Advanced Peripheral Bus: a slower, simpler bus for most peripherals, bridged from AHB. | AHB; Peripheral Clock Enable
+Bus Bridge | Connects two buses, e.g. AHB to APB. | APB
+Wait State | An extra cycle the CPU waits for slow memory. | Flash Wait States
+Bit-Banding | A Cortex-M3/M4 feature mapping each bit of a memory region to its own word, so one bit can be set atomically. | Atomic Operation
+Endianness (CPU) | Cortex-M is little-endian. | Little-Endian
+# Instruction sets
+Assembly Language | Human-readable machine instructions. | Assembler; Disassembly
+Machine Code | The binary instructions the CPU actually runs. | Assembly Language
+Instruction Encoding | How an instruction is packed into bits, e.g. 16-bit or 32-bit Thumb-2. | Thumb-2
+Addressing Mode | How an instruction finds its operand: immediate, register, register plus offset. | LDR (Thumb)
+Immediate Value | A constant encoded inside an instruction. | Addressing Mode
+Calling Convention | The rules for passing arguments, returning values and preserving registers across calls. | AAPCS; Stack Frame
+AAPCS | ARM's procedure call standard: arguments in R0-R3, result in R0, R4-R11 preserved by the callee. | Calling Convention; EABI
+Interrupt (concept) | A hardware signal that pauses normal code to run a handler. | Interrupt Service Routine; Exception (Cortex-M)
+Exception (CPU) | Any event that diverts the CPU to a handler: interrupts, faults, system calls. | Exception (Cortex-M)
+Privilege Level | Whether code may access everything (privileged) or is restricted (unprivileged). | Privileged and Unprivileged
+DMA (concept) | Hardware that moves data between memory and peripherals without the CPU. | DMA
+Watchdog (concept) | A timer that resets the system unless software proves it is alive. | Independent Watchdog; Window Watchdog
+Multicore | Several CPU cores on one chip. | Inter-Processor Communication
+Inter-Processor Communication | Passing data and signals between cores. | Multicore

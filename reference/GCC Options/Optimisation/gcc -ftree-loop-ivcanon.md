@@ -1,0 +1,24 @@
+---
+tags: [reference, gcc-option, optimisation]
+status: stub
+gen: cda239c82d0b
+---
+# gcc -ftree-loop-ivcanon
+
+**Create canonical induction variables in loops.**
+
+```
+-ftree-loop-ivcanon
+```
+
+Turn it off with `-fno-tree-loop-ivcanon`.
+
+## Related
+- [[GCC Options - Optimisation]]
+- [[GCC]]
+
+## My notes
+
+
+## Sources
+- `arm-none-eabi-gcc 13.3.1` `--help=CLASS` output (GNU Tools for STM32); GCC manual, Invoking GCC

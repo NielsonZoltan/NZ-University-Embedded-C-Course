@@ -1,0 +1,90 @@
+@ 01 Number Systems and Data | numbers
+> How computers store numbers and text. Everything else in firmware builds on this: registers are bit patterns, and hex is how you read them.
+# Bases
+Number Base {radix} | The number of distinct digits a positional number system uses: 2 for binary, 10 for decimal, 16 for hex. | Binary; Decimal; Hexadecimal; Octal
+Binary {base 2} | Base 2: every digit (bit) is 0 or 1. The native language of digital hardware. | Bit; Number Base; Hexadecimal
+Decimal {base 10} | Base 10, the everyday number system. | Number Base; Binary
+Hexadecimal {hex, base 16} | Base 16 (0-9, A-F). One hex digit is exactly 4 bits, so hex is a compact way to write binary. | Nibble; Binary; Hex Literal
+Octal {base 8} | Base 8; one digit is 3 bits. In C a leading 0 makes a literal octal, a classic trap (010 == 8). | Octal Literal Trap; Number Base
+Positional Notation | Each digit's value is the digit times the base raised to its position. | Number Base; Bit Weight
+Base Conversion | Turning a number from one base into another, e.g. binary to hex by grouping bits in fours. | Binary; Hexadecimal; Decimal
+Bit Weight | The value a bit contributes when set: bit n is worth 2^n. | Bit; Powers of Two
+Powers of Two | 1, 2, 4, 8 ... 1024, 4096, 65536. Memory sizes, ADC steps and integer ranges are all powers of two. | Bit Weight; Kibibyte
+# Units of data
+Bit | The smallest unit of data: a single 0 or 1. | Byte; Nibble; Binary
+Nibble | Four bits, one hex digit. | Bit; Byte; Hexadecimal
+Byte | Eight bits, the smallest addressable unit of memory on almost every CPU. | Bit; Word; Octet
+Octet | Exactly 8 bits. Used in networking where "byte" might be ambiguous. | Byte
+Word | The CPU's natural data size: 32 bits on ARM Cortex-M. | Halfword; Doubleword; Byte
+Halfword | 16 bits on ARM. | Word
+Doubleword | 64 bits on ARM. | Word
+Kibibyte {KiB} | 1024 bytes. Often loosely written KB. | Powers of Two; Mebibyte
+Mebibyte {MiB} | 1024 KiB = 1,048,576 bytes. | Kibibyte
+Most Significant Bit {MSB} | The bit with the highest weight. In a signed number it is the sign bit. | Least Significant Bit; Sign Bit
+Least Significant Bit {LSB} | The bit with the lowest weight (bit 0). Also: the smallest step of an ADC or DAC. | Most Significant Bit; ADC Resolution
+Most Significant Byte | The byte holding the highest-weight bits of a multi-byte value. | Endianness
+# Integers
+Unsigned Integer | An integer with no sign: n bits hold 0 to 2^n - 1. | Signed Integer; Integer Overflow
+Signed Integer | An integer that can be negative. Almost always stored in two's complement. | Two's Complement; Sign Bit
+Two's Complement | The standard way to store signed integers: negate by inverting all bits and adding 1. Addition works the same as for unsigned. | Signed Integer; Ones' Complement; Sign Extension
+Ones' Complement | Negating by inverting every bit. Has two zeros; obsolete for storage but used in some checksums. | Two's Complement; Internet Checksum
+Sign and Magnitude | Storing a sign bit plus a magnitude. Used by floating point, not by integers. | Two's Complement; IEEE 754
+Sign Bit | The MSB of a signed number: 1 means negative. | Two's Complement; Most Significant Bit
+Sign Extension | Widening a signed value by copying its sign bit into the new upper bits, so -1 stays -1. | Two's Complement; Integer Promotion
+Zero Extension | Widening an unsigned value by filling the new upper bits with 0. | Sign Extension
+Integer Overflow | A result too big for its type. Unsigned wraps around (defined); signed overflow is undefined behaviour in C. | Wraparound; Undefined Behaviour; Saturation Arithmetic
+Wraparound | Unsigned arithmetic going past the maximum back to 0 (or below 0 to the maximum). Defined in C, and useful for timer counters. | Integer Overflow; Modular Arithmetic
+Modular Arithmetic | Arithmetic that wraps at a fixed modulus. Unsigned n-bit maths is arithmetic modulo 2^n. | Wraparound
+Saturation Arithmetic | Clamping a result to the type's min/max instead of wrapping. Common in DSP and control. | Integer Overflow; Saturating Instructions
+Carry | The bit that overflows out of an addition. The CPU records it in a flag. | Overflow Flag; Condition Flags
+Borrow | The bit needed by a subtraction when the minuend is smaller. | Carry
+Integer Range | The min and max a type can hold, e.g. int16_t is -32768 to 32767. | Signed Integer; Unsigned Integer; Fixed-Width Integer Types
+# Bit manipulation
+Bit Mask {mask} | A pattern with 1s in the bit positions you care about, used with AND/OR/XOR to read or change only those bits. | Bitwise AND; Set a Bit; Clear a Bit
+Set a Bit | reg OR= (1U shifted left by n). Makes bit n a 1 and leaves the rest. | Bit Mask; Bitwise OR; Read-Modify-Write
+Clear a Bit | reg AND= NOT(1U shifted left by n). Makes bit n a 0 and leaves the rest. | Bit Mask; Bitwise AND; Bitwise NOT
+Toggle a Bit | reg XOR= (1U shifted left by n). Flips bit n. | Bitwise XOR
+Test a Bit | (reg AND (1U shifted left by n)) is non-zero if bit n is set. | Bitwise AND
+Bit Field (register) | A group of adjacent bits in a register that together hold one setting, e.g. a 2-bit pin mode. | Register Field Access; Memory-Mapped Register
+Register Field Access | Read: (reg AND mask) shifted right by pos. Write: clear the field, then OR in the new value shifted into place. | Bit Field (register); Read-Modify-Write
+Shift Left | Moves bits toward the MSB; each place multiplies by 2. | Logical Shift Right; Bit Weight
+Logical Shift Right | Moves bits toward the LSB filling with 0: divides an unsigned value by 2 per place. | Arithmetic Shift Right
+Arithmetic Shift Right | Moves bits right copying the sign bit: divides a signed value by 2 per place (rounding toward minus infinity). | Logical Shift Right; Sign Extension
+Rotate | A shift where bits falling off one end come back in at the other. | Shift Left; ROR (Thumb)
+Population Count {popcount} | The number of 1 bits in a value. Used in parity and bitmap allocators. | Parity
+Leading Zero Count {CLZ} | The number of 0 bits above the highest set bit. Finds the highest set bit fast. | CLZ (Thumb); Priority Encoder
+Parity | Whether a value has an odd or even number of 1 bits. A one-bit error check. | Parity Bit; Population Count
+Power-of-Two Check | x is a power of two if x is non-zero and (x AND (x - 1)) is 0. | Bit Mask
+Bit Reversal | Reversing the order of bits. Needed for some CRCs and FFTs. | RBIT (Thumb)
+Byte Swap | Reversing the order of bytes in a word, to convert between endiannesses. | Endianness; REV (Thumb)
+Alternating Bit Pattern | 0xAA and 0x55: alternating 1s and 0s, used to test memory and buses for stuck or shorted lines. | Memory Test
+# Representation
+Endianness | The order bytes of a multi-byte value are stored in memory. | Little-Endian; Big-Endian; Byte Swap
+Little-Endian | Least significant byte at the lowest address. x86 and ARM Cortex-M. | Endianness; Big-Endian
+Big-Endian {network byte order} | Most significant byte at the lowest address. Common in network protocols and sensors. | Endianness; Little-Endian
+Fixed-Point Arithmetic | Storing fractions as scaled integers (e.g. millivolts, or Q15). Fast and deterministic on MCUs without an FPU. | Q Format; Floating Point
+Q Format | A fixed-point notation: Qm.n has m integer bits and n fractional bits. Q15 = value / 32768. | Fixed-Point Arithmetic
+Floating Point | Numbers stored as sign, exponent and mantissa, giving a huge range with limited precision. | IEEE 754; Floating-Point Unit
+IEEE 754 | The standard floating-point format. float is 32-bit (about 7 significant digits); double is 64-bit (about 15). | Floating Point; Single Precision; Double Precision
+Single Precision {float32} | 32-bit IEEE 754: 1 sign, 8 exponent, 23 fraction bits. | IEEE 754; Floating-Point Unit
+Double Precision {float64} | 64-bit IEEE 754: 1 sign, 11 exponent, 52 fraction bits. Slow on a Cortex-M4F, whose FPU is single-precision only. | IEEE 754
+Mantissa {significand} | The digits part of a floating-point number. | IEEE 754; Exponent (floating point)
+Exponent (floating point) | The power-of-two scale of a floating-point number. | IEEE 754
+NaN {not a number} | A special float meaning "not a number", e.g. 0/0. Any comparison with NaN is false, even NaN == NaN. | IEEE 754; Infinity (floating point)
+Infinity (floating point) | A special float for results too large to represent, e.g. 1/0. | IEEE 754
+Denormal Number {subnormal} | Tiny floats below the normal range, with reduced precision. Can be slow; FPUs often flush them to zero. | IEEE 754; Flush to Zero
+Flush to Zero | An FPU mode treating denormal numbers as zero for speed. | Denormal Number
+Rounding Error | The small error from storing a value that can't be represented exactly, e.g. 0.1 in binary floating point. | Floating Point; Float Equality Trap
+Float Equality Trap | Comparing floats with == fails on rounding errors; compare against a small tolerance instead. | Rounding Error
+Machine Epsilon | The gap between 1.0 and the next larger float (about 1.2e-7 for float). | Rounding Error
+Binary-Coded Decimal {BCD} | Storing each decimal digit in its own nibble. RTC peripherals often use it. | Nibble; Real-Time Clock
+Gray Code | A binary sequence where consecutive values differ in one bit. Used in rotary encoders and FIFO pointers. | Quadrature Encoder Interface
+# Text
+Character Encoding | The mapping between characters and numbers. | ASCII; UTF-8
+ASCII | 7-bit character encoding: '0' is 0x30, 'A' is 0x41, 'a' is 0x61. | Character Encoding; Control Characters
+Control Characters | ASCII codes 0x00-0x1F and 0x7F: newline, carriage return, tab, null, escape. | ASCII; Line Endings
+Line Endings | How text marks a new line: LF (\n) on Unix, CR LF (\r\n) on Windows and most serial terminals. | Control Characters
+Unicode | The universal character set: a number (code point) for every character in every script. | UTF-8
+UTF-8 | Unicode encoding using 1-4 bytes per character, identical to ASCII for the first 128. | Unicode; ASCII
+Null Terminator | The '\0' byte that marks the end of a C string. | C String
+Hex Dump | Showing memory as rows of hex bytes, usually with an ASCII column. | Hexadecimal

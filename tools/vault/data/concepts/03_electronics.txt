@@ -1,0 +1,82 @@
+@ 03 Electronics Fundamentals | electronics
+> The circuit theory a firmware engineer needs to read schematics, size a resistor, and understand why a pin behaves the way it does.
+# Quantities
+Voltage | The electrical potential difference between two points, in volts (V). Always measured relative to something, usually ground. | Ground; Ohm's Law
+Current | The flow of charge, in amps (A). | Ohm's Law; Kirchhoff's Current Law
+Resistance | Opposition to current, in ohms. | Ohm's Law; Resistor
+Power (electrical) | Energy per second, in watts: P = V × I. | Ohm's Law; Power Dissipation
+Energy (electrical) | Power over time, in joules or watt-hours. Battery capacity is energy. | Battery Capacity
+Battery Capacity | How much charge a battery holds, in mAh; energy is mAh × voltage. | Battery Life Estimation
+Charge | Quantity of electricity, in coulombs. A capacitor stores charge. | Capacitor
+Impedance | Opposition to AC current, combining resistance and reactance; depends on frequency. | Reactance; Resistance
+Reactance | The frequency-dependent opposition of capacitors and inductors. | Impedance
+Frequency | Cycles per second, in hertz (Hz). f = 1 / T. | Period
+Period | Time for one cycle: T = 1 / f. | Frequency
+Duty Cycle | The fraction of a period a signal is high. | PWM
+SI Prefixes | p, n, µ, m, k, M, G: 10^-12 to 10^9. | Engineering Notation
+Engineering Notation | Writing numbers with powers of ten in multiples of 3 so they match SI prefixes (4.7k, 100n). | SI Prefixes
+Decibel {dB} | A logarithmic ratio: 20 log10 for voltage, 10 log10 for power. | Gain; Bandwidth
+# Laws
+Ohm's Law | V = I × R. | Voltage; Current; Resistance
+Kirchhoff's Current Law {KCL} | The currents into a node sum to zero. | Kirchhoff's Voltage Law
+Kirchhoff's Voltage Law {KVL} | The voltages around a closed loop sum to zero. | Kirchhoff's Current Law
+Series Circuit | Components in a chain: the same current flows through all. Resistances add. | Parallel Circuit
+Parallel Circuit | Components side by side: all see the same voltage. Conductances add. | Series Circuit
+Voltage Divider | Two resistors in series: Vout = Vin × R2 / (R1 + R2). | Ohm's Law; ADC Input Scaling
+Current Divider | Parallel branches share current in inverse proportion to their resistance. | Parallel Circuit
+Thevenin Equivalent | Any linear circuit seen from two terminals equals a voltage source plus a series resistance. | Source Impedance
+Superposition | In a linear circuit, the effect of several sources is the sum of each one alone. | Thevenin Equivalent
+Power Dissipation | Power turned into heat in a component, e.g. P = I²R in a resistor. | Thermal Resistance
+# Ground and supplies
+Ground {GND} | The reference point (0 V) all other voltages are measured against. | Common Ground; Ground Plane
+Common Ground | Connected boards must share a ground, or their signal levels mean nothing to each other. | Ground
+Ground Plane | A solid copper layer of ground on a PCB: a low-impedance return path for every signal, cutting noise and EMI. | Ground; PCB Layout
+Ground Loop | Multiple ground paths forming a loop that picks up noise currents. | Ground
+Supply Rail | A power net at a fixed voltage, e.g. 3V3 or 5V. | Ground
+Decoupling Capacitor | A small capacitor (often 100 nF) right at an IC's power pin, supplying fast current and shunting noise. | Bypass Capacitor; Capacitor
+Bypass Capacitor | Another name for a decoupling capacitor; sometimes means the bulk capacitor. | Decoupling Capacitor
+Bulk Capacitor | A larger capacitor that supplies slower current surges on a board. | Decoupling Capacitor
+Brown-Out | A supply dip below the voltage a circuit needs, which can corrupt a running MCU. | Brown-Out Reset
+Inrush Current | The surge when power is first applied and capacitors charge. | Bulk Capacitor
+# AC and signals
+Direct Current {DC} | Current flowing one way, at a steady value. | Alternating Current
+Alternating Current {AC} | Current that reverses direction periodically. | Direct Current
+RMS {root mean square} | The DC value that would deliver the same power as an AC signal. | Alternating Current
+Peak-to-Peak | The difference between a signal's highest and lowest values. | Ripple
+Ripple | The small AC variation left on a DC supply. | Peak-to-Peak; Switching Regulator
+Phase | The time offset of a periodic signal, expressed in degrees. | Frequency
+Gain-Bandwidth Product | For an op-amp, gain × bandwidth is roughly constant: more gain means less bandwidth. | Op-Amp; Bandwidth
+Bandwidth | The range of frequencies a circuit passes well. | Low-Pass Filter; Gain-Bandwidth Product
+Gain | The ratio of output to input. | Decibel; Op-Amp
+# RC and filters
+RC Circuit | A resistor and capacitor: the basic timing and filtering circuit. | Time Constant; Low-Pass Filter
+Time Constant {tau} | τ = R × C. A capacitor charges to about 63% in 1τ and is effectively full after 5τ. | RC Circuit
+Low-Pass Filter | Passes low frequencies, attenuates high ones. An RC low-pass has cutoff fc = 1 / (2πRC). | RC Circuit; Cutoff Frequency; Anti-Aliasing Filter
+High-Pass Filter | Passes high frequencies, blocks DC and low frequencies. | Low-Pass Filter
+Band-Pass Filter | Passes a range of frequencies. | Low-Pass Filter
+Cutoff Frequency | The frequency where a filter's output has dropped 3 dB (to about 70.7%). | Low-Pass Filter; Decibel
+LC Circuit | An inductor and capacitor: resonates at f = 1 / (2π√(LC)). | Resonance
+Resonance | The frequency where a circuit's reactances cancel, giving a peak or dip. | LC Circuit
+# Signal integrity
+Signal Integrity | Whether a signal arrives clean: no ringing, reflections or excessive noise. | Ringing; Reflection
+Ringing | Oscillation after a fast edge, from inductance and capacitance in the path. | Signal Integrity; Series Termination
+Reflection | Part of a signal bouncing back from an impedance mismatch on a long trace. | Transmission Line; Series Termination
+Transmission Line | A trace long enough relative to the edge speed that it must be treated as having a characteristic impedance. | Characteristic Impedance
+Characteristic Impedance | The impedance a transmission line presents, e.g. 50 Ω. | Transmission Line
+Series Termination | A small resistor at the driver to damp ringing and reflections. | Ringing
+Crosstalk | A signal coupling into a neighbouring trace. | Signal Integrity
+EMI {electromagnetic interference} | Unwanted electromagnetic energy that disturbs circuits. | EMC; Slew Rate
+EMC {electromagnetic compatibility} | A device neither emitting too much interference nor being upset by it. Products must pass EMC tests. | EMI
+ESD {electrostatic discharge} | A sudden static discharge that can damage inputs; handle boards with care and protect connectors. | TVS Diode
+Slew Rate | How fast a voltage changes (V/µs). Faster edges mean more EMI. | GPIO Output Speed; Rise Time
+Source Impedance | The resistance of whatever drives a signal. High source impedance slows ADC sampling. | ADC Sample Time
+Input Impedance | The resistance an input presents to the signal driving it. | Source Impedance
+Loading | An input drawing enough current to change the voltage it is measuring. | Input Impedance
+# Measurement
+Multimeter | Measures voltage, current, resistance and continuity. | Continuity Test
+Continuity Test | A multimeter mode that beeps when two points are connected. Done with the power off. | Multimeter
+Oscilloscope {scope} | Shows voltage over time, so you can see edges, noise and timing. | Logic Analyzer; Probe
+Probe | The lead connecting an instrument to a circuit; scope probes are usually 10:1 to reduce loading. | Oscilloscope
+Bench Power Supply | An adjustable lab supply with a current limit. Set the limit low when powering a new board. | Current Limit
+Current Limit | The maximum current a supply will deliver. Protects a board with a short. | Bench Power Supply
+Function Generator | An instrument producing sine, square and other test waveforms. | Oscilloscope

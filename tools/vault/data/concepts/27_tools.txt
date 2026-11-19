@@ -1,0 +1,43 @@
+@ 27 Tools and Workflow | tools
+> The tools you work in every day: version control, editors, build and CI.
+# Version control
+Version Control | Recording every change to the code so you can go back, compare and collaborate. | Git
+Git | The distributed version-control system the course uses. | Commit; Branch (git); Remote (git)
+Repository {repo} | A project's files plus their full history. | Git
+Commit | A saved snapshot of changes with a message. | Git; Commit Message
+Commit Message | A short summary of what changed and why. | Commit
+Staging Area {index} | Where you collect changes (git add) before committing them. | Commit
+Branch (git) | An independent line of development. | Merge (git); Pull Request
+Merge (git) | Combining the changes from two branches. | Merge Conflict
+Merge Conflict | Two branches changed the same lines; you choose the final version and commit it. | Merge (git)
+Rebase | Replaying commits on top of another branch for a linear history. | Merge (git)
+Remote (git) | A copy of the repository on a server like GitHub. | Push and Pull
+Push and Pull | Sending your commits to a remote and fetching theirs. | Remote (git)
+Fork | Your own server-side copy of someone else's repository. | Pull Request
+Pull Request {PR} | A request to merge a branch, with review and discussion. | Code Review; Branch (git)
+gitignore | A file listing paths git should not track, like build outputs. | Git
+git bisect | Binary-searching history to find the commit that introduced a bug. | Bisection
+Tag (git) | A name for a specific commit, usually a release version. | Semantic Versioning
+Git Submodule | A repository nested inside another at a fixed commit. | Git
+Git LFS | Large File Storage: keeps big binaries out of the main git history. | Git
+# Environment
+IDE | Integrated development environment: editor, build and debugger in one (STM32CubeIDE). | STM32CubeIDE; VS Code
+VS Code | A popular editor; with extensions it can build and debug STM32 projects. | IDE
+Eclipse | The IDE platform STM32CubeIDE is built on. | STM32CubeIDE
+MSYS2 | A Windows environment providing GCC and Unix tools; used for the course's desktop C exercises. | GCC
+Command Line | Typing commands in a shell instead of clicking. Makes builds repeatable and scriptable. | Shell
+Shell | The program that runs your commands: bash, PowerShell, cmd. | Command Line
+Environment Variable | A named setting in the shell environment, like PATH. | PATH
+PATH | The list of folders the shell searches for programs. | Environment Variable
+Python for Firmware Tools | Python scripts for test fixtures, serial logging, code generation and data analysis. | Serial Terminal
+# Process
+Continuous Integration {CI} | Automatically building and testing every push (GitHub Actions). | Regression Testing; Pull Request
+Code Formatter | A tool that formats code consistently (clang-format). | Coding Standard
+Linter | A tool that flags suspicious or non-standard code. | Static Analysis
+Documentation | READMEs, comments and design notes explaining how and why. | Doxygen
+Design Review | Reviewing a design before building it. | Code Review
+Issue Tracker | A list of bugs and tasks (GitHub Issues, Jira). | Pull Request
+Release Process | The steps to build, test, tag and publish a firmware version. | Tag (git); Version Information in Firmware
+Anki | Spaced-repetition flashcard app; the course's flashcards live in flashcards/. | Spaced Repetition
+Spaced Repetition | Reviewing material at growing intervals so it moves into long-term memory. | Anki
+Obsidian | A markdown note app where wiki-links connect notes into a graph. This vault is opened in it. | Firmware - Map

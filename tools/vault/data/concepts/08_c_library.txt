@@ -1,0 +1,41 @@
+@ 08 C Standard Library | c-library
+> What the standard library gives you, which parts are safe on a microcontroller, and how it connects to your hardware. Individual functions are in reference/C Library.
+# Library
+C Standard Library | The functions and headers every hosted C implementation provides: string.h, stdio.h, stdlib.h, math.h and more. | newlib; Freestanding vs Hosted
+Freestanding vs Hosted | A hosted implementation has the full library and an OS; a freestanding one (typical firmware) guarantees only a few headers like stdint.h. | C Standard Library
+newlib | The C library in the ARM GNU toolchain, designed for embedded systems. | newlib-nano; Syscalls
+newlib-nano | A smaller newlib build (--specs=nano.specs) with a lighter printf and malloc. | newlib
+Syscalls | Low-level functions newlib calls for I/O and memory (_write, _read, _sbrk). You implement them for your board. | Retargeting printf; sbrk
+Retargeting printf | Implementing _write (or __io_putchar) so printf output goes to a UART or SWO. | Syscalls; UART; SWO
+sbrk | The function malloc calls to grow the heap; on an MCU it just moves a pointer into RAM. | Heap; Syscalls
+Semihosting | A way for target code to use the debugger host's I/O (printf to the IDE console). Hangs with no debugger attached. | Debugger
+Reentrancy | Code is reentrant if it can safely be interrupted and called again before finishing. strtok and some printf builds are not. | Interrupt Service Routine; Thread Safety
+Thread Safety | Being safe to call from several threads at once. | Reentrancy; Mutex
+errno | A global error code set by some library functions. | errno.h
+# Headers
+stdint.h | Fixed-width integer types (uint8_t, int32_t) and their limits. | Fixed-Width Integer Types
+stdbool.h | bool, true and false (built in from C23). | bool (C)
+stddef.h | size_t, ptrdiff_t, NULL and offsetof. | size_t; offsetof
+offsetof | A macro giving a member's byte offset inside a struct. | Struct Padding
+limits.h | Limits of the integer types: INT_MAX, UINT8_MAX is in stdint.h. | Integer Range
+stdarg.h | Macros for variadic functions: va_list, va_start, va_arg, va_end. | Variadic Function
+assert.h | The assert macro, disabled when NDEBUG is defined. | Assertion
+errno.h | errno and error codes like EINVAL. | errno
+stdatomic.h | C11 atomic types (_Atomic, atomic_int) and operations like atomic_fetch_add. | C11 Atomics; Atomic Operation
+inttypes.h | printf/scanf format macros for fixed-width types, like PRIu32. | stdint.h; printf Format Specifiers
+# Formatted I/O
+printf Format Specifiers | %d signed, %u unsigned, %x hex, %c char, %s string, %p pointer, %f float, %% a percent sign. | printf()
+Field Width and Padding | %02X: at least 2 characters, padded with zeros. | printf Format Specifiers
+Float printf on newlib-nano | newlib-nano's printf leaves out %f unless you link with -u _printf_float. | newlib-nano
+snprintf Safety | snprintf takes the buffer size and never writes past it; sprintf can overflow. | snprintf(); Buffer Overflow
+Format String Bug | Passing user data as a format string (printf(s)) can crash or leak data. | Security
+# Memory and strings
+Memory Copy Overlap | memcpy requires non-overlapping areas; use memmove if they may overlap. | memcpy(); memmove()
+String Copy Pitfalls | strcpy has no bounds check, and strncpy may not add a '\0'. Use snprintf or a bounded copy. | strcpy(); strncpy()
+String to Number Conversion | strtol and strtoul report errors and where parsing stopped; atoi reports nothing. | strtol(); atoi()
+Character Classification | ctype.h functions like isdigit and toupper. Pass them unsigned char values. | ctype.h
+Sorting and Searching | qsort and bsearch work on any array using a comparison function. | qsort(); Function Pointer
+Pseudo-Random Number | rand() gives repeatable pseudo-random numbers; use the hardware RNG for anything security-related. | Random Number Generator
+Math Library | math.h functions: sqrt, sin, atan2, fabs. Link with -lm. Use the f versions (sinf) on a single-precision FPU. | Floating-Point Unit; libm
+libm | The math library; linked with -lm. | Math Library
+Time Functions | time.h: time_t, struct tm, mktime, strftime. On an MCU, time comes from the RTC. | Real-Time Clock

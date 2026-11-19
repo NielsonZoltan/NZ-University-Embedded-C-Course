@@ -1,0 +1,38 @@
+@ 16 GPIO and Digital IO | gpio
+> Pins: the simplest peripheral and the one every other peripheral goes through. Week 2 of the course.
+# GPIO
+GPIO {general-purpose input/output} | A pin software can drive high or low or read. | GPIO Mode; STM32L412 GPIOA; HAL GPIO Driver
+GPIO Port | A group of up to 16 pins (GPIOA, GPIOB ...) sharing one set of registers. | GPIO
+Pin Naming | STM32 pins are named by port and number: PA5 is port A, pin 5. | GPIO Port
+GPIO Mode | Input, output, alternate function or analog, set by the MODER register. | GPIOA_MODER; Alternate Function
+GPIO Input Mode | The pin is read through the input data register (IDR). | GPIOA_IDR; Floating Input
+GPIO Output Mode | The pin is driven from the output data register (ODR). | GPIOA_ODR; Push-Pull Output
+GPIO Analog Mode | Disconnects the digital input: for ADC pins and to save power on unused pins. The STM32L4 reset default. | ADC; Floating Pin Power Drain
+Alternate Function {AF} | Hands a pin to a peripheral (UART TX, SPI SCK, TIM channel). The AF number comes from the datasheet. | GPIOA_AFRL; Pin Multiplexing
+Pin Multiplexing | Each pin can serve several functions; you choose one, which is why pin planning matters. | Alternate Function; Pinout
+Pinout | Which signal is on which pin of a package or board. | Pin Multiplexing; NUCLEO-L412KB
+Push-Pull Output | Actively drives both high and low. | Open-Drain Output; GPIOA_OTYPER
+Open-Drain Output | Only pulls low; a pull-up makes the high. Lets several devices share a line. | Wired-AND; I2C; Pull-Up Resistor
+Pull-Up Resistor | Weakly holds a line high when nothing drives it. STM32 pins have internal ones of about 40 kΩ. | Pull-Down Resistor; GPIOA_PUPDR
+Pull-Down Resistor | Weakly holds a line low when nothing drives it. | Pull-Up Resistor
+Floating Input | An input with nothing driving it and no pull: reads random values and picks up noise. | Pull-Up Resistor
+GPIO Output Speed | The OSPEEDR setting controlling edge rate. Use the slowest that works to reduce EMI. | Slew Rate; GPIOA_OSPEEDR
+Drive Strength | How much current a pin can source or sink. About 20 mA absolute max per STM32 pin; plan for a few mA. | Absolute Maximum Ratings
+Five-Volt Tolerant Pin {FT} | A pin that can take 5 V inputs even though the chip runs at 3.3 V (only while configured as input/AF). | Level Shifter
+BSRR Atomic Set and Reset | Writing GPIOx BSRR sets or resets pins in one write, with no read-modify-write and so no race with interrupts. | GPIOA_BSRR; Read-Modify-Write
+GPIO Lock | The LCKR register can freeze a pin's configuration until the next reset. | GPIOA_LCKR
+Current-Limiting Resistor | A resistor in series with an LED or input to keep current safe. | LED; Ohm's Law
+# Inputs
+Debouncing | Filtering the rapid on-off bounce of a mechanical switch (1-20 ms) in hardware or software. | Push Button; Schmitt Trigger
+Software Debounce | Accepting a new button state only after it has been stable for some milliseconds. | Debouncing
+Button Matrix | Buttons wired in rows and columns, scanned to read many keys with few pins. | Keypad Scanning
+Keypad Scanning | Driving one row at a time and reading the columns. | Button Matrix
+Charlieplexing | Driving many LEDs from few pins using tri-state outputs. | Tri-State; LED
+Bit-Banging | Implementing a protocol by toggling GPIOs in software instead of using a peripheral. | Software SPI
+Software SPI | SPI implemented by bit-banging GPIOs. | Bit-Banging; SPI
+# External interrupts
+EXTI | The extended interrupt controller: turns pin edges (and some internal events) into interrupts or wake-ups. | EXTI Line; STM32L412 EXTI; NVIC
+EXTI Line | One input of the EXTI: lines 0-15 come from pins with that number on any port, chosen in SYSCFG. | EXTI; System Configuration Controller
+Edge Detection | Triggering on rising, falling or both edges of a signal. | EXTI; Rising Edge
+System Configuration Controller {SYSCFG} | STM32 peripheral routing EXTI lines to ports and holding misc settings like memory remap. | EXTI Line; STM32L412 SYSCFG
+Interrupt on Change | An interrupt when an input changes state, the EXTI's main job. | EXTI
