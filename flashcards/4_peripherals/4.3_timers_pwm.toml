@@ -1,0 +1,48 @@
+deck = "4 Peripherals::4.3 Timers and PWM"
+description = "Prescalers, auto-reload, PWM, input capture. (Week 3)"
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "w;8s.:k$@."  # permanent Anki ID: don't edit or copy
+front = "Timer prescaler (PSC) and auto-reload (ARR)"
+back = "PSC divides the input clock. ARR is the count the timer counts up to before it overflows."
+extra = "f_update = f_clk / ((PSC+1) * (ARR+1))"
+tags = ["week3"]
+
+[[card]]
+guid = "Fxq:NDEjbT"  # permanent Anki ID: don't edit or copy
+front = "PWM and duty cycle"
+back = "Pulse Width Modulation: a fixed-frequency square wave. Duty cycle = on-time / period. On STM32 it is set by CCR relative to ARR."
+tags = ["week3"]
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "Ib8Y7.0pXD"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Timer clock 32 MHz, PSC = 31999, ARR = 999. Tick rate and update rate?"
+back = "Tick: 32 MHz / 32000 = 1 kHz (1 ms). Update: 1 kHz / 1000 = 1 Hz."
+extra = "The +1 matters: PSC and ARR both count from 0."
+
+[[card]]
+guid = "8=f%H<SA{"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "PWM duty cycle from the registers"
+back = "duty = CCR / (ARR + 1)"
+extra = "ARR = 999, CCR = 250 gives 25%"
+
+[[card]]
+guid = "Ic|KxRDbgz"  # permanent Anki ID: don't edit or copy
+front = "Input capture"
+back = "On an edge at the pin, the timer copies its counter into a CCR register. Two captures give a period or pulse width."
+
+[[card]]
+guid = "e_^kfJ6XJP"  # permanent Anki ID: don't edit or copy
+front = "Elapsed time across a counter wrap-around"
+back = "`elapsed = now - start;` using unsigned types of the counter's width. Unsigned subtraction wraps correctly."
+extra = "Works with `HAL_GetTick()` too, even after its 49-day rollover."
+
+[[card]]
+guid = "ND]Ds#?Zu^"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "Timer counter width on STM32L4"
+back = "TIM2 is 32-bit. Most other timers are 16-bit (max ARR 65535)."

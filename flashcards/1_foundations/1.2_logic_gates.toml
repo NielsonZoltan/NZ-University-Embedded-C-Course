@@ -1,0 +1,131 @@
+deck = "1 Foundations::1.2 Logic Gates"
+description = "Gate behaviour and truth tables. Needed for bitwise operators."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "o:_E*0Q@DZ"  # permanent Anki ID: don't edit or copy
+front = "AND gate: output is 1 when?"
+back = "All inputs are 1"
+extra = "C: `a & b` (bitwise) / `a && b` (logical)"
+priority = 1
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "hpzh;KDB>-"  # permanent Anki ID: don't edit or copy
+front = "OR gate: output is 1 when?"
+back = "At least one input is 1"
+extra = "C: `a | b` / `a || b`"
+priority = 1
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "v4hNJh(Kfx"  # permanent Anki ID: don't edit or copy
+front = "NOT gate (inverter)"
+back = "Output is the opposite of the input"
+extra = "C: `~a` (bitwise) / `!a` (logical). Symbol: triangle with a bubble."
+priority = 1
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "yg0yCDTavl"  # permanent Anki ID: don't edit or copy
+front = "NAND gate: output is 0 when?"
+back = "Only when all inputs are 1 (AND, then inverted)"
+extra = "C: `~(a & b)`. Universal gate: can build any logic from NANDs alone."
+priority = 1
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "H3o|t`@|oc"  # permanent Anki ID: don't edit or copy
+front = "NOR gate: output is 1 when?"
+back = "Only when all inputs are 0 (OR, then inverted)"
+extra = "C: `~(a | b)`. Also a universal gate."
+priority = 1
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "F0MUN&`Gy_"  # permanent Anki ID: don't edit or copy
+front = "XOR gate: output is 1 when?"
+back = "Inputs differ (odd number of 1s)"
+extra = "C: `a ^ b`. Used for toggling bits, parity, and adders."
+priority = 1
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "iu&3Pj#cwi"  # permanent Anki ID: don't edit or copy
+front = "XNOR gate: output is 1 when?"
+back = "Inputs are equal"
+extra = "C: `~(a ^ b)`. Equality comparator."
+priority = 1
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "k$[!mf3;kW"  # permanent Anki ID: don't edit or copy
+front = "What does the bubble (small circle) on a gate symbol mean?"
+back = "Inversion (NOT) at that input or output"
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "h`B&Pb^PxK"  # permanent Anki ID: don't edit or copy
+front = "Which gates are 'universal'?"
+back = "NAND and NOR. Either one alone can implement any logic function."
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "umg6+bk|u="  # permanent Anki ID: don't edit or copy
+front = "De Morgan: `~(a & b)` = ?"
+back = "`~a | ~b`"
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "nkmr2N2:9z"  # permanent Anki ID: don't edit or copy
+front = "De Morgan: `~(a | b)` = ?"
+back = "`~a & ~b`"
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "w+CHu=>;M["  # permanent Anki ID: don't edit or copy
+front = "XOR truth table"
+back = '''
+```
+a b | y
+0 0 | 0
+0 1 | 1
+1 0 | 1
+1 1 | 0
+```
+'''
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "DIaV2/&RTi"  # permanent Anki ID: don't edit or copy
+front = "Half adder: sum and carry from which gates?"
+back = "Sum = a XOR b, Carry = a AND b"
+priority = 3
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "kd8O&5j*@M"  # permanent Anki ID: don't edit or copy
+front = "SR latch: what are S and R, and which input state is forbidden?"
+back = "S = set (Q=1), R = reset (Q=0). S=R=1 is invalid for a NOR latch."
+extra = "A latch holds its state. It is the basic 1-bit memory."
+priority = 3
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "e0>pYP)f/j"  # permanent Anki ID: don't edit or copy
+front = "Latch vs flip-flop?"
+back = "Latch: level-sensitive (transparent while enabled). Flip-flop: edge-triggered (samples on a clock edge)."
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "gk<Ggy;7$$"  # permanent Anki ID: don't edit or copy
+front = "D flip-flop behaviour"
+back = "On the active clock edge, Q takes the value of D, and holds it until the next edge."
+tags = ["logic", "digital"]
+
+[[card]]
+guid = "Piu6Hr`a]}"  # permanent Anki ID: don't edit or copy
+front = "Timer symbols in logic diagrams: on-delay (TON) vs off-delay (TOF)?"
+back = "TON: output goes ON only after the input has stayed ON for time t. TOF: output stays ON for time t after the input goes OFF."
+priority = 3
+tags = ["logic", "digital"]

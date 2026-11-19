@@ -1,0 +1,143 @@
+deck = "2 C Language::2.3 Keywords and Memory"
+description = "volatile, static, const, extern, pointers, stack and heap."
+priority = 1  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "s%pDVe8}<]"  # permanent Anki ID: don't edit or copy
+front = "`volatile`"
+back = "Tells the compiler the value can change outside normal program flow (hardware register, ISR, DMA), so every access must really read or write memory. It is never cached or optimised away."
+tags = ["c"]
+
+[[card]]
+guid = "iDYETOL2~7"  # permanent Anki ID: don't edit or copy
+front = "`static` (on a local variable)"
+back = "Keeps its value between calls. Stored in .data/.bss, not on the stack."
+tags = ["c"]
+
+[[card]]
+guid = "kATI@/?[[q"  # permanent Anki ID: don't edit or copy
+front = "`static` (on a global or function)"
+back = "Internal linkage: only visible inside that .c file."
+tags = ["c"]
+
+[[card]]
+guid = "yh6V8AM=Sz"  # permanent Anki ID: don't edit or copy
+front = "`const`"
+back = "Read-only through this name. On MCUs, const globals usually live in flash."
+tags = ["c"]
+
+[[card]]
+guid = "v}THq*P|RJ"  # permanent Anki ID: don't edit or copy
+front = "`extern`"
+back = "Declares a variable or function defined in another file. It does not allocate storage."
+tags = ["c"]
+
+[[card]]
+guid = "QY-v7|!;sK"  # permanent Anki ID: don't edit or copy
+front = "Why use `uint8_t`/`uint32_t` instead of `int`?"
+back = "Fixed, known width (from `<stdint.h>`). `int` size depends on the platform."
+tags = ["c"]
+
+[[card]]
+guid = "vQ7+i>/man"  # permanent Anki ID: don't edit or copy
+front = "Pointer"
+back = "A variable that holds a memory address."
+tags = ["c"]
+
+[[card]]
+guid = "mdXuI]=R:`"  # permanent Anki ID: don't edit or copy
+front = "Stack vs heap"
+back = "Stack: automatic locals, LIFO, fast, fixed size. Heap: `malloc`/`free`, dynamic. Often avoided in embedded because of fragmentation and non-determinism."
+priority = 2
+tags = ["c", "memory"]
+
+[[card]]
+guid = "c1n$ki@Z0}"  # permanent Anki ID: don't edit or copy
+front = "Macro (`#define`) vs `static inline` function?"
+back = "A macro is textual substitution: no type checks, and arguments can be evaluated twice. An inline function is type-safe and usually just as fast."
+priority = 2
+tags = ["c"]
+
+[[card]]
+guid = "fW,M,kLWow"  # permanent Anki ID: don't edit or copy
+front = "`arr[i]` is defined as?"
+back = "`*(arr + i)`. An array name used in an expression becomes a pointer to its first element: `&arr[0]`."
+
+[[card]]
+guid = "g>5cjOKLP/"  # permanent Anki ID: don't edit or copy
+front = "Pointer arithmetic: if `uint32_t *p`, what does `p + 1` add to the address?"
+back = "4 bytes: `sizeof(*p)`. Pointer arithmetic counts in elements, not bytes."
+
+[[card]]
+guid = "bBKU5Y]&1P"  # permanent Anki ID: don't edit or copy
+front = "`NULL`"
+back = "A pointer to nothing (address 0). Dereferencing it is undefined behaviour; on an STM32 it usually ends in a HardFault or garbage."
+extra = "Check pointers that might be NULL before using them."
+
+[[card]]
+guid = "A[JU&.)jqV"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "`void *`"
+back = "A generic pointer to any type. You must cast it before dereferencing. `malloc` returns one."
+
+[[card]]
+guid = "paQlpN{:{g"  # permanent Anki ID: don't edit or copy
+front = "Write to a hardware register at a fixed address in plain C"
+back = '''
+```
+#define GPIOA_ODR (*(volatile uint32_t *)0x48000014)
+GPIOA_ODR |= (1U << 5);
+```
+'''
+extra = "Cast the address to a volatile pointer, then dereference it. CMSIS headers do exactly this behind GPIOA->ODR."
+
+[[card]]
+guid = "K)Q`,PvL+o"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "`const volatile uint32_t` makes sense when?"
+back = "A read-only hardware status register: your code may not write it (const), but the hardware changes it (volatile)."
+
+[[card]]
+guid = "B0tsEitfm}"  # permanent Anki ID: don't edit or copy
+front = "`enum` values: where do they start, and how do they count?"
+back = "From 0, adding 1 each, unless you set a value. `enum { A, B = 5, C };` gives A=0, B=5, C=6."
+
+[[card]]
+guid = "JLs9>>}M^u"  # permanent Anki ID: don't edit or copy
+front = "`switch`: what happens without `break`?"
+back = "Execution falls through into the next case."
+extra = "Sometimes deliberate. Mark it with a `/* fallthrough */` comment."
+
+[[card]]
+guid = "s~rO!/?g.P"  # permanent Anki ID: don't edit or copy
+front = "`break` vs `continue`"
+back = "`break` leaves the loop (or switch). `continue` skips to the next iteration."
+
+[[card]]
+guid = "tg*-,K;RM?"  # permanent Anki ID: don't edit or copy
+front = "Why does embedded `main()` end in `while (1)`?"
+back = "There's no OS to return to. If main returned, the CPU would run into whatever the startup code does next (often a hang loop)."
+
+[[card]]
+guid = "xO[7zin8!7"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "`void f()` vs `void f(void)` in C"
+back = "`f(void)` takes no arguments. `f()` means \"arguments unspecified\" (before C23), so the compiler won't catch wrong calls."
+
+[[card]]
+guid = "k0d.{(pZz#"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Designated initialisers"
+back = "`PinConfig c = { .pin = 3, .mode = 1 };` Members you leave out are set to zero."
+
+[[card]]
+guid = "wj!K!o|]p8"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Scope vs lifetime"
+back = "Scope: where in the code a name is visible. Lifetime: how long the storage exists. A `static` local has block scope but lives for the whole program."
+
+[[card]]
+guid = "qj?RJt?GhF"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Struct bit-fields (`uint8_t mode : 2;`): why not use them for hardware registers?"
+back = "Bit order and packing are implementation-defined. Use masks and shifts for registers and wire formats."

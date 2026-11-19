@@ -1,0 +1,55 @@
+deck = "2 C Language::2.6 Build and Toolchain"
+description = "How source becomes a binary, and the gcc flags you need."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "KPvJ/OvK?3"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "The four stages of building a C program"
+back = "Preprocess (.c to .i), compile (to assembly .s), assemble (to object .o), link (objects to .elf)."
+
+[[card]]
+guid = "dao=2G},lH"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "gcc: `-c` and `-o`"
+back = "`-c`: compile only, producing a .o file (no linking). `-o name`: the output file name."
+
+[[card]]
+guid = "m&%r(C]M^:"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "gcc: `-Wall -Wextra`"
+back = "Turn on most warnings. Always use them, and read them."
+extra = "`-Werror` turns warnings into errors."
+
+[[card]]
+guid = "p@ff?nSRjI"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "gcc optimisation levels: `-O0`, `-Og`, `-Os`, `-O2`"
+back = "-O0: none (easiest to debug). -Og: light, debug-friendly. -Os: smallest code. -O2: fast code."
+extra = "Code that only works at -O0 usually has a missing volatile or undefined behaviour."
+
+[[card]]
+guid = "cmGX5qCFVJ"  # permanent Anki ID: don't edit or copy
+front = "gcc: `-g`, `-I`, `-D`"
+back = "`-g`: include debug info. `-I path`: add an include folder. `-DNAME=value`: define a macro."
+
+[[card]]
+guid = "Jyo&&XM?/_"  # permanent Anki ID: don't edit or copy
+front = "What does `arm-none-eabi-gcc` mean?"
+back = "A gcc that targets ARM, for no operating system (bare metal), using the Embedded ABI."
+
+[[card]]
+guid = "N:,UW%}/z7"  # permanent Anki ID: don't edit or copy
+front = "Cross-compiling"
+back = "Building on one machine (your PC) for a different CPU (the STM32's ARM core)."
+
+[[card]]
+guid = "lTZJKC1ES4"  # permanent Anki ID: don't edit or copy
+front = ".elf vs .hex vs .bin"
+back = ".elf: the full output (code, addresses, and debug symbols). The debugger uses it.\n.hex: code plus addresses, as text.\n.bin: the raw bytes only; you supply the address when flashing."
+
+[[card]]
+guid = "Q%BYE_5eAk"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "What does a Makefile (or CMake) do?"
+back = "Describes how to build the project and rebuilds only the files that changed. STM32CubeIDE generates makefiles for you."

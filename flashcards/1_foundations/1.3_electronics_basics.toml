@@ -1,0 +1,122 @@
+deck = "1 Foundations::1.3 Electronics Basics"
+description = "Units, Ohm's law, dividers, frequency and period."
+priority = 1  # default for this file: 1 know cold, 2 understand, 3 reference
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "GWR|$:X[C:"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "SI prefix: p (pico)"
+back = "10^-12"
+
+[[card]]
+guid = "ho}FnnJ?J%"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "SI prefix: n (nano)"
+back = "10^-9"
+
+[[card]]
+guid = "mmM3,26#1K"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "SI prefix: µ (micro)"
+back = "10^-6"
+extra = "Often typed as u: 10uF"
+
+[[card]]
+guid = "ro>siFR,{~"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "SI prefix: m (milli)"
+back = "10^-3"
+
+[[card]]
+guid = "DYoP%`Hi`W"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "SI prefix: k (kilo)"
+back = "10^3"
+
+[[card]]
+guid = "p&?EJ`5LU#"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "SI prefix: M (mega)"
+back = "10^6"
+extra = "Capital M. Lower-case m is milli."
+
+[[card]]
+guid = "KZWee:yrP0"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "SI prefix: G (giga)"
+back = "10^9"
+
+[[card]]
+guid = "jBxMvE6d||"  # permanent Anki ID: don't edit or copy
+front = "100 nF in µF? 4k7 in ohms?"
+back = "0.1 µF. 4700 Ω."
+extra = "Schematics put the prefix where the decimal point goes: 4k7 = 4.7k, 2R2 = 2.2 Ω."
+
+[[card]]
+guid = "nJ5&Xig]p)"  # permanent Anki ID: don't edit or copy
+front = "Ohm's law"
+back = "V = I × R"
+extra = "3.3 V across 1 kΩ: I = 3.3 mA"
+
+[[card]]
+guid = "QcM]Qt9f["  # permanent Anki ID: don't edit or copy
+front = "Electrical power: three forms"
+back = "P = V × I = I² × R = V² / R"
+
+[[card]]
+guid = "y4wG-I~XvR"  # permanent Anki ID: don't edit or copy
+front = "Voltage divider output"
+back = "Vout = Vin × R2 / (R1 + R2)"
+extra = "R2 is the bottom resistor (to ground). Two equal resistors halve the voltage."
+
+[[card]]
+guid = "zNN,G4dKkZ"  # permanent Anki ID: don't edit or copy
+front = "Resistors in series? In parallel?"
+back = "Series: add (R1 + R2).\nParallel: 1/R = 1/R1 + 1/R2. Two equal resistors in parallel = half."
+
+[[card]]
+guid = "d9@vF3m3K7"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Capacitors in series? In parallel?"
+back = "Parallel: add. Series: 1/C = 1/C1 + 1/C2. The opposite of resistors."
+
+[[card]]
+guid = "JGV^rZ1xF?"  # permanent Anki ID: don't edit or copy
+front = "In a series circuit, what's the same everywhere? In parallel?"
+back = "Series: the same current. Parallel: the same voltage."
+
+[[card]]
+guid = "L9VlgDeS^N"  # permanent Anki ID: don't edit or copy
+front = "Frequency and period"
+back = "f = 1 / T"
+
+[[card]]
+guid = "w8rABlKega"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "1 kHz period"
+back = "1 ms"
+
+[[card]]
+guid = "e-x-&%AxU}"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "1 MHz period"
+back = "1 µs"
+
+[[card]]
+guid = "wI@=6X%W/d"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "RC time constant"
+back = "τ = R × C. A capacitor charges to ~63% in 1τ, and is effectively full (~99%) after 5τ."
+extra = "10 kΩ × 100 nF = 1 ms"
+
+[[card]]
+guid = "b8}8cKyDXI"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "RC low-pass filter cutoff frequency"
+back = "f_c = 1 / (2π R C)"
+
+[[card]]
+guid = "QA~}P(C{/0"  # permanent Anki ID: don't edit or copy
+front = "Why must connected boards share a ground?"
+back = "Voltages are measured relative to ground. Without a common ground, a signal's \"high\" and \"low\" mean nothing to the other board."

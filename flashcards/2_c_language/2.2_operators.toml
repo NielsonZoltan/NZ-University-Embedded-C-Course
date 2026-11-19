@@ -1,0 +1,203 @@
+deck = "2 C Language::2.2 Operators"
+description = "Operator families, bit manipulation, precedence."
+priority = 1  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "HBiQ7TAm2^"  # permanent Anki ID: don't edit or copy
+front = "Name the 6 families of C operators"
+back = "Arithmetic, Relational, Logical, Bitwise, Assignment, Miscellaneous (sizeof, ?:, &, *, ., ->, comma, cast)"
+priority = 3
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "mD=`MZ?izS"  # permanent Anki ID: don't edit or copy
+front = "What does `%` do, and what types does it work on?"
+back = "Modulo (remainder of integer division). Integers only."
+extra = "`7 % 3 == 1`. For floats use `fmod()`."
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "b]1Qa*2F~9"  # permanent Anki ID: don't edit or copy
+front = "What is `7 / 2` in C (both ints)?"
+back = "`3`: integer division truncates toward zero"
+extra = "`7 / 2.0 == 3.5`"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "M4`ELWiTx5"  # permanent Anki ID: don't edit or copy
+front = "`x++` vs `++x`?"
+back = "`x++` (post): uses old value, then increments.\n`++x` (pre): increments, then uses new value."
+extra = "`int a = 5; int b = a++;` gives b=5, a=6"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "IeR:c<7)cv"  # permanent Anki ID: don't edit or copy
+front = "List the 6 relational operators"
+back = "`==`  `!=`  `>`  `<`  `>=`  `<=`"
+extra = "Result is int 1 (true) or 0 (false)"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "O8W0sKjPK="  # permanent Anki ID: don't edit or copy
+front = "Bug: `if (x = 5)`. What happens?"
+back = "Assigns 5 to x, condition is always true. Meant `==`."
+extra = "Yoda style `if (5 == x)` makes this a compile error."
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "PRRuXU}Jw2"  # permanent Anki ID: don't edit or copy
+front = "Logical operators in C"
+back = "`&&` AND, `||` OR, `!` NOT"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "zS]ks2{]cR"  # permanent Anki ID: don't edit or copy
+front = "What is short-circuit evaluation?"
+back = "`&&` stops at the first false operand; `||` stops at the first true. The right side may never run."
+extra = "`if (p != NULL && p->x)` is safe because of this."
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "uN<}>y{jry"  # permanent Anki ID: don't edit or copy
+front = "`&` vs `&&`?"
+back = "`&` bitwise AND (every bit). `&&` logical AND (whole value true/false, short-circuits)."
+extra = "`0x2 & 0x1 == 0` but `0x2 && 0x1 == 1`"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "h+a:X9G+qU"  # permanent Anki ID: don't edit or copy
+front = "List the 6 bitwise operators"
+back = "`&` AND, `|` OR, `^` XOR, `~` NOT (invert), `<<` left shift, `>>` right shift"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "mInBW&FxWM"  # permanent Anki ID: don't edit or copy
+front = "Set bit n of `reg`"
+back = "`reg |= (1U << n);`"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "O62NxFX2Ck"  # permanent Anki ID: don't edit or copy
+front = "Clear bit n of `reg`"
+back = "`reg &= ~(1U << n);`"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "N6Ix&.)yzo"  # permanent Anki ID: don't edit or copy
+front = "Toggle bit n of `reg`"
+back = "`reg ^= (1U << n);`"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "RjzfgMW*aB"  # permanent Anki ID: don't edit or copy
+front = "Test (read) bit n of `reg`"
+back = "`if (reg & (1U << n))`"
+extra = "Or as 0/1: `(reg >> n) & 1U`"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "ngklzeNXHN"  # permanent Anki ID: don't edit or copy
+front = "Write a 2-bit field at bit position p to value v"
+back = '''
+```
+reg = (reg & ~(0x3U << p)) | ((v & 0x3U) << p);
+```
+'''
+extra = "Read-modify-write: clear the field first, then OR in the new value."
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "iK~,<oL4Ke"  # permanent Anki ID: don't edit or copy
+front = "`x << 3` is equivalent to?"
+back = "`x * 8` (multiply by 2^3)"
+extra = "`x >> 3` = `x / 8` for unsigned values"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "dt4_9RX]P`"  # permanent Anki ID: don't edit or copy
+front = "Why `1U << n` instead of `1 << n`?"
+back = "`1` is a signed int; `1 << 31` overflows into the sign bit (undefined behaviour). `1U` is unsigned."
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "g6OQ|t:tu="  # permanent Anki ID: don't edit or copy
+front = "Right-shifting a negative signed int: what happens?"
+back = "Implementation-defined (usually arithmetic shift, copies the sign bit). Use unsigned types for bit work."
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "H{F$&%@c-P"  # permanent Anki ID: don't edit or copy
+front = "XOR truth: `a ^ a` = ?  `a ^ 0` = ?"
+back = "`a ^ a == 0`, `a ^ 0 == a`"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "NSIxmTWg,i"  # permanent Anki ID: don't edit or copy
+front = "What does `x <<= 2` mean?"
+back = "`x = x << 2`"
+extra = "Compound assignment: `+= -= *= /= %= &= |= ^= <<= >>=`"
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "r%LwdQnsuq"  # permanent Anki ID: don't edit or copy
+front = "`sizeof` returns what type? Is it evaluated at runtime?"
+back = "`size_t`. Compile time (except for VLAs)."
+priority = 2
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "wib[k(Axk|"  # permanent Anki ID: don't edit or copy
+front = "Ternary operator syntax"
+back = "`cond ? value_if_true : value_if_false`"
+extra = "`max = (a > b) ? a : b;`"
+priority = 2
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "Gx._`iufiC"  # permanent Anki ID: don't edit or copy
+front = "Unary `&x` and `*p`?"
+back = "`&x` address of x. `*p` dereference: the value p points to."
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "si@<m#XG/m"  # permanent Anki ID: don't edit or copy
+front = "`.` vs `->`?"
+back = "`s.member` on a struct. `p->member` on a pointer to a struct, same as `(*p).member`."
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "ob1dSV.g!w"  # permanent Anki ID: don't edit or copy
+front = "Bug: `if (reg & MASK == 0)`. Why?"
+back = "`==` binds tighter than `&`, so it parses as `reg & (MASK == 0)`. Write `(reg & MASK) == 0`."
+priority = 2
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "x(EXkj@fm."  # permanent Anki ID: don't edit or copy
+front = "`*p++` does what?"
+back = "Returns `*p`, then increments the **pointer** (postfix `++` binds tighter than `*`)."
+extra = "Use `(*p)++` to increment the value."
+priority = 2
+tags = ["c", "operators", "week1"]
+
+[[card]]
+guid = "Rh([#]UQuY"  # permanent Anki ID: don't edit or copy
+front = "`a + b << 1` parses as?"
+back = "`(a + b) << 1`: arithmetic binds tighter than shifts"
+extra = "When in doubt, parenthesise."
+priority = 2
+tags = ["c", "operators", "week1"]
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "Fj5i]IX62{"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "C operator precedence, highest to lowest (main groups)"
+back = "postfix `() [] -> ++`\nunary `! ~ * & (cast) sizeof`\n`* / %`\n`+ -`\n`<< >>`\n`< <= > >=`\n`== !=`\n`&` then `^` then `|`\n`&&` then `||`\n`?:`\nassignment `= += ...`\ncomma"
+extra = "The traps: bitwise & ^ | are BELOW ==. Shifts are below + and -."
+
+[[card]]
+guid = "dkU4{f{azA"  # permanent Anki ID: don't edit or copy
+front = "`!0x01` vs `~0x01`?"
+back = "`!0x01` = 0 (logical NOT: non-zero becomes 0).\n`~0x01` flips every bit: `0xFE` in a byte."
+extra = "`~` on a uint8_t promotes to int first: it's really `0xFFFFFFFE`. Cast back to uint8_t."

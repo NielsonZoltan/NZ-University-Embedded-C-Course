@@ -1,0 +1,266 @@
+deck = "1 Foundations::1.1 Number Systems"
+description = "Binary, hex, powers of 2. Everything else builds on this."
+priority = 1  # default for this file: 1 know cold, 2 understand, 3 reference
+reverse = true
+
+[[card]]
+guid = "rmI:{S-U[c"  # permanent Anki ID: don't edit or copy
+front = "bin `0000`"
+back = "hex `0x0`"
+extra = "decimal 0"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "h_=<<8qRGc"  # permanent Anki ID: don't edit or copy
+front = "bin `0001`"
+back = "hex `0x1`"
+extra = "decimal 1"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "ht!)[KO8=O"  # permanent Anki ID: don't edit or copy
+front = "bin `0010`"
+back = "hex `0x2`"
+extra = "decimal 2"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "CC~fn]t(A;"  # permanent Anki ID: don't edit or copy
+front = "bin `0011`"
+back = "hex `0x3`"
+extra = "decimal 3"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "gwT;-R7Jf+"  # permanent Anki ID: don't edit or copy
+front = "bin `0100`"
+back = "hex `0x4`"
+extra = "decimal 4"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "v,~JsP2;FN"  # permanent Anki ID: don't edit or copy
+front = "bin `0101`"
+back = "hex `0x5`"
+extra = "decimal 5"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "K6{L2B^Ix"  # permanent Anki ID: don't edit or copy
+front = "bin `0110`"
+back = "hex `0x6`"
+extra = "decimal 6"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "d*~MoHZz}f"  # permanent Anki ID: don't edit or copy
+front = "bin `0111`"
+back = "hex `0x7`"
+extra = "decimal 7"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "k|5=)L|*+]"  # permanent Anki ID: don't edit or copy
+front = "bin `1000`"
+back = "hex `0x8`"
+extra = "decimal 8"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "D:dMLUp^kQ"  # permanent Anki ID: don't edit or copy
+front = "bin `1001`"
+back = "hex `0x9`"
+extra = "decimal 9"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "JB5:Zm<L%W"  # permanent Anki ID: don't edit or copy
+front = "bin `1010`"
+back = "hex `0xA`"
+extra = "decimal 10"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "Mcua;i]cbO"  # permanent Anki ID: don't edit or copy
+front = "bin `1011`"
+back = "hex `0xB`"
+extra = "decimal 11"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "wWjT*#|$fa"  # permanent Anki ID: don't edit or copy
+front = "bin `1100`"
+back = "hex `0xC`"
+extra = "decimal 12"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "h<wsuBF-|o"  # permanent Anki ID: don't edit or copy
+front = "bin `1101`"
+back = "hex `0xD`"
+extra = "decimal 13"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "q3$M$vq^Pi"  # permanent Anki ID: don't edit or copy
+front = "bin `1110`"
+back = "hex `0xE`"
+extra = "decimal 14"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "B*pD_<K>x{"  # permanent Anki ID: don't edit or copy
+front = "bin `1111`"
+back = "hex `0xF`"
+extra = "decimal 15"
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "rp@cGD$@]?"  # permanent Anki ID: don't edit or copy
+front = "Bit weights of a nibble (b3 b2 b1 b0)?"
+back = "8 4 2 1"
+reverse = false
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "ou1sm##OmS"  # permanent Anki ID: don't edit or copy
+front = "Convert `0xB6` to binary"
+back = "`1011 0110`"
+extra = "Each hex digit = one nibble: B=1011, 6=0110"
+reverse = false
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "KtDJ9i*qq~"  # permanent Anki ID: don't edit or copy
+front = "Convert `0b1110 0011` to hex"
+back = "`0xE3`"
+reverse = false
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "fZWH2YbZJJ"  # permanent Anki ID: don't edit or copy
+front = "Max value of an unsigned 8-bit number (dec / hex)?"
+back = "255 / `0xFF`"
+reverse = false
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "cGvCEYd+hJ"  # permanent Anki ID: don't edit or copy
+front = "Range of `int8_t`?"
+back = "-128 to 127"
+extra = "Two's complement: -2^(n-1) .. 2^(n-1)-1"
+reverse = false
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "C3aNS77AIE"  # permanent Anki ID: don't edit or copy
+front = "Max value of `uint16_t` (dec / hex)?"
+back = "65535 / `0xFFFF`"
+reverse = false
+tags = ["number-systems", "week1"]
+
+[[card]]
+guid = "xo5{uIR_]5"  # permanent Anki ID: don't edit or copy
+front = "How do you negate a number in two's complement?"
+back = "Invert all bits, then add 1"
+reverse = false
+tags = ["number-systems", "week1"]
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "J&Kb(1VX^3"  # permanent Anki ID: don't edit or copy
+reverse = false
+front = "How many bits in a nibble? How many hex digits in a byte?"
+back = "4 bits per nibble (one hex digit). 2 hex digits per byte."
+
+[[card]]
+guid = "gYxAtSobCM"  # permanent Anki ID: don't edit or copy
+front = "2^4"
+back = "16"
+
+[[card]]
+guid = "A=1ixp[uF2"  # permanent Anki ID: don't edit or copy
+front = "2^8"
+back = "256"
+extra = "Number of values in a byte (0-255)"
+
+[[card]]
+guid = "jGC|mpRDo#"  # permanent Anki ID: don't edit or copy
+front = "2^10"
+back = "1024"
+extra = "1 KiB. Flash and RAM sizes are in these units."
+
+[[card]]
+guid = "J.=bVR4~J8"  # permanent Anki ID: don't edit or copy
+front = "2^12"
+back = "4096"
+extra = "Steps in a 12-bit ADC"
+
+[[card]]
+guid = "Lcs2txWwIF"  # permanent Anki ID: don't edit or copy
+front = "2^16"
+back = "65536"
+extra = "Values in a uint16_t. 64 KiB."
+
+[[card]]
+guid = "rW^H&lC11H"  # permanent Anki ID: don't edit or copy
+reverse = false
+front = "2^32 (roughly)"
+back = "≈ 4.29 billion (4,294,967,296)"
+extra = "Values in a uint32_t. A 32-bit CPU can address 4 GiB."
+
+[[card]]
+guid = "D7KylAbs_S"  # permanent Anki ID: don't edit or copy
+front = "Value of bit 7 (hex / decimal)"
+back = "`0x80` / 128"
+extra = "Bit n is worth 2^n. The top bit of a byte."
+
+[[card]]
+guid = "hga[zlhMtp"  # permanent Anki ID: don't edit or copy
+reverse = false
+front = "Mask for the low nibble of a byte? The high nibble?"
+back = "Low: `0x0F`. High: `0xF0`."
+extra = "`(x >> 4) & 0x0F` gets the high nibble as a number 0-15."
+
+[[card]]
+guid = "y9dxJb2[fh"  # permanent Anki ID: don't edit or copy
+reverse = false
+priority = 2
+front = "What bit patterns are `0xAA` and `0x55`?"
+back = "`0xAA` = `1010 1010`, `0x55` = `0101 0101`"
+extra = "Alternating bits: common test patterns for memory and buses."
+
+[[card]]
+guid = "KbuBV,VG]4"  # permanent Anki ID: don't edit or copy
+reverse = false
+front = "`0x10` and `0x100` in decimal?"
+back = "16 and 256"
+
+[[card]]
+guid = "QIP<ScMfz6"  # permanent Anki ID: don't edit or copy
+reverse = false
+front = "`0xFF` stored in an `int8_t` is?"
+back = "-1"
+extra = "Two's complement: all ones is -1 at any width."
+
+[[card]]
+guid = "r%YH:R:Y.2"  # permanent Anki ID: don't edit or copy
+reverse = false
+priority = 2
+front = "`0x80` stored in an `int8_t` is?"
+back = "-128 (the most negative 8-bit value)"
+
+[[card]]
+guid = "nNT]`W%L$e"  # permanent Anki ID: don't edit or copy
+reverse = false
+priority = 2
+front = "Sign extension: `int8_t -1` widened to `int32_t` is what in hex?"
+back = "`0xFFFFFFFF`. The sign bit is copied into all the new upper bits, so the value stays -1."
+
+[[card]]
+guid = "y8M_+g#`3{"  # permanent Anki ID: don't edit or copy
+reverse = false
+priority = 3
+front = "Q15 fixed-point format"
+back = "A 16-bit signed integer that represents value / 32768, covering -1.0 to just under +1.0."
+extra = "Common in DSP code. 0x4000 = 0.5"

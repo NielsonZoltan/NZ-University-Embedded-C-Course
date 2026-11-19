@@ -64,6 +64,7 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 | Week | Topic                                   |
 |------|-----------------------------------------|
 | 1    | C Basics, Memory, Bitwise Ops           |
+| 1.5  | C Deep Dive: Build Model, Pointers, Gotchas, Ring Buffer |
 | 2    | GPIO, UART, CubeIDE Setup               |
 | 3    | Timers, Interrupts, HAL vs LL           |
 | 4    | SPI/I2C, Registers, CMSIS Layer         |
@@ -77,5 +78,9 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 ## 📁 Folder Structure
 
 - `weekX_*` folders: Weekly lessons with README + starter/example code
+- [`SKILLS_CHECKLIST.md`](SKILLS_CHECKLIST.md): Find your level, and see what "done" looks like
+- [`flashcards/`](flashcards/): Anki flashcards, ordered by learning dependency and tagged by priority (see its README)
+- [`ROADMAP.md`](ROADMAP.md): Proposed additions to the course
+- `tools/`: Shared helper scripts
 - `students/`: Each student gets their own folder for code and solutions
 - `teacher-notes/`: (Optional) Additional private mentoring materials

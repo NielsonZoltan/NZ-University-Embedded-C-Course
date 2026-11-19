@@ -1,0 +1,135 @@
+deck = "2 C Language::2.4 Preprocessor and Practices"
+description = "#define vs const, compile-time switches."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "Pl9uc]!^!@"  # permanent Anki ID: don't edit or copy
+id = "define-vs-const"
+front = "When to use `#define` vs a `const` variable?"
+back = "`#define`: sizes and compile-time switches (e.g. `#define USE_DEVICE_DELAY 1`).\n`const`: values you want typed or visible in the debugger."
+extra = "`#define` is text substitution by the preprocessor: no type, and the name is gone before compiling, so the debugger can't see it."
+priority = 1
+tags = ["c", "practices"]
+
+[[card]]
+guid = "oqa4Ea:ZU~"  # permanent Anki ID: don't edit or copy
+front = "Why use `#define` (not `const int`) for an array size in C?"
+back = "In C a `const int` is not a constant expression, so it can't size a global/static array, be a `case` label, or be tested with `#if`."
+extra = "C++ is different: there a `const int` CAN size an array."
+tags = ["c", "practices"]
+
+[[card]]
+guid = "dp+{R$tZw@"  # permanent Anki ID: don't edit or copy
+front = "Compile-time switch pattern"
+back = '''
+```
+#define USE_DEVICE_DELAY 1
+
+#if USE_DEVICE_DELAY
+    device_delay_ms(10);
+#endif
+```
+'''
+extra = "Code that's switched off is never compiled, so it costs no flash."
+tags = ["c", "practices"]
+
+[[card]]
+guid = "g-U4dPT/P#"  # permanent Anki ID: don't edit or copy
+front = "`#if FLAG` vs `#ifdef FLAG`?"
+back = "`#if FLAG`: tests the value (0 = off).\n`#ifdef FLAG`: tests only whether the name is defined at all."
+extra = "Gotcha: `#define DEBUG 0` still passes `#ifdef DEBUG`."
+priority = 1
+tags = ["c", "practices"]
+
+[[card]]
+guid = "Aq~G+v1TXX"  # permanent Anki ID: don't edit or copy
+front = "Pattern: give a macro a default that the build can override"
+back = '''
+```
+#ifndef UART_BAUD
+#define UART_BAUD 115200
+#endif
+```
+'''
+extra = "Override from a config header or with `gcc -DUART_BAUD=9600`."
+tags = ["c", "practices"]
+
+[[card]]
+guid = "Bh8,1fgnhM"  # permanent Anki ID: don't edit or copy
+front = "How do you define a macro from the compiler command line?"
+back = "`-DNAME` (defined as 1) or `-DNAME=value`"
+extra = "In STM32CubeIDE: Project Properties > C/C++ Build > Settings > Preprocessor. HAL uses `-DSTM32L412xx` to pick the chip."
+tags = ["c", "practices"]
+
+[[card]]
+guid = "m0-UifX(pS"  # permanent Anki ID: don't edit or copy
+front = "`#error` is used for?"
+back = "Stopping the build with a message, e.g. in the `#else` of an `#if/#elif` chain when no valid option was set."
+tags = ["c", "practices"]
+
+[[card]]
+guid = "Fy81@G)Qrs"  # permanent Anki ID: don't edit or copy
+front = "Pattern: a debug log macro that compiles to nothing when off"
+back = '''
+```
+#if DEBUG_LOG
+  #define LOG(...) uart_print(__VA_ARGS__)
+#else
+  #define LOG(...) ((void)0)
+#endif
+```
+'''
+tags = ["c", "practices"]
+
+[[card]]
+guid = "p_NTL)z``b"  # permanent Anki ID: don't edit or copy
+front = "`#if USE_X` vs a plain `if (USE_X)` in code?"
+back = "Both remove the dead code when optimising. With `#if` the off code is never compiled. With `if` it is still compiled and type-checked, so it can't silently stop building."
+extra = "`if (USE_X)` needs USE_X to always be defined as 0 or 1."
+tags = ["c", "practices"]
+
+[[card]]
+guid = "Fr.:DUug~e"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "`#include <file.h>` vs `#include \"file.h\"`"
+back = "`<>`: system and library headers (searches the include paths). `\"\"`: your own headers (searches the current folder first)."
+
+[[card]]
+guid = "ORSTPHO`$="  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Number of elements in an array, as a macro"
+back = "`#define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))`"
+extra = "Only works on real arrays, not on pointers (see array decay)."
+
+[[card]]
+guid = "pE%41;F_(}"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Bug: `#define SQ(x) x*x`. What is `SQ(1+2)`?"
+back = "5, because it expands to `1+2*1+2`. Parenthesise everything: `#define SQ(x) ((x)*(x))`."
+extra = "SQ(i++) still increments twice. Prefer static inline functions."
+
+[[card]]
+guid = "I7+woy.]aZ"  # permanent Anki ID: don't edit or copy
+front = "Why wrap multi-statement macros in `do { ... } while (0)`?"
+back = "So the macro acts like a single statement: it works inside an if/else without braces, and it needs a semicolon after it."
+
+[[card]]
+guid = "OSSRl7b[;6"  # permanent Anki ID: don't edit or copy
+front = "`#pragma once`"
+back = "A non-standard but widely supported replacement for include guards."
+
+[[card]]
+guid = "GxYo|k/ZX%"  # permanent Anki ID: don't edit or copy
+front = "`static_assert` (C11)"
+back = "A compile-time check: `static_assert(sizeof(Packet) == 8, \"Packet size changed\");` The build fails if it's false."
+
+[[card]]
+guid = "GGesONhj_M"  # permanent Anki ID: don't edit or copy
+front = "`__FILE__`, `__LINE__`, `__func__`"
+back = "The current file name, line number, and function name. Useful in error and log macros."
+
+[[card]]
+guid = "hOt9JN2*|d"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "Macro operators `#` and `##`"
+back = "`#x` turns an argument into a string. `a##b` pastes two tokens into one."

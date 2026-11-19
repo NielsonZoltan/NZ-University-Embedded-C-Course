@@ -1,0 +1,99 @@
+deck = "3 MCU Architecture::3.2 Clocks and Interrupts"
+description = "RCC, interrupts, NVIC, races, DMA, watchdog."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "rJ(-X~0)/P"  # permanent Anki ID: don't edit or copy
+front = "Clock tree / PLL"
+back = "How the system clock is sourced (HSI/HSE/MSI) and multiplied or divided (PLL, prescalers) for the CPU and buses. Peripherals need their clock enabled (RCC) before use."
+
+[[card]]
+guid = "ANZ5:EsnmB"  # permanent Anki ID: don't edit or copy
+front = "RCC"
+back = "Reset and Clock Control: the STM32 peripheral that enables and configures clocks. Step 1 for any peripheral: enable its clock."
+priority = 1
+
+[[card]]
+guid = "c#VkX*$,v{"  # permanent Anki ID: don't edit or copy
+front = "Interrupt / ISR"
+back = "A hardware event pauses normal code and runs an Interrupt Service Routine. Keep ISRs short; set flags and do the work in the main loop."
+priority = 1
+tags = ["week3"]
+
+[[card]]
+guid = "H/a-O@qSCL"  # permanent Anki ID: don't edit or copy
+front = "NVIC"
+back = "Nested Vectored Interrupt Controller (Cortex-M). Enables, prioritises and nests interrupts."
+tags = ["week3"]
+
+[[card]]
+guid = "G(~wlLkxD)"  # permanent Anki ID: don't edit or copy
+front = "Polling vs interrupts"
+back = "Polling: the CPU repeatedly checks a flag (simple, wastes cycles). Interrupts: the hardware tells the CPU when something happens."
+priority = 1
+tags = ["week3"]
+
+[[card]]
+guid = "xgS#)Y,p;{"  # permanent Anki ID: don't edit or copy
+front = "Race condition"
+back = "Result depends on the timing between contexts (for example main and an ISR both touching a shared variable). Fix with `volatile` plus atomic access or by briefly disabling interrupts."
+priority = 1
+tags = ["week3"]
+
+[[card]]
+guid = "pO|/dpzT@^"  # permanent Anki ID: don't edit or copy
+front = "Callback function"
+back = "A function passed by pointer and called later when an event occurs (for example `HAL_UART_RxCpltCallback`)."
+tags = ["week3"]
+
+[[card]]
+guid = "HT,}sm&y3;"  # permanent Anki ID: don't edit or copy
+front = "DMA"
+back = "Direct Memory Access: hardware moves data between peripherals and memory without the CPU."
+
+[[card]]
+guid = "FM|Y)926/x"  # permanent Anki ID: don't edit or copy
+front = "Watchdog (IWDG/WWDG)"
+back = "A timer that resets the MCU unless the firmware 'kicks' it periodically. Recovers from hangs."
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "KX_^IQ:%.R"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "NVIC priority: is 0 the highest or lowest?"
+back = "Highest. A lower number means a more urgent interrupt."
+
+[[card]]
+guid = "v*YT*zMu>+"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "What happens if an ISR doesn't clear its interrupt flag?"
+back = "The interrupt fires again as soon as the ISR returns, forever. The main loop never runs."
+extra = "HAL handlers clear the flag for you; with LL/registers you do it yourself."
+
+[[card]]
+guid = "f:`p]g,v,l"  # permanent Anki ID: don't edit or copy
+front = "SysTick"
+back = "A 24-bit timer built into every Cortex-M core. HAL uses it for the 1 ms tick behind `HAL_Delay()` and `HAL_GetTick()`."
+
+[[card]]
+guid = "tNbxB#QXq4"  # permanent Anki ID: don't edit or copy
+front = "Why not call `HAL_Delay()` inside an ISR?"
+back = "It waits for the SysTick count to change. If SysTick can't interrupt the current ISR (same or lower priority), the delay never ends."
+
+[[card]]
+guid = "p*o1MzE?K<"  # permanent Anki ID: don't edit or copy
+front = "Critical section on Cortex-M"
+back = "`__disable_irq();` ... touch shared data ... `__enable_irq();` Keep it as short as possible."
+extra = "Used to read or update multi-byte data shared with an ISR."
+
+[[card]]
+guid = "kAK+4b^_p,"  # permanent Anki ID: don't edit or copy
+front = "Common causes of a HardFault"
+back = "Dereferencing NULL or a bad pointer, stack overflow, executing from an invalid address, unaligned access (on some cores)."
+extra = "In the debugger, look at the stacked PC to find the instruction that faulted."
+
+[[card]]
+guid = "y_Zq]7LlTc"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "What does the Cortex-M do in hardware when an interrupt starts?"
+back = "Pushes R0-R3, R12, LR, PC and xPSR onto the stack, then jumps to the handler. That's why an ISR can be a plain C function."

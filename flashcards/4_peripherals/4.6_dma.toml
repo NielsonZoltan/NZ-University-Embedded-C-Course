@@ -1,0 +1,34 @@
+deck = "4 Peripherals::4.6 DMA"
+description = "Moving data without the CPU."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "Or<=0|1ZX}"  # permanent Anki ID: don't edit or copy
+front = "DMA transfer directions"
+back = "Peripheral to memory (e.g. ADC or UART RX into a buffer), memory to peripheral (a buffer out to UART TX), and memory to memory."
+
+[[card]]
+guid = "vlZdinmu`q"  # permanent Anki ID: don't edit or copy
+front = "DMA normal vs circular mode"
+back = "Normal: stops after N transfers. Circular: wraps back to the start of the buffer and keeps going (continuous ADC sampling, UART RX)."
+
+[[card]]
+guid = "ipiWpWP4C`"  # permanent Anki ID: don't edit or copy
+front = "DMA half-transfer and transfer-complete interrupts are used for?"
+back = "Double buffering: process the first half of the buffer while DMA fills the second, then swap."
+
+[[card]]
+guid = "GE?54BNQv="  # permanent Anki ID: don't edit or copy
+front = "DMA increment settings for ADC into an array"
+back = "Peripheral address: fixed (it's always the same data register). Memory address: increment (move through the array)."
+
+[[card]]
+guid = "b<[Eb(<&%C"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Gotcha: handing DMA a pointer to a local buffer"
+back = "If the function returns, the buffer is gone but DMA keeps writing into the stack. DMA buffers must be static or global."
+
+[[card]]
+guid = "AW]/mF2U;f"  # permanent Anki ID: don't edit or copy
+front = "When is DMA worth it?"
+back = "Large or continuous transfers (audio, ADC streams, long UART messages). For a few bytes, interrupts are simpler."

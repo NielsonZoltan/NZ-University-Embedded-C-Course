@@ -1,0 +1,119 @@
+deck = "2 C Language::2.1 Types and Sizes"
+description = "Integer types, sizes on STM32, literals, ASCII, printf."
+priority = 1  # default for this file: 1 know cold, 2 understand, 3 reference
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "hJut,V7s/o"  # permanent Anki ID: don't edit or copy
+front = "Type sizes on STM32 (ARM Cortex-M): char, short, int, long, long long"
+back = "1, 2, 4, 4, 8 bytes"
+
+[[card]]
+guid = "ym}~CQ<W<f"  # permanent Anki ID: don't edit or copy
+front = "Size of a pointer on STM32? On a 64-bit PC?"
+back = "4 bytes. 8 bytes."
+
+[[card]]
+guid = "rpFX(#eKEY"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "`sizeof(long)` on STM32 vs 64-bit Linux?"
+back = "4 vs 8. That's why you use `<stdint.h>` types when the size matters."
+extra = "64-bit Windows keeps long at 4."
+
+[[card]]
+guid = "t`hMgzQ=NU"  # permanent Anki ID: don't edit or copy
+front = "Size of `float` and `double`"
+back = "float 4 bytes (~7 significant digits). double 8 bytes (~15 digits)."
+
+[[card]]
+guid = "b]RHR5s+1u"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Why avoid `double` on an STM32L4 (Cortex-M4F)?"
+back = "Its FPU only does single precision. double maths runs in slow software routines."
+extra = "Write `1.5f`, not `1.5`: an unsuffixed literal is a double and drags the maths with it."
+
+[[card]]
+guid = "zPnOtR?s9`"  # permanent Anki ID: don't edit or copy
+front = "Range of `int16_t`?"
+back = "-32768 to 32767"
+
+[[card]]
+guid = "JQePUAslWt"  # permanent Anki ID: don't edit or copy
+front = "Max of `uint32_t` (hex / roughly decimal)?"
+back = "`0xFFFFFFFF` / ≈ 4.29 billion"
+
+[[card]]
+guid = "CRzto(g--$"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Range of `int32_t`?"
+back = "≈ -2.15 billion to +2.15 billion (-2^31 .. 2^31 - 1)"
+
+[[card]]
+guid = "q2XEnsT6v%"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Is plain `char` signed or unsigned?"
+back = "Implementation-defined: unsigned on ARM GCC, signed on x86. Use `uint8_t` for bytes, `char` only for text."
+
+[[card]]
+guid = "O<&RaD8_:b"  # permanent Anki ID: don't edit or copy
+front = "Booleans in C"
+back = "`#include <stdbool.h>` gives `bool`, `true`, `false`. Any non-zero value counts as true."
+
+[[card]]
+guid = "OJG%H6Hoj;"  # permanent Anki ID: don't edit or copy
+front = "Literal suffixes: `10U`, `10UL`, `1.5f`"
+back = "unsigned int, unsigned long, float (without the f, `1.5` is a double)"
+
+[[card]]
+guid = "chJ7d*~8OV"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "What is `010` in C?"
+back = "8. A leading 0 means octal."
+extra = "Hex is `0x`, binary is `0b` (GCC extension, standard in C23)."
+
+[[card]]
+guid = "eW?s~vMzzN"  # permanent Anki ID: don't edit or copy
+front = "printf: `%d`, `%u`, `%x`, `%c`, `%s`"
+back = "signed int, unsigned int, hex, single char, string"
+
+[[card]]
+guid = "sHe.JZug{d"  # permanent Anki ID: don't edit or copy
+front = "printf a byte as two-digit upper-case hex"
+back = "`printf(\"%02X\", b);`"
+extra = "`0` pads with zeros, `2` is the minimum width. 0x0A prints as 0A."
+
+[[card]]
+guid = "zujG1l0<RT"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "printf: `%lu`, `%p`, `%f`, `%%`"
+back = "unsigned long, pointer address, float/double, a literal % sign"
+
+[[card]]
+guid = "A@ZX5nTfAN"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "Portable printf for a `uint32_t`?"
+back = "`printf(\"%\" PRIu32, x);` from `<inttypes.h>`"
+extra = "Or cast: `printf(\"%lu\", (unsigned long)x);`"
+
+[[card]]
+guid = "jrG[O)e.1="  # permanent Anki ID: don't edit or copy
+front = "Escape sequences: `\\n`, `\\r`, `\\t`, `\\0`, `\\\\`"
+back = "newline (0x0A), carriage return (0x0D), tab, null terminator (0x00), backslash"
+extra = "Serial terminals often need \"\\r\\n\" to start a new line."
+
+[[card]]
+guid = "DC=?x1}md^"  # permanent Anki ID: don't edit or copy
+front = "ASCII codes: '0', 'A', 'a', space"
+back = "'0' = 0x30 (48), 'A' = 0x41 (65), 'a' = 0x61 (97), ' ' = 0x20 (32)"
+
+[[card]]
+guid = "ojB]+7WZYS"  # permanent Anki ID: don't edit or copy
+front = "Convert a digit character to its number"
+back = "`int n = c - '0';`"
+extra = "'7' - '0' = 7. Works because '0'..'9' are consecutive."
+
+[[card]]
+guid = "Gy)Ic4S~+,"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Upper case vs lower case ASCII: what's the difference?"
+back = "0x20 (bit 5). 'a' = 'A' + 0x20."

@@ -1,0 +1,59 @@
+deck = "4 Peripherals::4.2 UART"
+description = "Asynchronous serial. (Week 2)"
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "on2m)j*!T9"  # permanent Anki ID: don't edit or copy
+front = "UART"
+back = "Asynchronous serial: TX/RX, no clock line. Both sides agree on the baud rate. Frame: start bit, data bits, optional parity, stop bit(s)."
+priority = 1
+tags = ["week2", "comms"]
+
+[[card]]
+guid = "E_0>-(D*11"  # permanent Anki ID: don't edit or copy
+front = "Baud rate"
+back = "Symbols (bits) per second on a UART line, for example 115200."
+priority = 1
+tags = ["week2", "comms"]
+
+[[card]]
+guid = "GleLe|!`_o"  # permanent Anki ID: don't edit or copy
+front = "8N1"
+back = "UART frame format: 8 data bits, No parity, 1 stop bit."
+priority = 1
+tags = ["week2", "comms"]
+
+[[card]]
+guid = "G:xy1XK365"  # permanent Anki ID: don't edit or copy
+front = "Synchronous vs asynchronous serial"
+back = "Synchronous: a shared clock line (SPI, I2C). Asynchronous: no clock; timing comes from an agreed baud rate (UART)."
+tags = ["comms"]
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "w>$&SDRxaG"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Two most common UART baud rates"
+back = "9600 and 115200"
+
+[[card]]
+guid = "g|o&=&Er2O"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "How do you wire UART between two boards?"
+back = "TX to RX, RX to TX (crossed), and GND to GND."
+
+[[card]]
+guid = "vSd_:%@<3:"  # permanent Anki ID: don't edit or copy
+front = "Bytes per second at 115200 baud, 8N1?"
+back = "≈ 11,520. Each byte takes 10 bits on the wire (start + 8 data + stop)."
+
+[[card]]
+guid = "y)D)nKo[5J"  # permanent Anki ID: don't edit or copy
+front = "UART line level when idle, and the start bit?"
+back = "Idle is HIGH. The start bit pulls the line LOW."
+
+[[card]]
+guid = "F$`tQ~SwsC"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "RS-232 vs TTL UART"
+back = "Same protocol, different voltages. RS-232 uses ±3 to ±15 V, inverted. Connecting it directly to an MCU pin can kill the pin; it needs a transceiver (e.g. MAX3232)."
