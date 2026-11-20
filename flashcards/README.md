@@ -1,10 +1,10 @@
 # Flashcards
 
-Anki cards for the things worth memorising. Get them into Anki with [`tools/anki/`](../tools/anki/)
+Anki cards for the things worth memorising. Get them into Anki with [`tools/nzu/anki/`](../tools/nzu/anki/) (the shared [NZ University tools](https://github.com/NielsonZoltan/NZ-University-Tools); after cloning run `git submodule update --init`)
 (close Anki first):
 
 ```sh
-python tools/anki/sync_anki.py
+python tools/nzu/anki/sync_anki.py
 ```
 
 Syncing keeps your review progress, even when cards are reworded, moved or reordered. New cards
@@ -52,4 +52,4 @@ Set a file's default with `priority = N` at the top. Override it for one card wi
 
 Put each card in the earliest deck whose prerequisites it needs, at the point in the file where
 it belongs. Leave out the `guid` line, because one is added when you build or sync. The file
-format is in [`tools/anki/README.md`](../tools/anki/README.md).
+format is in [`tools/nzu/anki/README.md`](../tools/nzu/anki/README.md).

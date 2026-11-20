@@ -84,6 +84,6 @@ New material gets a new module in the right place, and the folders after it are 
 - [`SKILLS_CHECKLIST.md`](SKILLS_CHECKLIST.md): Find your level, and see what "done" looks like
 - [`flashcards/`](flashcards/): Anki flashcards, ordered by learning dependency and tagged by priority (see its README)
 - [`ROADMAP.md`](ROADMAP.md): Proposed additions to the course
-- `tools/`: Shared helper scripts
+- `tools/`: Helper scripts; `tools/nzu` is the shared NZ University tools submodule (`git submodule update --init` after cloning)
 - `students/`: Each student gets their own folder for code and solutions
 - `teacher-notes/`: (Optional) Additional private mentoring materials

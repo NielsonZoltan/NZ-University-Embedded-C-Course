@@ -1,3 +1,0 @@
-genanki>=0.13
-# For sync_anki.py, also install the anki package matching your Anki app version, e.g.:
-#   pip install anki==26.9.4

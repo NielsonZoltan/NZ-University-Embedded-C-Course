@@ -69,3 +69,6 @@ tools/vault/.sources/
 
 # Python
 __pycache__/
+
+# Anki .apkg builds (tools/nzu/anki/build_deck.py)
+anki-out/

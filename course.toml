@@ -1,0 +1,6 @@
+name = "NZ Embedded C"
+# deck_root = "NZ Embedded C"   # Anki root deck (defaults to name)
+# flashcards = "flashcards"     # folder of *.toml card files
+
+# Tags older versions of the deck used, safe for the Anki sync to strip (the course used to be split into weeks).
+legacy_tags = ["terms", "week1.5", "week1", "week2", "week3", "week4", "week5", "week6", "week7", "week8"]
