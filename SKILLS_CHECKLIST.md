@@ -20,7 +20,7 @@ You can read ordinary C and say what it will do.
 - [ ] Explain why a string needs one more byte than its length
 - [ ] Use `struct`, `enum` and `typedef` in your own code
 
-**Test:** predict every output in [week_1_5_c_deep_dive](week_1_5_c_deep_dive/) days 2 and 3 with at most one mistake.
+**Test:** predict every output in [Module 2](02_c_in_depth/) exercises 2 and 3 with at most one mistake.
 
 ---
 
@@ -36,7 +36,7 @@ You know where C bites, and you catch it in your own code and in AI-generated co
 - [ ] Explain what undefined behaviour is and name three ways to cause it
 - [ ] Read `const uint8_t *p` vs `uint8_t *const p` correctly
 
-**Test:** day 4 predictions with at most one mistake, plus the [day 6 ring buffer](week_1_5_c_deep_dive/examples/day_6_ring_buffer.c) passing all its tests, written by you.
+**Test:** Module 2 exercise 4 predictions with at most one mistake, plus the [ring buffer](02_c_in_depth/examples/6_ring_buffer.c) passing all its tests, written by you.
 
 ---
 
@@ -53,7 +53,7 @@ You can bring up a peripheral and debug it when it doesn't work.
 - [ ] Use breakpoints, watch variables, and step through code in the debugger
 - [ ] Find the register you need in the reference manual, starting from the peripheral name
 
-**Test:** take any example from weeks 2 to 5 and explain every line out loud, including why each
+**Test:** take any example from modules 3 to 6 and explain every line out loud, including why each
 `volatile` is there and what happens if an interrupt fires halfway through the main loop.
 
 ---
@@ -69,7 +69,7 @@ You can design firmware and work from a datasheet alone.
 - [ ] Review an AI-written driver and find the bug in it
 - [ ] Choose between polling, interrupts and DMA for a given job, and justify it
 
-**Test:** the [Week 8 capstone](week_8_capstone/), built mostly by you, with a short write-up of one bug you hit and how you found it.
+**Test:** the [Module 9 capstone](09_capstone/), built mostly by you, with a short write-up of one bug you hit and how you found it.
 
 ---
 

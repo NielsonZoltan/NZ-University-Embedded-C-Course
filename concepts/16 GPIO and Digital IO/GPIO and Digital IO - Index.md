@@ -1,11 +1,11 @@
 ---
 tags: [index, gpio]
 status: index
-gen: c2077f26fa8d
+gen: 9f7bc8e03002
 ---
 # GPIO and Digital IO - Index
 
-Pins: the simplest peripheral and the one every other peripheral goes through. Week 2 of the course.
+Pins: the simplest peripheral and the one every other peripheral goes through. Module 3 of the course.
 
 ## GPIO
 - [[GPIO]]: A pin software can drive high or low or read

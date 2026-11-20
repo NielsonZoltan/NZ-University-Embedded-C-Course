@@ -18,33 +18,33 @@ guid = "c#VkX*$,v{"  # permanent Anki ID: don't edit or copy
 front = "Interrupt / ISR"
 back = "A hardware event pauses normal code and runs an Interrupt Service Routine. Keep ISRs short; set flags and do the work in the main loop."
 priority = 1
-tags = ["week3"]
+tags = ["mod04"]
 
 [[card]]
 guid = "H/a-O@qSCL"  # permanent Anki ID: don't edit or copy
 front = "NVIC"
 back = "Nested Vectored Interrupt Controller (Cortex-M). Enables, prioritises and nests interrupts."
-tags = ["week3"]
+tags = ["mod04"]
 
 [[card]]
 guid = "G(~wlLkxD)"  # permanent Anki ID: don't edit or copy
 front = "Polling vs interrupts"
 back = "Polling: the CPU repeatedly checks a flag (simple, wastes cycles). Interrupts: the hardware tells the CPU when something happens."
 priority = 1
-tags = ["week3"]
+tags = ["mod04"]
 
 [[card]]
 guid = "xgS#)Y,p;{"  # permanent Anki ID: don't edit or copy
 front = "Race condition"
 back = "Result depends on the timing between contexts (for example main and an ISR both touching a shared variable). Fix with `volatile` plus atomic access or by briefly disabling interrupts."
 priority = 1
-tags = ["week3"]
+tags = ["mod04"]
 
 [[card]]
 guid = "pO|/dpzT@^"  # permanent Anki ID: don't edit or copy
 front = "Callback function"
 back = "A function passed by pointer and called later when an event occurs (for example `HAL_UART_RxCpltCallback`)."
-tags = ["week3"]
+tags = ["mod04"]
 
 [[card]]
 guid = "HT,}sm&y3;"  # permanent Anki ID: don't edit or copy

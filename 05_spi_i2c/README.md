@@ -1,6 +1,6 @@
-# Week 4: SPI, I2C, and Peripheral Communication
+# Module 5: SPI, I2C, and Peripheral Communication
 
-Welcome to Week 4 of the NZ Embedded C Course. This week covers two key serial communication protocols: SPI and I2C. You'll learn how to send and receive data using STM32 HAL APIs, explore timing diagrams, and connect to external devices.
+Welcome to Module 5 of the NZ Embedded C Course. This module covers two key serial communication protocols: SPI and I2C. You'll learn how to send and receive data using STM32 HAL APIs, explore timing diagrams, and connect to external devices.
 
 ---
 
@@ -44,12 +44,23 @@ Welcome to Week 4 of the NZ Embedded C Course. This week covers two key serial c
 
 ---
 
+## 🏁 Done when
+
+You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+
+- [ ] Explain SPI modes (CPOL/CPHA) and which edge data is sampled on
+- [ ] Explain I2C start/stop, the address byte, and ACK/NACK
+- [ ] Say why I2C lines need pull-ups and SPI lines don't
+- [ ] Choose between the blocking and interrupt APIs for a transfer, using what you measured in Task 3
+
+---
+
 <!-- ## 💾 Git Instructions
 
 ```bash
-cd students/YOUR_NAME/week4
+cd students/YOUR_NAME/05_spi_i2c
 git add .
-git commit -m "Week 4: SPI and I2C communication"
+git commit -m "Module 5: SPI and I2C communication"
 git push
 ```
 
@@ -58,7 +69,7 @@ git push
 ## 🧪 Directory Structure
 
 ```plaintext
-week4_spi_i2c/
+05_spi_i2c/
 ├── README.md
 └── examples/
     ├── spi_loopback.c

@@ -1,5 +1,5 @@
 @ 16 GPIO and Digital IO | gpio
-> Pins: the simplest peripheral and the one every other peripheral goes through. Week 2 of the course.
+> Pins: the simplest peripheral and the one every other peripheral goes through. Module 3 of the course.
 # GPIO
 GPIO {general-purpose input/output} | A pin software can drive high or low or read. | GPIO Mode; STM32L412 GPIOA; HAL GPIO Driver
 GPIO Port | A group of up to 16 pins (GPIOA, GPIOB ...) sharing one set of registers. | GPIO

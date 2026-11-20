@@ -1,5 +1,5 @@
 deck = "4 Peripherals::4.5 ADC and DAC"
-description = "Analog in and out. (Week 5)"
+description = "Analog in and out. (Module 6)"
 priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
 
 [[card]]
@@ -7,7 +7,7 @@ guid = "l,Px9?+E=^"  # permanent Anki ID: don't edit or copy
 front = "ADC resolution"
 back = "Number of bits. A 12-bit ADC gives 4096 steps; LSB = Vref / 4096."
 priority = 1
-tags = ["week5"]
+tags = ["mod06"]
 
 [[card]]
 guid = "jCn1n=>Zo#"  # permanent Anki ID: don't edit or copy
@@ -15,19 +15,19 @@ front = "Convert a 12-bit ADC reading to volts"
 back = "`V = raw * Vref / 4095`"
 extra = "Some use / 4096; 4095 maps full-scale to exactly Vref."
 priority = 1
-tags = ["week5"]
+tags = ["mod06"]
 
 [[card]]
 guid = "CM:l5QAvbG"  # permanent Anki ID: don't edit or copy
 front = "Nyquist"
 back = "Sample at more than 2x the highest signal frequency or it aliases. In practice use 5-10x."
-tags = ["week5"]
+tags = ["mod06"]
 
 [[card]]
 guid = "t3d8S?uf)<"  # permanent Anki ID: don't edit or copy
 front = "DAC"
 back = "Digital-to-Analog Converter: turns a number into a voltage."
-tags = ["week5"]
+tags = ["mod06"]
 # ---- added in the reorganisation ----
 
 [[card]]

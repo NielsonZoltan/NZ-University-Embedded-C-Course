@@ -1,11 +1,11 @@
 ---
 tags: [index, c]
 status: index
-gen: 7e3a5d4ac8bc
+gen: 9a423b5c5bd3
 ---
 # C Language Basics - Index
 
-The core of the C language: types, operators, control flow and functions. Weeks 1 and 1.5 of the course.
+The core of the C language: types, operators, control flow and functions. Modules 1 and 2 of the course.
 
 ## The language
 - [[C Language]]: A small, compiled systems language with direct access to memory

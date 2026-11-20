@@ -1,5 +1,5 @@
-// Day 3: strings are just char arrays that end in '\0'.
-// Build: gcc -Wall day_3_strings_buffers.c -o day3
+// Exercise 3: strings are just char arrays that end in '\0'.
+// Build: gcc -Wall 3_strings_buffers.c -o ex3
 #include <stdio.h>
 #include <string.h>
 #include <stdint.h>

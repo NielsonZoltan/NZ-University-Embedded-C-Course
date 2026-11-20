@@ -1,11 +1,11 @@
 ---
 tags: [index, analog]
 status: index
-gen: 361a213aea17
+gen: 98d7605a9de7
 ---
 # Analog Peripherals - Index
 
-Turning voltages into numbers and back. Week 5 of the course.
+Turning voltages into numbers and back. Module 6 of the course.
 
 ## ADC
 - [[ADC]]: Converts a voltage into a number

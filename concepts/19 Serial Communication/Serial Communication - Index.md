@@ -1,11 +1,11 @@
 ---
 tags: [index, comms]
 status: index
-gen: 45e0ba899334
+gen: 2ec230d4ec75
 ---
 # Serial Communication - Index
 
-Talking to PCs, sensors and other chips. Weeks 2 and 4 of the course.
+Talking to PCs, sensors and other chips. Modules 3 and 5 of the course.
 
 ## Fundamentals
 - [[Serial vs Parallel]]: Serial sends one bit at a time on one line; parallel sends several bits at once on several lines

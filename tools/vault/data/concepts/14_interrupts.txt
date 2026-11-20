@@ -1,5 +1,5 @@
 @ 14 Interrupts and Concurrency | interrupts
-> Code that runs "at the same time" as other code: interrupt handlers, DMA and threads. The source of the hardest bugs. Week 3 of the course.
+> Code that runs "at the same time" as other code: interrupt handlers, DMA and threads. The source of the hardest bugs. Module 4 of the course.
 # Interrupts
 Interrupt Service Routine {ISR, interrupt handler} | The function the CPU runs when an interrupt fires. Keep it short: clear the flag, grab the data, set a flag. | Interrupt (concept); NVIC; Vector Table
 Interrupt Flag | A peripheral status bit saying an event happened. The ISR must clear it or the interrupt fires again forever. | Interrupt Service Routine; Clearing Interrupt Flags

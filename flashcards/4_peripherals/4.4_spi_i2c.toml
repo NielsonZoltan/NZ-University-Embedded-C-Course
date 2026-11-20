@@ -1,5 +1,5 @@
 deck = "4 Peripherals::4.4 SPI and I2C"
-description = "Synchronous serial buses. (Week 4)"
+description = "Synchronous serial buses. (Module 5)"
 priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
 
 [[card]]
@@ -7,26 +7,26 @@ guid = "vS3!P5>v@>"  # permanent Anki ID: don't edit or copy
 front = "SPI"
 back = "Synchronous, full-duplex, one controller: SCK, MOSI, MISO, plus one CS per device. Fast, 4+ wires, no addressing."
 priority = 1
-tags = ["week4", "comms"]
+tags = ["mod05", "comms"]
 
 [[card]]
 guid = "B4(+lF:,O="  # permanent Anki ID: don't edit or copy
 front = "SPI CPOL / CPHA"
 back = "CPOL: idle clock level (0 low, 1 high). CPHA: sample on the first (0) or second (1) edge. Together they give SPI modes 0-3."
-tags = ["week4", "comms"]
+tags = ["mod05", "comms"]
 
 [[card]]
 guid = "wQKy%c:>AC"  # permanent Anki ID: don't edit or copy
 front = "I2C"
 back = "Synchronous, half-duplex, 2 wires (SDA, SCL), open-drain with pull-ups, 7-bit addresses, multi-device bus. Slower than SPI."
 priority = 1
-tags = ["week4", "comms"]
+tags = ["mod05", "comms"]
 
 [[card]]
 guid = "t<8@+y2m3+"  # permanent Anki ID: don't edit or copy
 front = "I2C ACK / NACK"
 back = "After each byte the receiver pulls SDA low (ACK). Leaving it high (NACK) means no device or end of read."
-tags = ["week4", "comms"]
+tags = ["mod05", "comms"]
 # ---- added in the reorganisation ----
 
 [[card]]

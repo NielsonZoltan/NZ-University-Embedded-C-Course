@@ -1,8 +1,8 @@
-// Day 6: write a ring buffer yourself. This is THE structure for passing bytes
+// Exercise 6: write a ring buffer yourself. This is THE structure for passing bytes
 // from an interrupt (the producer) to the main loop (the consumer).
 //
 // Fill in the three TODO functions, then build and run:
-//   gcc -Wall day_6_ring_buffer.c -o day6 && ./day6
+//   gcc -Wall 6_ring_buffer.c -o ex6 && ./ex6
 // Every test prints PASS when you're done. No AI on this one: it's the check.
 #include <stdio.h>
 #include <stdint.h>

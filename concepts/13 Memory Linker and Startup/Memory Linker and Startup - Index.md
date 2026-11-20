@@ -1,11 +1,11 @@
 ---
 tags: [index, memory]
 status: index
-gen: 89c64d205210
+gen: 1c0ba39fcf78
 ---
 # Memory Linker and Startup - Index
 
-Where code and data end up, and everything that happens between reset and main(). Week 6 of the course.
+Where code and data end up, and everything that happens between reset and main(). Module 7 of the course.
 
 ## Sections
 - [[Section]]: A named block of code or data in an object file (.text, .data, .bss), placed by the linker

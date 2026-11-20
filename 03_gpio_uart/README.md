@@ -1,6 +1,6 @@
-# Week 2: STM32CubeIDE Setup, GPIO, and UART
+# Module 3: STM32CubeIDE Setup, GPIO, and UART
 
-Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM32CubeIDE and the NUCLEO-32 STM32L412KB board to build real firmware, interact with GPIO, and send data over UART.
+Welcome to Module 3 of the NZ Embedded C Course. In this module, you will work with STM32CubeIDE and the NUCLEO-32 STM32L412KB board to build real firmware, interact with GPIO, and send data over UART.
 
 ---
 
@@ -10,7 +10,7 @@ Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM
 - Open STM32CubeIDE.
 - Create a new STM32 project:
   - Board Selector: `NUCLEO-L011K4`
-  - Name: `week2_gpio_uart`
+  - Name: `gpio_uart`
 - Generate code using the `.ioc` GUI:
   - Enable an LED pin (e.g., `PB3`) as GPIO_Output
   - Enable USART2 in Async mode (TX only for now)
@@ -52,13 +52,26 @@ Welcome to Week 2 of the NZ Embedded C Course. This week, you will work with STM
 - Use `HAL_UART_Transmit()` to send a message every second
 
 ---
+
+## 🏁 Done when
+
+You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+
+- [ ] Blink an LED, and toggle it from a button interrupt, without copying the examples
+- [ ] Explain why the button is set to pull-up with a falling-edge trigger
+- [ ] Say why your code has to go between the `USER CODE` markers
+- [ ] Send a formatted message over UART and read it in a serial terminal
+- [ ] Set a breakpoint in `HAL_GPIO_EXTI_Callback()` and step through it in the debugger
+
+---
+
 <!-- 
 ## 💾 Git Instructions
 
 ```bash
-cd students/YOUR_NAME/week2
+cd students/YOUR_NAME/03_gpio_uart
 git add .
-git commit -m "Week 2: GPIO and UART examples"
+git commit -m "Module 3: GPIO and UART examples"
 git push
 ```
 
@@ -67,7 +80,7 @@ git push
 ## 🧪 Directory Structure
 
 ```plaintext
-week2_gpio_uart/
+03_gpio_uart/
 ├── README.md         <-- This file
 └── examples/
     ├── blink_led.c

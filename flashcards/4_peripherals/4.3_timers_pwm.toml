@@ -1,5 +1,5 @@
 deck = "4 Peripherals::4.3 Timers and PWM"
-description = "Prescalers, auto-reload, PWM, input capture. (Week 3)"
+description = "Prescalers, auto-reload, PWM, input capture. (Module 4)"
 priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
 
 [[card]]
@@ -7,13 +7,13 @@ guid = "w;8s.:k$@."  # permanent Anki ID: don't edit or copy
 front = "Timer prescaler (PSC) and auto-reload (ARR)"
 back = "PSC divides the input clock. ARR is the count the timer counts up to before it overflows."
 extra = "f_update = f_clk / ((PSC+1) * (ARR+1))"
-tags = ["week3"]
+tags = ["mod04"]
 
 [[card]]
 guid = "Fxq:NDEjbT"  # permanent Anki ID: don't edit or copy
 front = "PWM and duty cycle"
 back = "Pulse Width Modulation: a fixed-frequency square wave. Duty cycle = on-time / period. On STM32 it is set by CCR relative to ARR."
-tags = ["week3"]
+tags = ["mod04"]
 # ---- added in the reorganisation ----
 
 [[card]]

@@ -1,5 +1,5 @@
-// Day 2: pass-by-value, pointers to change things, const placement, function pointers.
-// Build: gcc -Wall day_2_pointers_callbacks.c -o day2
+// Exercise 2: pass-by-value, pointers to change things, const placement, function pointers.
+// Build: gcc -Wall 2_pointers_callbacks.c -o ex2
 // Write down your answer at every PREDICT before running.
 #include <stdio.h>
 #include <stdint.h>

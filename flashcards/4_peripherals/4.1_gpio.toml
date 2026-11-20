@@ -1,5 +1,5 @@
 deck = "4 Peripherals::4.1 GPIO"
-description = "Pin modes, pulls, and the STM32 GPIO registers. (Week 2)"
+description = "Pin modes, pulls, and the STM32 GPIO registers. (Module 3)"
 priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
 
 [[card]]
@@ -7,40 +7,40 @@ guid = "qo7Cf9o]MB"  # permanent Anki ID: don't edit or copy
 front = "GPIO"
 back = "General Purpose Input/Output pin. Modes: input, output, alternate function, analog."
 priority = 1
-tags = ["week2"]
+tags = ["mod03"]
 
 [[card]]
 guid = "Kog!xy_6$b"  # permanent Anki ID: don't edit or copy
 front = "Push-pull vs open-drain output"
 back = "Push-pull: actively drives high and low. Open-drain: only pulls low; needs a pull-up for high. Lets several devices share a line (I2C)."
 priority = 1
-tags = ["week2"]
+tags = ["mod03"]
 
 [[card]]
 guid = "Q0uT(i8j2C"  # permanent Anki ID: don't edit or copy
 front = "Pull-up / pull-down resistor"
 back = "Weakly holds a pin at a known level (high/low) when nothing drives it. Prevents a floating input."
 priority = 1
-tags = ["week2"]
+tags = ["mod03"]
 
 [[card]]
 guid = "F,H#NO:UOo"  # permanent Anki ID: don't edit or copy
 front = "Floating input"
 back = "An unconnected input with no pull. Reads randomly and picks up noise."
 priority = 1
-tags = ["week2"]
+tags = ["mod03"]
 
 [[card]]
 guid = "p#%hU*)V/U"  # permanent Anki ID: don't edit or copy
 front = "Debouncing"
 back = "Filtering the mechanical bounce of a switch (multiple edges over ~1-20 ms) in hardware (RC) or software (time/sample check)."
-tags = ["week2"]
+tags = ["mod03"]
 
 [[card]]
 guid = "z9tC/v#rr@"  # permanent Anki ID: don't edit or copy
 front = "Alternate function (AF)"
 back = "A pin mode that hands the pin to a peripheral (UART TX, SPI SCK...) instead of plain GPIO."
-tags = ["week2"]
+tags = ["mod03"]
 # ---- added in the reorganisation ----
 
 [[card]]

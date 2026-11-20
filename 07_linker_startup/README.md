@@ -1,6 +1,6 @@
-# Week 6: Linker Scripts, Memory Maps, and Startup Code
+# Module 7: Linker Scripts, Memory Maps, and Startup Code
 
-Welcome to Week 6 of the NZ Embedded C Course. This week focuses on what happens *before* `main()` — memory layout, the linker script, the reset handler, and how variables are initialized. You'll look under the hood of STM32 firmware and gain deeper insight into embedded startup flow.
+Welcome to Module 7 of the NZ Embedded C Course. This module focuses on what happens *before* `main()` — memory layout, the linker script, the reset handler, and how variables are initialized. You'll look under the hood of STM32 firmware and gain deeper insight into embedded startup flow.
 
 ---
 
@@ -42,12 +42,22 @@ Welcome to Week 6 of the NZ Embedded C Course. This week focuses on what happens
 
 ---
 
+## 🏁 Done when
+
+You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+
+- [ ] Explain what happens between reset and `main()`: vector table, stack pointer, `.data` copy, `.bss` zeroing
+- [ ] Find any variable in the `.map` file and say which section and memory region it ended up in, and why
+- [ ] Explain why `.data` has two addresses (where it's stored, and where it lives while running)
+
+---
+
 ## 💾 Git Instructions
 
 ```bash
-cd students/YOUR_NAME/week6
+cd students/YOUR_NAME/07_linker_startup
 git add .
-git commit -m "Week 6: linker script and startup analysis"
+git commit -m "Module 7: linker script and startup analysis"
 git push
 ```
 
@@ -56,7 +66,7 @@ git push
 ## 🧪 Directory Structure
 
 ```plaintext
-week6_linker_startup/
+07_linker_startup/
 ├── README.md
 └── examples/
     ├── custom_section_var.c

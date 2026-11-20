@@ -1,6 +1,6 @@
-# Week 7: CMSIS vs HAL vs LL, Git Workflow, and Project Structure
+# Module 8: CMSIS vs HAL vs LL, Git Workflow, and Project Structure
 
-Welcome to Week 7 of the NZ Embedded C Course. This week focuses on understanding abstraction layers in STM32 development — HAL, LL (Low Layer), and CMSIS. You'll also learn best practices for project structure, version control, and modular code organization.
+Welcome to Module 8 of the NZ Embedded C Course. This module focuses on understanding abstraction layers in STM32 development — HAL, LL (Low Layer), and CMSIS. You'll also learn best practices for project structure, version control, and modular code organization.
 
 ---
 
@@ -42,10 +42,20 @@ Welcome to Week 7 of the NZ Embedded C Course. This week focuses on understandin
 
 ---
 
+## 🏁 Done when
+
+You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+
+- [ ] Write the same LED toggle in HAL, LL and CMSIS, and say what each layer costs and buys you
+- [ ] Split a project into modules whose headers expose only what other modules need
+- [ ] Use a feature branch and a tag without looking up the commands
+
+---
+
 ## 💾 Git Instructions
 
 ```bash
-cd students/YOUR_NAME/week7
+cd students/YOUR_NAME/08_hal_ll_cmsis
 git checkout -b feature/led-toggle
 git add .
 git commit -m "Rewrite LED toggle using LL and CMSIS"
@@ -58,7 +68,7 @@ git push --tags origin feature/led-toggle
 ## 🧪 Directory Structure
 
 ```plaintext
-week7_hal_ll_cmsis/
+08_hal_ll_cmsis/
 ├── README.md
 └── examples/
     ├── hal_led_toggle.c
@@ -67,4 +77,4 @@ week7_hal_ll_cmsis/
     └── project_structure.txt
 ```
 
-> This week’s goal is to learn how to move between abstraction layers and begin organizing code like a professional firmware team.
+> This module’s goal is to learn how to move between abstraction layers and begin organizing code like a professional firmware team.

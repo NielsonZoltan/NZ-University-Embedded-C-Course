@@ -66,7 +66,7 @@ file, or reorder it**, and its progress stays. Rules:
 ```toml
 deck = "2 C Language::2.2 Operators"  # sub-deck path, :: nests (defaults to the file name)
 description = "optional"
-tags = ["c", "week1"]         # tags added to every card in this file
+tags = ["c", "mod01"]           # tags added to every card in this file
 reverse = false               # true also creates a back -> front card for every card
 priority = 2                  # default priority tag: 1 know cold, 2 understand, 3 reference
 

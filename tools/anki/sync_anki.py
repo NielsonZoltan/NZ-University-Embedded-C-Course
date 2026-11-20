@@ -37,7 +37,8 @@ except ImportError:
     sys.exit("The anki package is not installed. Install the version that matches your Anki app\n"
              "(Help > About in Anki), e.g.:  pip install anki==26.9.4")
 
-LEGACY_TAGS = {"terms"}  # tags older versions of the deck used, safe to remove
+# Tags older versions of the deck used, safe to remove. The course used to be split into weeks.
+LEGACY_TAGS = {"terms", "week1.5"} | {f"week{n}" for n in range(1, 9)}
 
 
 def anki_base() -> Path:

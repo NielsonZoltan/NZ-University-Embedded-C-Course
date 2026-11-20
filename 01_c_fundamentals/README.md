@@ -1,6 +1,6 @@
-# Week 1: C Language Essentials for Embedded Systems
+# Module 1: C Language Essentials for Embedded Systems
 
-Welcome to Week 1 of the NZ Embedded C Course. This week focuses on building a strong foundation in C with an emphasis on embedded system use cases.
+Welcome to Module 1 of the NZ Embedded C Course. This module focuses on building a strong foundation in C with an emphasis on embedded system use cases.
 
 ---
 
@@ -74,13 +74,13 @@ Welcome to Week 1 of the NZ Embedded C Course. This week focuses on building a s
 
 1. In the **MSYS2 UCRT64** terminal, create a workspace directory:
    ```sh
-   mkdir week1
-   cd week1
+   mkdir c_course
+   cd c_course
    ```
 2. Then create a project directory:
    ```sh
-   mkdir day1
-   cd day1
+   mkdir simple_counter
+   cd simple_counter
    ```
 3. Start VS Code in this directory:
    ```sh
@@ -88,7 +88,7 @@ Welcome to Week 1 of the NZ Embedded C Course. This week focuses on building a s
    ```
 4. Create a new `.c` file in VS Code.
 - In VS Code, click the "New File" icon or use `Ctrl+N`, then save as `main.c`.
-    - You will use the examples below in the [Daily Progress](#daily-progress) section to copy/paste into your editor for compilation and learning.
+    - You will use the examples below in the [Exercises](#-exercises) section to copy/paste into your editor for compilation and learning.
 
 ---
 
@@ -153,9 +153,11 @@ int main()
 
 ---
 
-## 💡 Daily Progress
+## 💡 Exercises
 
-### Day 1: Simple Counter
+Each exercise is also in `examples/`, numbered in order. Take them at your own pace: move on when you can explain every line, not when a day is up.
+
+### 1. Simple Counter (`examples/1_simple_counter.c`)
 ```c
 #include <stdio.h>
 
@@ -169,7 +171,7 @@ int main() {
 }
 ```
 
-### Day 2: Variables and Memory
+### 2. Variables and Memory (`examples/2_variables_and_memory.c`)
 ```c
 #include <stdio.h>
 
@@ -188,7 +190,7 @@ int main()
 }
 ```
 
-### Day 3: Pointers and Arrays
+### 3. Pointers and Arrays (`examples/3_pointers_and_arrays.c`)
 ```c
 #include <stdio.h>
 
@@ -207,8 +209,7 @@ int main() {
 
 ```
 
-### Day 4: Bitwise Operations
-Take a look at the code below and the code in the `bitwise_helpers.c` file.
+### 4. Bitwise Operations (`examples/4_bitwise_operations.c`)
 ```c
 #include <stdio.h>
 #include <stdint.h>
@@ -230,7 +231,7 @@ int main() {
 }
 ```
 
-### Day 5: Structs and Enums
+### 5. Structs and Enums (`examples/5_structs_and_enums.c`)
 ```c
 #include <stdio.h>
 
@@ -265,7 +266,7 @@ int main() {
 }
 ```
 
-### Day 6: Software Blinky Simulation
+### 6. Software Blinky Simulation (`examples/6_blinky_sim.c`)
 ```c
 #include <stdio.h>
 #include <stdint.h>
@@ -289,6 +290,19 @@ int main() {
 }
 ```
 
+## 🏁 Done when
+
+You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+
+- [ ] Write, compile and run a C program from an empty folder
+- [ ] Explain what `static` does to the counter in exercise 2
+- [ ] Explain how `ptr[i]` and `*(ptr + i)` relate
+- [ ] Set, clear, toggle and test a bit from memory (`|=`, `&= ~`, `^=`, `&`)
+- [ ] Use `struct`, `enum` and `typedef` in your own code
+- [ ] Convert any hex digit to binary and back instantly (flashcards: Number Systems)
+
+---
+
 ## 💾 Git Instructions
 ```bash
 git add .
@@ -300,16 +314,15 @@ git push -u origin main
 ## Directory Structure
 
 ```plaintext
-week1_basics/
+01_c_fundamentals/
 ├── README.md         <-- This file
 └── examples/
-    ├── hello_world.c
-    ├── pointers_array.c
-    ├── gpio_simulation.c
-    └── bitwise_helpers.c
-└── students/
-    └── <your_name>/ <-- Your work goes in here
-        ├── hello_world.c
-        ├── pointers_array.c
-        ├── gpio_simulation.c
-        └── bitwise_helpers.c
+    ├── 1_simple_counter.c
+    ├── 2_variables_and_memory.c
+    ├── 3_pointers_and_arrays.c
+    ├── 4_bitwise_operations.c
+    ├── 5_structs_and_enums.c
+    └── 6_blinky_sim.c
+
+students/
+└── <your_name>/      <-- Your work goes in here

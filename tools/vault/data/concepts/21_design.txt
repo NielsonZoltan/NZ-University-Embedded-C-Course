@@ -1,5 +1,5 @@
 @ 21 Embedded Software Design | design
-> How to structure firmware so it stays understandable as it grows. Weeks 7 and 8 of the course.
+> How to structure firmware so it stays understandable as it grows. Modules 8 and 9 of the course.
 # Architectures
 Firmware | Software that runs on a device's microcontroller, usually without an operating system. | Bare Metal
 Bare Metal | Firmware running directly on the hardware with no operating system. | Super Loop; RTOS

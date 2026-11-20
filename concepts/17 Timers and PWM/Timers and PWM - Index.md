@@ -1,11 +1,11 @@
 ---
 tags: [index, timers]
 status: index
-gen: 1d67ef384163
+gen: 2ea7543137f3
 ---
 # Timers and PWM - Index
 
-Counting time and making waveforms in hardware. Week 3 of the course, and the foundation of the motor control course.
+Counting time and making waveforms in hardware. Module 4 of the course, and the foundation of the motor control course.
 
 ## Timer basics
 - [[Timer]]: A hardware counter clocked by a known frequency, used to measure time, generate interrupts and make waveforms

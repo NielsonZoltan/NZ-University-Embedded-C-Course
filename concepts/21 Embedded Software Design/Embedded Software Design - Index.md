@@ -1,11 +1,11 @@
 ---
 tags: [index, design]
 status: index
-gen: 3036e466df57
+gen: c7d3315cab00
 ---
 # Embedded Software Design - Index
 
-How to structure firmware so it stays understandable as it grows. Weeks 7 and 8 of the course.
+How to structure firmware so it stays understandable as it grows. Modules 8 and 9 of the course.
 
 ## Architectures
 - [[Firmware]]: Software that runs on a device's microcontroller, usually without an operating system

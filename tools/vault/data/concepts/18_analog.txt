@@ -1,5 +1,5 @@
 @ 18 Analog Peripherals | analog
-> Turning voltages into numbers and back. Week 5 of the course.
+> Turning voltages into numbers and back. Module 6 of the course.
 # ADC
 ADC {analog-to-digital converter} | Converts a voltage into a number. The STM32L412 has 12-bit SAR ADCs. | ADC Resolution; SAR ADC; STM32L412 ADC1
 SAR ADC | Successive-approximation ADC: finds the value one bit at a time with a comparator and a DAC. The type in most MCUs. | ADC

@@ -1,11 +1,11 @@
 ---
 tags: [index, interrupts]
 status: index
-gen: b9e50283103c
+gen: 3ade23982059
 ---
 # Interrupts and Concurrency - Index
 
-Code that runs "at the same time" as other code: interrupt handlers, DMA and threads. The source of the hardest bugs. Week 3 of the course.
+Code that runs "at the same time" as other code: interrupt handlers, DMA and threads. The source of the hardest bugs. Module 4 of the course.
 
 ## Interrupts
 - [[Interrupt Service Routine]]: The function the CPU runs when an interrupt fires

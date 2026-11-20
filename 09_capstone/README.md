@@ -1,6 +1,6 @@
-# Week 8: Capstone Project and Final Review
+# Module 9: Capstone Project and Final Review
 
-Welcome to the final week of the NZ Embedded C Course! This week, you’ll integrate your skills into a single project. You’ll demonstrate your ability to build embedded firmware with GPIO, UART, timers, and analog I/O while using proper project structure, Git workflows, and debugging techniques.
+Welcome to the final module of the NZ Embedded C Course! In this module, you’ll integrate your skills into a single project. You’ll demonstrate your ability to build embedded firmware with GPIO, UART, timers, and analog I/O while using proper project structure, Git workflows, and debugging techniques.
 
 ---
 
@@ -28,7 +28,7 @@ Design a firmware application that meets the following goals:
 
 ## 🛠️ Starter Tasks
 
-1. Fork the starter project in `examples/week8_capstone_skeleton/`
+1. Copy the starter project in `examples/` into your own CubeIDE project
 2. Implement the missing functions in `main.c`
 3. Complete the header declarations in `state_machine.h`
 4. Use UART to print debug information
@@ -41,6 +41,16 @@ Design a firmware application that meets the following goals:
 - Add a second state triggered by ADC threshold
 - Generate a waveform on DAC based on a button pattern
 - Add a CLI-like menu over UART to control modes
+
+---
+
+## 🏁 Done when
+
+You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+
+- [ ] The capstone works, built mostly by you
+- [ ] You've written up one bug you hit, and how you found it
+- [ ] You pass the **Level 4** test in [SKILLS_CHECKLIST.md](../SKILLS_CHECKLIST.md)
 
 ---
 
@@ -59,14 +69,13 @@ git push origin capstone/final_project --tags
 ## 🧪 Directory Layout
 
 ```plaintext
-week8_capstone_project/
+09_capstone/
 ├── README.md
 └── examples/
-    └── week8_capstone_skeleton/
-        ├── main.c
-        ├── main.h
-        ├── state_machine.c
-        └── state_machine.h
+    ├── main.c
+    ├── main.h
+    ├── state_machine.c
+    └── state_machine.h
 ```
 
 Good luck — and congratulations on completing the course!

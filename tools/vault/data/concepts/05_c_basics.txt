@@ -1,5 +1,5 @@
 @ 05 C Language Basics | c
-> The core of the C language: types, operators, control flow and functions. Weeks 1 and 1.5 of the course.
+> The core of the C language: types, operators, control flow and functions. Modules 1 and 2 of the course.
 # The language
 C Language | A small, compiled systems language with direct access to memory. The standard language for firmware. | C Standard; Compiler
 C Standard | The ISO definition of C, revised as C89/C90, C99, C11, C17 and C23. | C99; C11; C23

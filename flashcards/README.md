@@ -24,7 +24,7 @@ introduces new cards in this order when you study the top-level **NZ Embedded C*
 | 2.2 | Operators | 1.1, 1.2, 2.1 |
 | 2.3 | Keywords and Memory | 2.1 |
 | 2.4 | Preprocessor and Practices | 2.3 |
-| 2.5 | Gotchas | 2.1-2.4 (Week 1.5) |
+| 2.5 | Gotchas | 2.1-2.4 (Module 2) |
 | 2.6 | Build and Toolchain | 2.4 |
 | 3.1 | Architecture and Memory | 2.3 |
 | 3.2 | Clocks and Interrupts | 3.1 |

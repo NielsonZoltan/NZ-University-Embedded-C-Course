@@ -31,31 +31,31 @@ tags = ["memory"]
 guid = "O5-4YDFDW7"  # permanent Anki ID: don't edit or copy
 front = "`.text`, `.data`, `.bss`"
 back = "`.text`: code (flash). `.data`: initialised globals (copied flash to RAM at startup). `.bss`: zero-initialised globals (zeroed at startup)."
-tags = ["memory", "week6"]
+tags = ["memory", "mod07"]
 
 [[card]]
 guid = "qkiI61~pt."  # permanent Anki ID: don't edit or copy
 front = "Linker script"
 back = "Tells the linker where memory regions are (FLASH, RAM) and which sections go where."
-tags = ["week6"]
+tags = ["mod07"]
 
 [[card]]
 guid = "n&L!:0NIK!"  # permanent Anki ID: don't edit or copy
 front = "Startup code"
 back = "Runs before `main()`: sets the stack pointer, copies .data, zeroes .bss, sets up clocks (SystemInit), then calls main."
-tags = ["week6"]
+tags = ["mod07"]
 
 [[card]]
 guid = "uTyW<4DFq&"  # permanent Anki ID: don't edit or copy
 front = "Vector table"
 back = "Table of addresses at the start of flash: the initial stack pointer, the reset handler, then one handler address per interrupt."
-tags = ["week3", "week6"]
+tags = ["mod04", "mod07"]
 
 [[card]]
 guid = "t*.7|,}nB,"  # permanent Anki ID: don't edit or copy
 front = "HAL vs LL vs CMSIS"
 back = "CMSIS: ARM's standard core and register definitions. LL: thin, fast ST register wrappers. HAL: high-level, portable ST API (bigger and slower)."
-tags = ["week7"]
+tags = ["mod08"]
 # ---- added in the reorganisation ----
 
 [[card]]

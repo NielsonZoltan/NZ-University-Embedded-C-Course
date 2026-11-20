@@ -1,10 +1,10 @@
-# Week 1.5: C Deep Dive
+# Module 2: C in Depth
 
-Week 1 got you writing C. This week is about **reading** it: predicting exactly what code does,
+Module 1 got you writing C. This module is about **reading** it: predicting exactly what code does,
 including the parts that compile cleanly and still break on the board. Everything here runs on
-your PC with the same gcc setup as Week 1, so there's no hardware needed yet.
+your PC with the same gcc setup as Module 1, so there's no hardware needed yet.
 
-The rule for this week: **every time you see `// PREDICT`, write your answer down before you run
+The rule for this module: **every time you see `// PREDICT`, write your answer down before you run
 the code.** Guessing wrong, then finding out why, is the whole point. The answers are at the bottom.
 
 ---
@@ -26,36 +26,36 @@ the code.** Guessing wrong, then finding out why, is the whole point. The answer
 Build each file with warnings on: `gcc -Wall -Wextra <file>.c -o <name>`. Read every warning.
 The compiler is the cheapest code reviewer you'll ever have.
 
-### Day 1: Multi-file Programs (`examples/day_1_multifile/`)
+### 1. Multi-file Programs (`examples/1_multifile/`)
 - Build it: `gcc -Wall main.c led.c -o blink`
 - Follow the "break it on purpose" steps at the top of `main.c` and read each error
 - Be able to say which errors come from the **compiler** and which from the **linker**, and why
 - Add a `led_set(uint8_t on)` function to the module: declare it in `led.h`, define it in `led.c`, call it from `main.c`
 
-### Day 2: Pointers and Callbacks (`examples/day_2_pointers_callbacks.c`)
+### 2. Pointers and Callbacks (`examples/2_pointers_callbacks.c`)
 - Predict every output, then run it
 - Write a `void swap(int *a, int *b)` and test it
 - Add a second callback type, `timer_cb_t`, that takes no arguments, and register two different
   functions with it at different times
 
-### Day 3: Strings and Buffers (`examples/day_3_strings_buffers.c`)
+### 3. Strings and Buffers (`examples/3_strings_buffers.c`)
 - Predict every output, then run it
 - Why does the second line come out cut short? Change `LINE_MAX` and check your reasoning
 - Make `line_push` reject (drop) a whole line that was too long, instead of keeping the start of it
 
-### Day 4: Integer Gotchas (`examples/day_4_integer_gotchas.c`)
+### 4. Integer Gotchas (`examples/4_integer_gotchas.c`)
 - Predict all 7 results **on paper first**. Score yourself
 - For each one you got wrong, write one sentence in a comment explaining why
 - Write `uint16_t adc_to_mv(uint16_t raw)` for a 12-bit ADC and a 3.3 V reference, with no floats
 
-### Day 5: Memory Layout (`examples/day_5_memory_layout.c`)
+### 5. Memory Layout (`examples/5_memory_layout.c`)
 - Predict the three `sizeof`s, then run it
 - Draw the `Padded` struct as boxes, one per byte, and mark which ones are padding
 - Write `uint32_t be32_to_u32(const uint8_t *b)` that builds a 32-bit value from 4 big-endian bytes
 
-### Day 6: Ring Buffer (`examples/day_6_ring_buffer.c`)
+### 6. Ring Buffer (`examples/6_ring_buffer.c`)
 - Fill in the three TODO functions until every test passes
-- **No AI and no looking it up.** This is the check that the week stuck
+- **No AI and no looking it up.** This is the check that the module stuck
 - Then explain: why does only the ISR write `head`, and only the main loop write `tail`?
 
 ---
@@ -70,11 +70,22 @@ The compiler is the cheapest code reviewer you'll ever have.
 
 ---
 
+## 🏁 Done when
+
+You're finished with this module when you pass these, however long that takes:
+
+- [ ] Predict every output in exercises 2 and 3 with at most one mistake (Level 1 test in [SKILLS_CHECKLIST.md](../SKILLS_CHECKLIST.md))
+- [ ] Predict exercise 4 with at most one mistake
+- [ ] Your own ring buffer passes every test in exercise 6 (with the above, the Level 2 test)
+- [ ] Say whether an error came from the compiler or the linker, and why
+
+---
+
 ## 💾 Git Instructions
 
 ```bash
 git add .
-git commit -m "Week 1.5: C deep dive"
+git commit -m "Module 2: C in depth"
 git push
 ```
 
@@ -83,18 +94,18 @@ git push
 ## 🧪 Directory Structure
 
 ```plaintext
-week_1_5_c_deep_dive/
+02_c_in_depth/
 ├── README.md
 └── examples/
-    ├── day_1_multifile/
+    ├── 1_multifile/
     │   ├── main.c
     │   ├── led.c
     │   └── led.h
-    ├── day_2_pointers_callbacks.c
-    ├── day_3_strings_buffers.c
-    ├── day_4_integer_gotchas.c
-    ├── day_5_memory_layout.c
-    └── day_6_ring_buffer.c
+    ├── 2_pointers_callbacks.c
+    ├── 3_strings_buffers.c
+    ├── 4_integer_gotchas.c
+    ├── 5_memory_layout.c
+    └── 6_ring_buffer.c
 ```
 
 ---
@@ -102,7 +113,7 @@ week_1_5_c_deep_dive/
 ## ✔️ Answers (predict first!)
 
 <details>
-<summary>Day 2</summary>
+<summary>Exercise 2</summary>
 
 ```
 after try_to_change: 1        <- the function changed its own copy
@@ -114,7 +125,7 @@ callback: button on pin 4 pressed   <- only once: the first ISR call had no call
 </details>
 
 <details>
-<summary>Day 3</summary>
+<summary>Exercise 3</summary>
 
 ```
 sizeof(name)=6 strlen(name)=5         <- sizeof counts the '\0', strlen doesn't
@@ -127,7 +138,7 @@ strcmp says equal: 1
 </details>
 
 <details>
-<summary>Day 4</summary>
+<summary>Exercise 4</summary>
 
 ```
 1. sum8=44 sum=300            <- 300 doesn't fit in 8 bits: 300 - 256 = 44
@@ -141,7 +152,7 @@ strcmp says equal: 1
 </details>
 
 <details>
-<summary>Day 5</summary>
+<summary>Exercise 5</summary>
 
 ```
 sizeof Padded=12 Reordered=8 Packed=6

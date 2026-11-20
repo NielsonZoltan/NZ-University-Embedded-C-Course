@@ -1,5 +1,5 @@
 deck = "4 Peripherals::4.2 UART"
-description = "Asynchronous serial. (Week 2)"
+description = "Asynchronous serial. (Module 3)"
 priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
 
 [[card]]
@@ -7,21 +7,21 @@ guid = "on2m)j*!T9"  # permanent Anki ID: don't edit or copy
 front = "UART"
 back = "Asynchronous serial: TX/RX, no clock line. Both sides agree on the baud rate. Frame: start bit, data bits, optional parity, stop bit(s)."
 priority = 1
-tags = ["week2", "comms"]
+tags = ["mod03", "comms"]
 
 [[card]]
 guid = "E_0>-(D*11"  # permanent Anki ID: don't edit or copy
 front = "Baud rate"
 back = "Symbols (bits) per second on a UART line, for example 115200."
 priority = 1
-tags = ["week2", "comms"]
+tags = ["mod03", "comms"]
 
 [[card]]
 guid = "GleLe|!`_o"  # permanent Anki ID: don't edit or copy
 front = "8N1"
 back = "UART frame format: 8 data bits, No parity, 1 stop bit."
 priority = 1
-tags = ["week2", "comms"]
+tags = ["mod03", "comms"]
 
 [[card]]
 guid = "G:xy1XK365"  # permanent Anki ID: don't edit or copy

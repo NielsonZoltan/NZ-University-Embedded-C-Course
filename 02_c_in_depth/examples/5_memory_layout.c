@@ -1,5 +1,5 @@
-// Day 5: what structs, unions, and multi-byte values actually look like in memory.
-// Build: gcc -Wall day_5_memory_layout.c -o day5
+// Exercise 5: what structs, unions, and multi-byte values actually look like in memory.
+// Build: gcc -Wall 5_memory_layout.c -o ex5
 #include <stdio.h>
 #include <stdint.h>
 #include <stddef.h>

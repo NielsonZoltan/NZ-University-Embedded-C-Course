@@ -1,6 +1,6 @@
-# Week 3: Timers, Interrupts, and HAL vs LL Layer
+# Module 4: Timers, Interrupts, and HAL vs LL Layer
 
-Welcome to Week 3 of the NZ Embedded C Course. This week is focused on understanding STM32 timers, external interrupts, and comparing HAL vs LL (Low-Layer) APIs.
+Welcome to Module 4 of the NZ Embedded C Course. This module is focused on understanding STM32 timers, external interrupts, and comparing HAL vs LL (Low-Layer) APIs.
 
 ---
 
@@ -42,13 +42,25 @@ Welcome to Week 3 of the NZ Embedded C Course. This week is focused on understan
 - LL examples: `LL_GPIO_SetOutputPin()`, `LL_TIM_EnableCounter()`
 
 ---
+
+## 🏁 Done when
+
+You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+
+- [ ] Work out PSC and ARR for any period from the timer clock, on paper (flashcards: Timers and PWM)
+- [ ] Explain the path from the timer's update event to your callback running (NVIC, ISR, HAL callback)
+- [ ] Explain why a variable shared between an ISR and the main loop must be `volatile`, and what `volatile` doesn't fix
+- [ ] Blink an LED with LL, and say what the HAL version was doing for you
+
+---
+
 <!-- 
 ## 💾 Git Instructions
 
 ```bash
-cd students/YOUR_NAME/week3
+cd students/YOUR_NAME/04_timers_interrupts
 git add .
-git commit -m "Week 3: Timers and interrupts with HAL/LL"
+git commit -m "Module 4: Timers and interrupts with HAL/LL"
 git push
 ```
 
@@ -57,7 +69,7 @@ git push
 ## 🧪 Directory Structure
 
 ```plaintext
-week3_timers_interrupts/
+04_timers_interrupts/
 ├── README.md
 └── examples/
     ├── tim2_led_irq.c

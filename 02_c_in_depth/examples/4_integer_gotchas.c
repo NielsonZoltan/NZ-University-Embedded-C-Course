@@ -1,6 +1,6 @@
-// Day 4: integer gotchas. For EACH printf, write down your prediction, THEN run it.
+// Exercise 4: integer gotchas. For EACH printf, write down your prediction, THEN run it.
 // These bugs compile cleanly and then fail on the board.
-// Build: gcc -Wall -Wextra day_4_integer_gotchas.c -o day4   (read the warnings too)
+// Build: gcc -Wall -Wextra 4_integer_gotchas.c -o ex4   (read the warnings too)
 #include <stdio.h>
 #include <stdint.h>
 
