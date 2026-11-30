@@ -34,7 +34,7 @@ integer expressions; cases can't repeat. Several cases can share code by stackin
 - It's the natural shape of a [[State Machine]], which is how most embedded logic (protocol
   parsers, button handling, motor states) is written.
 - A missing `break` is a silent bug: the next case runs too. If you mean to fall through, say so
-  with a `/* fallthrough */` comment (C23: `[[fallthrough]];`) so the compiler and readers know.
+  with a `/* fallthrough */` comment (C23 adds a standard `fallthrough` attribute for this) so the compiler and readers know.
 - Compilers turn dense switches into a jump table: fast and constant-time.
 
 ## In our designs
