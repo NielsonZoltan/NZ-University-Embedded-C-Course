@@ -87,3 +87,13 @@ New material gets a new module in the right place, and the folders after it are 
 - `tools/`: Helper scripts; `tools/nzu` is the shared NZ University tools submodule (`git submodule update --init` after cloning)
 - `students/`: Each student gets their own folder for code and solutions
 - `teacher-notes/`: (Optional) Additional private mentoring materials
+
+## License
+
+- **Code** (C sources, scripts, and everything under `tools/`) is under the [MIT License](LICENSE).
+- **Notes and course material** (concept notes, labs, flashcards, READMEs and other text) are under
+  [CC BY 4.0](LICENSE-docs). You may share and adapt them, including commercially, if you credit
+  NZ University (Nielson Zoltan) and link back to this repository.
+- `tools/nzu` is a separate repository ([NZ-University-Tools](https://github.com/NielsonZoltan/NZ-University-Tools)) under its own MIT License.
+- Some notes under `reference/` contain text taken from STMicroelectronics, Arm and GNU toolchain sources. That text
+  stays under its original licenses; see [NOTICE](NOTICE).
