@@ -86,10 +86,33 @@ Start Byte and Length | A simple frame: a start marker, a length, the data and a
 COBS | Consistent overhead byte stuffing: removes all zero bytes so 0 can mark the end of a frame. | Framing
 SLIP | A simple framing that ends frames with a special byte and escapes it inside the data. | Framing
 Checksum | A simple sum of the data bytes to detect corruption. | CRC
-CRC {cyclic redundancy check} | A strong error-detecting code computed by polynomial division; CRC-16 and CRC-32 are common. | CRC Peripheral; Checksum
+CRC {cyclic redundancy check} | A strong error-detecting code computed by polynomial division; CRC-16 and CRC-32 are common. | CRC Peripheral; Checksum; Generator Polynomial; CRC Parameters; Coding Theory
 Internet Checksum | The ones'-complement 16-bit sum used by IP, TCP and UDP. | Ones' Complement; Checksum
 Command Protocol | A set of commands and responses over a link, e.g. a text console or a binary packet format. | Command Line Interface
 Command Line Interface {CLI} | A text console over UART for typing commands to the firmware. | Command Protocol; Serial Terminal
 Modbus | A simple request/response industrial protocol over RS-485 (RTU) or TCP. | RS-485
 Timeout | Giving up on an expected response after a set time, so a missing device doesn't hang the firmware. | Non-Blocking Delay
 Message Acknowledgement | The receiver confirming a message arrived, so the sender can retry if not. | Timeout
+# Error detection theory
+Coding Theory | The study of adding redundant bits to data so errors can be detected or corrected. CRC, parity and ECC all come from it. | Error Detection vs Correction; Linear Code; CRC
+Error Detection vs Correction {error detection, error correction} | Detection only says the data is bad (CRC, parity); correction also says which bits to fix (Hamming code, ECC). | Coding Theory; Forward Error Correction
+Bit Error | A single bit flipped in transit or storage, e.g. by noise or radiation. | Burst Error; Parity Bit
+Burst Error | Several bits close together corrupted at once. CRCs catch any burst no longer than their width. | Bit Error; CRC
+Codeword {code word} | A valid message plus its check bits: what the receiver expects to see if nothing went wrong. | Linear Code; Hamming Distance
+Hamming Distance | The number of bit positions in which two values differ. A code with minimum distance d detects any d-1 bit errors. | Codeword; Population Count
+Linear Code | A code where XORing two codewords always gives another codeword. CRC is linear, which is why it is easy to compute and easy to forge. | Codeword; GF(2); Hash (cryptographic)
+GF(2) {Galois field 2, binary field} | Arithmetic on just 0 and 1 where addition is XOR and multiplication is AND. The number system under CRC. | Bitwise XOR; Modular Arithmetic
+Polynomial over GF(2) {carry-less arithmetic, polynomial arithmetic mod 2} | Treating a bit string as polynomial coefficients: 1101 is x^3 + x^2 + 1. Adding is XOR, with no carries. | GF(2); Mod-2 Long Division
+Mod-2 Long Division {polynomial division} | Long division of bit strings using XOR instead of subtraction. The remainder is the CRC. | Polynomial over GF(2); Generator Polynomial
+Generator Polynomial {CRC polynomial} | The fixed divisor a CRC uses. Its choice decides which errors are caught; written in hex with the top bit dropped (0x04C11DB7 for CRC-32). | CRC; Mod-2 Long Division
+CRC Parameters {Rocksoft model, CRC catalogue} | The settings that pin down a CRC variant: width, poly, init, refin, refout, xorout, and the check value. | Reflected CRC; CRC Check Value; CRC-32
+Reflected CRC {bit-reflected CRC, refin, refout} | A CRC that processes each byte LSB first, matching how UARTs and Ethernet send bits. | Bit Reversal; CRC Parameters
+CRC Check Value | The CRC of the ASCII string "123456789": the standard test that an implementation matches a spec. 0xCBF43926 for CRC-32. | CRC Parameters; CRC-32
+CRC Residue {magic check value} | The constant left over when a CRC is run across data plus its own correct CRC; lets a receiver check a frame in one pass. | CRC; Frame Check Sequence
+CRC-32 {CRC-32/ISO-HDLC, Ethernet CRC} | The 32-bit CRC used by Ethernet, zip and PNG: poly 0x04C11DB7, reflected, init and xorout 0xFFFFFFFF. | Frame Check Sequence; CRC Parameters
+Frame Check Sequence {FCS} | The check value (usually a CRC) carried at the end of a frame, as in Ethernet. | CRC-32; Ethernet
+Bitwise CRC {bit-at-a-time CRC} | Computing a CRC one bit at a time with shifts and XORs: small and slow. | Table-Driven CRC; Shift Register
+Table-Driven CRC | Computing a CRC a byte at a time using a 256-entry lookup table: fast, at the cost of 1 KB of flash for CRC-32. | Bitwise CRC; Lookup Table; CRC Peripheral
+Linear Feedback Shift Register {LFSR} | A shift register whose input is an XOR of some of its outputs. The hardware form of a CRC; also used for pseudo-random sequences. | Shift Register; Bitwise CRC
+Hamming Code | A code that adds a few parity bits so a single bit error can be located and corrected. The basis of ECC memory. | ECC Memory; Error Detection vs Correction
+Forward Error Correction {FEC} | Sending enough redundancy that the receiver can fix errors without asking for a resend. | Hamming Code; Message Acknowledgement

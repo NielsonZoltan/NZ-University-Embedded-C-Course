@@ -2,7 +2,7 @@
 tags: [concept, comms, group-protocol-design]
 status: stub
 aliases: ["cyclic redundancy check"]
-gen: 088b0a133838
+gen: 52397b371e0b
 ---
 # CRC
 
@@ -18,6 +18,9 @@ A strong error-detecting code computed by polynomial division; CRC-16 and CRC-32
 ## Related
 - [[CRC Peripheral]]
 - [[Checksum]]
+- [[Generator Polynomial]]
+- [[CRC Parameters]]
+- [[Coding Theory]]
 - [[Serial Communication - Index]]
 
 ## Check yourself

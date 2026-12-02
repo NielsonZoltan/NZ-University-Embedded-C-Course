@@ -1,7 +1,7 @@
 ---
 tags: [index, comms]
 status: index
-gen: 2ec230d4ec75
+gen: 2ed8e44e6ba0
 ---
 # Serial Communication - Index
 
@@ -105,6 +105,30 @@ Talking to PCs, sensors and other chips. Modules 3 and 5 of the course.
 - [[Modbus]]: A simple request/response industrial protocol over RS-485 (RTU) or TCP
 - [[Timeout]]: Giving up on an expected response after a set time, so a missing device doesn't hang the firmware
 - [[Message Acknowledgement]]: The receiver confirming a message arrived, so the sender can retry if not
+
+## Error detection theory
+- [[Coding Theory]]: The study of adding redundant bits to data so errors can be detected or corrected
+- [[Error Detection vs Correction]]: Detection only says the data is bad (CRC, parity); correction also says which bits to fix (Hamming code, ECC)
+- [[Bit Error]]: A single bit flipped in transit or storage, e.g
+- [[Burst Error]]: Several bits close together corrupted at once
+- [[Codeword]]: A valid message plus its check bits: what the receiver expects to see if nothing went wrong
+- [[Hamming Distance]]: The number of bit positions in which two values differ
+- [[Linear Code]]: A code where XORing two codewords always gives another codeword
+- [[GF(2)]]: Arithmetic on just 0 and 1 where addition is XOR and multiplication is AND
+- [[Polynomial over GF(2)]]: Treating a bit string as polynomial coefficients: 1101 is x^3 + x^2 + 1
+- [[Mod-2 Long Division]]: Long division of bit strings using XOR instead of subtraction
+- [[Generator Polynomial]]: The fixed divisor a CRC uses
+- [[CRC Parameters]]: The settings that pin down a CRC variant: width, poly, init, refin, refout, xorout, and the check value
+- [[Reflected CRC]]: A CRC that processes each byte LSB first, matching how UARTs and Ethernet send bits
+- [[CRC Check Value]]: The CRC of the ASCII string "123456789": the standard test that an implementation matches a spec
+- [[CRC Residue]]: The constant left over when a CRC is run across data plus its own correct CRC; lets a receiver check a frame in one pass
+- [[CRC-32]]: The 32-bit CRC used by Ethernet, zip and PNG: poly 0x04C11DB7, reflected, init and xorout 0xFFFFFFFF
+- [[Frame Check Sequence]]: The check value (usually a CRC) carried at the end of a frame, as in Ethernet
+- [[Bitwise CRC]]: Computing a CRC one bit at a time with shifts and XORs: small and slow
+- [[Table-Driven CRC]]: Computing a CRC a byte at a time using a 256-entry lookup table: fast, at the cost of 1 KB of flash for CRC-32
+- [[Linear Feedback Shift Register]]: A shift register whose input is an XOR of some of its outputs
+- [[Hamming Code]]: A code that adds a few parity bits so a single bit error can be located and corrected
+- [[Forward Error Correction]]: Sending enough redundancy that the receiver can fix errors without asking for a resend
 
 ## Related
 - [[Firmware - Map]]
