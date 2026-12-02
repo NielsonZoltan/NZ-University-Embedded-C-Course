@@ -56,3 +56,19 @@ dkms.conf
 
 # macOS files
 .DS_Store
+# Obsidian
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+
+# Vault generator downloads (re-fetch with: python tools/vault/generate.py --fetch)
+tools/vault/.sources/
+
+# Notes are never build output (the *.mod* rule above would otherwise hide GPIOx_MODER notes)
+!*.md
+
+# Python
+__pycache__/
+
+# Anki .apkg builds (tools/nzu/anki/build_deck.py)
+anki-out/

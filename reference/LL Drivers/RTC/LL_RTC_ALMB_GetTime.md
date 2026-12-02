@@ -1,0 +1,33 @@
+---
+tags: [reference, function, ll, module-rtc]
+status: stub
+gen: 677cfc66ee0e
+---
+# LL_RTC_ALMB_GetTime
+
+**Get Alarm B Time (hour, minute and second) in BCD format**
+
+```c
+uint32_t LL_RTC_ALMB_GetTime(RTC_TypeDef *RTCx);
+```
+
+## Parameters
+- `RTCx`: RTC Instance
+
+## Returns
+Combination of hours, minutes and seconds.
+
+## Notes from ST
+- helper macros __LL_RTC_GET_HOUR, __LL_RTC_GET_MINUTE and __LL_RTC_GET_SECOND are available to get independently each parameter.
+
+## Registers it touches
+- `RTC_ALRMBR` `SU`
+
+## Related
+- [[LL RTC Driver]]
+
+## My notes
+
+
+## Sources
+- ST `stm32l4xx-hal-driver` (github.com/STMicroelectronics/stm32l4xx-hal-driver), doxygen comments; UM1884 (STM32L4 HAL and LL drivers user manual); `stm32l4xx_ll_rtc.h`

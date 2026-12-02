@@ -2,7 +2,7 @@
 
 Welcome to the NZ University Embedded C Training Course.
 
-This course teaches you the essential C and STM32 skills to become a firmware engineer. Each week has its own folder (e.g., `week1_basics`, `week2_gpio_uart`, etc.) with instructions, examples, and challenges.
+This course teaches you the essential C and STM32 skills to become a firmware engineer. The course is split into numbered modules (`01_c_fundamentals`, `02_c_in_depth`, and so on), each with its own folder of instructions, examples, and challenges. Modules are ordered by what depends on what, not by the calendar: take each one at your own pace, and move on when you can pass its **Done when** list.
 
 ---
 
@@ -26,7 +26,7 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 - Basic programming experience (any language) is recommended
 - Course examples use STM32L412KB NUCLEO-32 board (or similar STM32 device)
 - All code is written in C, targeting bare-metal STM32 firmware
-- Each week builds on previous material—complete tasks sequentially
+- Each module builds on the ones before it, so work through them in order
 - Students are expected to commit code regularly and document progress
 
 ---
@@ -35,7 +35,7 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 
 - [VS Code](https://code.visualstudio.com/) with C/C++ extension (recommended)
 - [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) for STM32 development and debugging
-- [MSYS2](https://www.msys2.org/) or GCC toolchain for C compilation (Week 1 desktop exercises)
+- [MSYS2](https://www.msys2.org/) or GCC toolchain for C compilation (Modules 1 and 2 desktop exercises)
 - Git for version control
 
 ---
@@ -54,28 +54,36 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 1. **Fork this repository** under your GitHub account.
 2. Clone your fork to your development PC.
 3. Navigate to your folder inside `students/YOUR_NAME/`.
-4. Follow instructions in each `weekX/README.md`.
+4. Follow the instructions in each module's `README.md`, starting with `01_c_fundamentals/`.
 5. Commit and push your progress regularly.
 
 ---
 
-## 📚 Weekly Breakdown
+## 📚 Modules
 
-| Week | Topic                                   |
-|------|-----------------------------------------|
-| 1    | C Basics, Memory, Bitwise Ops           |
-| 2    | GPIO, UART, CubeIDE Setup               |
-| 3    | Timers, Interrupts, HAL vs LL           |
-| 4    | SPI/I2C, Registers, CMSIS Layer         |
-| 5    | ADC, PWM, Analog Peripherals            |
-| 6    | Linker Scripts, Startup Code, Memory    |
-| 7    | HAL, LL, CMSIS, Project Structure       |
-| 8    | Capstone Project, Debugging, Review     |
+| Module | Folder | Topic |
+|--------|--------|-------|
+| 1 | [`01_c_fundamentals`](01_c_fundamentals/) | C Basics, Memory, Bitwise Ops |
+| 2 | [`02_c_in_depth`](02_c_in_depth/) | Build Model, Pointers, Gotchas, Ring Buffer |
+| 3 | [`03_gpio_uart`](03_gpio_uart/) | GPIO, UART, CubeIDE Setup |
+| 4 | [`04_timers_interrupts`](04_timers_interrupts/) | Timers, Interrupts, HAL vs LL |
+| 5 | [`05_spi_i2c`](05_spi_i2c/) | SPI/I2C, Registers, CMSIS Layer |
+| 6 | [`06_adc_dac`](06_adc_dac/) | ADC, PWM, Analog Peripherals |
+| 7 | [`07_linker_startup`](07_linker_startup/) | Linker Scripts, Startup Code, Memory |
+| 8 | [`08_hal_ll_cmsis`](08_hal_ll_cmsis/) | HAL, LL, CMSIS, Project Structure |
+| 9 | [`09_capstone`](09_capstone/) | Capstone Project, Debugging, Review |
+
+New material gets a new module in the right place, and the folders after it are renumbered.
 
 ---
 
 ## 📁 Folder Structure
 
-- `weekX_*` folders: Weekly lessons with README + starter/example code
+- `NN_*` folders: the modules, each with a README (ending in **Done when**) and example code
+- [`Firmware - Map.md`](Firmware%20-%20Map.md): Start of the **Obsidian vault**. Open this folder as a vault in Obsidian; `concepts/` has a note per idea, `reference/` covers every register, driver function and tool option
+- [`SKILLS_CHECKLIST.md`](SKILLS_CHECKLIST.md): Find your level, and see what "done" looks like
+- [`flashcards/`](flashcards/): Anki flashcards, ordered by learning dependency and tagged by priority (see its README)
+- [`ROADMAP.md`](ROADMAP.md): Proposed additions to the course
+- `tools/`: Helper scripts; `tools/nzu` is the shared NZ University tools submodule (`git submodule update --init` after cloning)
 - `students/`: Each student gets their own folder for code and solutions
 - `teacher-notes/`: (Optional) Additional private mentoring materials

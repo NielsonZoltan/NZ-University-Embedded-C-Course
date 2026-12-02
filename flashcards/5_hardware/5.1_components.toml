@@ -1,0 +1,182 @@
+deck = "5 Hardware::5.1 Components"
+description = "Component operating profiles and what to compare when choosing parts."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "I_qWLo^x,U"  # permanent Anki ID: don't edit or copy
+front = "Resistor: what to compare when choosing one?"
+back = "Resistance, tolerance (1%/5%), power rating, voltage rating, temp coefficient (ppm/°C), package size."
+extra = "P = I²R. Derate to about 50% of the power rating."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "L$3tzLE#+{"  # permanent Anki ID: don't edit or copy
+front = "Capacitor: key specs to compare?"
+back = "Capacitance, voltage rating, dielectric (C0G/X7R/Y5V/electrolytic), ESR, temperature range, tolerance, package."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "F{Pt8?EYOl"  # permanent Anki ID: don't edit or copy
+front = "Ceramic dielectrics: C0G (NP0) vs X7R vs Y5V"
+back = "C0G: stable, low value, precision/timing. X7R: general purpose, ±15% over temperature. Y5V: cheap, loses most of its capacitance. Avoid."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "s5P_{[Otg/"  # permanent Anki ID: don't edit or copy
+front = "Ceramic capacitor DC bias derating"
+back = "Class II ceramics (X7R/X5R) lose capacitance at applied DC voltage. A 10 µF at its rated voltage may be only 3-5 µF. Check the curve and oversize the voltage rating."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "h3n;?<8v^F"  # permanent Anki ID: don't edit or copy
+front = "Why put a 100 nF cap at every IC power pin?"
+back = "Decoupling: supplies fast local current and shunts high-frequency noise to ground. Place it as close to the pin as possible."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = ")c}yiRf}-"  # permanent Anki ID: don't edit or copy
+front = "Electrolytic capacitors: pros and cons"
+back = "Pro: high capacitance and cheap. Con: polarised, high ESR, wears out (lifetime falls with heat), larger."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "x]7dl71lJI"  # permanent Anki ID: don't edit or copy
+front = "Inductor: key specs?"
+back = "Inductance, saturation current (Isat), rated/thermal current (Irms), DCR, shielded vs unshielded, SRF."
+priority = 3
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "Au;p=9CwOy"  # permanent Anki ID: don't edit or copy
+front = "Diode: key specs?"
+back = "Forward voltage (Vf), max reverse voltage (Vr/VRRM), forward current (If), reverse leakage, reverse recovery time."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "CrL/[(0kz."  # permanent Anki ID: don't edit or copy
+front = "Schottky vs standard silicon diode"
+back = "Schottky: low Vf (~0.2-0.4 V), fast switching, but higher reverse leakage. Silicon: Vf ~0.7 V, low leakage."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "c)B5ssNFDJ"  # permanent Anki ID: don't edit or copy
+front = "Zener diode"
+back = "Conducts in reverse at its breakdown voltage (Vz). Used for clamping or simple voltage references."
+priority = 3
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "hogm4~0$)2"  # permanent Anki ID: don't edit or copy
+front = "TVS diode"
+back = "Transient Voltage Suppressor: clamps ESD and voltage spikes on I/O and power lines. Compare standoff voltage, clamping voltage, and capacitance (keep it low for data lines)."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "sD8md:$/Hm"  # permanent Anki ID: don't edit or copy
+front = "LED: what sets its current?"
+back = "A series resistor: R = (Vsupply - Vf) / I_led."
+extra = "Example: (3.3 - 2.0) / 5 mA = 260 Ω"
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "r&(hGL1aPs"  # permanent Anki ID: don't edit or copy
+front = "MOSFET: key specs to compare?"
+back = "Vds(max), Id, Rds(on) at YOUR Vgs, Vgs(th), gate charge Qg, Vgs(max), package/thermal resistance."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "xx0YV@&A-{"  # permanent Anki ID: don't edit or copy
+front = "'Logic-level' MOSFET"
+back = "Fully on (low Rds(on) is specified) at 3.3-5 V gate drive. Vgs(th) is where it only BARELY turns on, so don't pick by threshold."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "pP=zQfn7|V"  # permanent Anki ID: don't edit or copy
+front = "N-channel vs P-channel MOSFET as a switch"
+back = "N-ch: low-side switch (between load and GND), lower Rds(on) and cheaper. P-ch: high-side switch (between supply and load), simple to drive from GPIO."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "l0wy!2#Ek9"  # permanent Anki ID: don't edit or copy
+front = "BJT: key specs?"
+back = "hFE (gain), Vce(sat), Ic(max), Vceo(max), power dissipation."
+extra = "Current-controlled: needs a base resistor. MOSFETs are voltage-controlled."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "J^AiZ|f[K,"  # permanent Anki ID: don't edit or copy
+front = "Why add a flyback diode across a relay or motor coil?"
+back = "When the switch opens, the inductor creates a large voltage spike. The diode gives the current a path and protects the transistor."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "w5`Aay>M_v"  # permanent Anki ID: don't edit or copy
+front = "LDO vs buck (switching) regulator"
+back = "LDO: simple, quiet, cheap, but burns (Vin-Vout)*I as heat. Buck: efficient (85-95%) but noisy, needs an inductor, and the layout is critical."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "kbG?j`I}GI"  # permanent Anki ID: don't edit or copy
+front = "LDO: key specs?"
+back = "Dropout voltage, max output current, quiescent current (Iq), PSRR, output accuracy, stability requirements (output cap/ESR), thermal."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "gVhIxcF`Rv"  # permanent Anki ID: don't edit or copy
+front = "LDO power dissipation formula"
+back = "P = (Vin - Vout) × Iout"
+extra = "5 V to 3.3 V at 300 mA = 0.51 W. Check the package θJA."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "CdNdV}4qEo"  # permanent Anki ID: don't edit or copy
+front = "Switching regulator: key specs?"
+back = "Vin range, Iout, efficiency at YOUR load, switching frequency, Iq/light-load mode, ripple, required external parts."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "g9}#7{OzqR"  # permanent Anki ID: don't edit or copy
+front = "Thermal resistance θJA"
+back = "°C of temperature rise per watt from junction to ambient. Tj = Ta + P × θJA. Keep Tj below the max rating (often 125-150 °C)."
+priority = 3
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "o6_h>M9z@="  # permanent Anki ID: don't edit or copy
+front = "Op-amp: key specs to compare?"
+back = "GBW (gain-bandwidth), slew rate, input offset voltage, input bias current, rail-to-rail in/out, supply range, noise, quiescent current."
+priority = 3
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "]LlO*siQW"  # permanent Anki ID: don't edit or copy
+front = "Crystal: key specs?"
+back = "Frequency, load capacitance (CL), frequency tolerance/stability (ppm), ESR, drive level."
+extra = "Load caps ≈ 2 × (CL - C_stray), with C_stray ~2-5 pF"
+priority = 3
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "vL.KGss;uf"  # permanent Anki ID: don't edit or copy
+front = "Crystal vs internal RC oscillator"
+back = "Crystal: accurate (±10-50 ppm), needed for USB and reliable UART. Internal RC: ~±1%, free, may need trimming."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "M>hH=7Yan3"  # permanent Anki ID: don't edit or copy
+front = "ADC (external or MCU): key specs?"
+back = "Resolution, ENOB, sample rate, input range, reference (internal/external), interface (SPI/I2C), channels, INL/DNL."
+priority = 3
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "j8:8dAaRPR"  # permanent Anki ID: don't edit or copy
+front = "Microcontroller: what to compare?"
+back = "Core and clock speed, flash/RAM, peripherals and their counts, pin count/package, supply voltage, power modes, toolchain/ecosystem, price/availability."
+tags = ["components", "hardware"]
+
+[[card]]
+guid = "w9I>q-eDx{"  # permanent Anki ID: don't edit or copy
+front = "Absolute maximum ratings vs recommended operating conditions"
+back = "Abs max: limits beyond which damage can occur. Do not design to them. Recommended: where the datasheet specs are guaranteed. Design within these."
+tags = ["components", "hardware"]

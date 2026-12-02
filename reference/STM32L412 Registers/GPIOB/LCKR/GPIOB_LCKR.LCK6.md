@@ -1,0 +1,33 @@
+---
+tags: [reference, bitfield, stm32l412, gpio]
+status: stub
+gen: d0bde5f00b50
+---
+# GPIOB_LCKR.LCK6
+
+**Port x lock bit y (y= 0..15)**
+
+| | |
+|---|---|
+| Register | [[GPIOB_LCKR]] |
+| Bits | `[6]` (1 bit) |
+| Access | read-write |
+| Reset value | `0` (`0x0`) |
+| CMSIS macros | `GPIO_LCKR_LCK6`, `GPIO_LCKR_LCK6_Msk`, `GPIO_LCKR_LCK6_Pos` |
+
+## In C
+```c
+GPIOB->LCKR |= GPIO_LCKR_LCK6;    // set
+GPIOB->LCKR &= ~GPIO_LCKR_LCK6;   // clear
+if (GPIOB->LCKR & GPIO_LCKR_LCK6) { }  // test
+```
+
+## Related
+- [[GPIOB_LCKR]]
+
+## My notes
+
+
+## Sources
+- `STM32L412.svd` (STM32CubeIDE device database); RM0394 (STM32L41xxx/42xxx/43xxx/44xxx/45xxx/46xxx reference manual)
+- CMSIS device header `stm32l412xx.h` (STMicroelectronics/cmsis_device_l4)

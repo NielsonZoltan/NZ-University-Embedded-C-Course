@@ -1,0 +1,76 @@
+deck = "4 Peripherals::4.4 SPI and I2C"
+description = "Synchronous serial buses. (Module 5)"
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "vS3!P5>v@>"  # permanent Anki ID: don't edit or copy
+front = "SPI"
+back = "Synchronous, full-duplex, one controller: SCK, MOSI, MISO, plus one CS per device. Fast, 4+ wires, no addressing."
+priority = 1
+tags = ["mod05", "comms"]
+
+[[card]]
+guid = "B4(+lF:,O="  # permanent Anki ID: don't edit or copy
+front = "SPI CPOL / CPHA"
+back = "CPOL: idle clock level (0 low, 1 high). CPHA: sample on the first (0) or second (1) edge. Together they give SPI modes 0-3."
+tags = ["mod05", "comms"]
+
+[[card]]
+guid = "wQKy%c:>AC"  # permanent Anki ID: don't edit or copy
+front = "I2C"
+back = "Synchronous, half-duplex, 2 wires (SDA, SCL), open-drain with pull-ups, 7-bit addresses, multi-device bus. Slower than SPI."
+priority = 1
+tags = ["mod05", "comms"]
+
+[[card]]
+guid = "t<8@+y2m3+"  # permanent Anki ID: don't edit or copy
+front = "I2C ACK / NACK"
+back = "After each byte the receiver pulls SDA low (ACK). Leaving it high (NACK) means no device or end of read."
+tags = ["mod05", "comms"]
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "dO#~Tybw/T"  # permanent Anki ID: don't edit or copy
+front = "SPI modes 0-3 as CPOL/CPHA"
+back = "Mode 0: 0/0. Mode 1: 0/1. Mode 2: 1/0. Mode 3: 1/1."
+extra = "Mode 0 is the most common. The device's datasheet says which it needs."
+
+[[card]]
+guid = "ha:)V0-6.H"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "SPI chip select: active high or low?"
+back = "Active LOW. Pull CS low to talk to the device, high to release it."
+
+[[card]]
+guid = "BT_ltD[Z@q"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "I2C bus speeds"
+back = "Standard 100 kHz, Fast 400 kHz, Fast-mode Plus 1 MHz"
+
+[[card]]
+guid = "wgtbg8Bq,u"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "I2C: how is the address byte formed from a 7-bit address?"
+back = "`(addr << 1) | R/W`, with R/W = 1 for read, 0 for write."
+extra = "HAL wants the shifted address: `HAL_I2C_Master_Transmit(&hi2c1, 0x48 << 1, ...)`"
+
+[[card]]
+guid = "wgMnRD@sqb"  # permanent Anki ID: don't edit or copy
+front = "Typical I2C pull-up resistor value"
+back = "4.7 kΩ (go lower, e.g. 2.2 kΩ, for 400 kHz or long buses)"
+
+[[card]]
+guid = "n!K$Ov,=}-"  # permanent Anki ID: don't edit or copy
+front = "I2C START and STOP conditions"
+back = "START: SDA falls while SCL is high. STOP: SDA rises while SCL is high."
+extra = "Otherwise SDA only changes while SCL is low."
+
+[[card]]
+guid = "Ji%aw<T|1D"  # permanent Anki ID: don't edit or copy
+front = "I2C scan finds no devices. First things to check?"
+back = "Pull-ups present? Device powered? SDA/SCL swapped? Common ground? Address shifted correctly for HAL?"
+
+[[card]]
+guid = "P~~tsD@gTZ"  # permanent Anki ID: don't edit or copy
+front = "SPI vs I2C: when to pick which?"
+back = "SPI: speed (MHz+), full-duplex, simple; costs a CS pin per device. I2C: 2 wires for many devices; slower, with addressing overhead."

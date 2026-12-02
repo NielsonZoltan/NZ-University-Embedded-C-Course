@@ -1,0 +1,142 @@
+deck = "3 MCU Architecture::3.1 Architecture and Memory"
+description = "What an MCU is, the memory map, sections, startup, HAL/LL/CMSIS."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "xrn$AK!-vj"  # permanent Anki ID: don't edit or copy
+front = "Microcontroller (MCU)"
+back = "A single chip with CPU, flash, RAM and peripherals (GPIO, timers, UART...)."
+priority = 1
+
+[[card]]
+guid = "KZZ*V,6H`8"  # permanent Anki ID: don't edit or copy
+front = "Peripheral"
+back = "Hardware block on the MCU beside the CPU (GPIO, UART, SPI, ADC, timer...), controlled through memory-mapped registers."
+priority = 1
+
+[[card]]
+guid = "hpF_ZMs_dW"  # permanent Anki ID: don't edit or copy
+front = "Memory-mapped register"
+back = "A hardware control/status register that appears at a fixed address. You read and write it like memory through a `volatile` pointer."
+priority = 1
+
+[[card]]
+guid = "Ms4;_]_=BJ"  # permanent Anki ID: don't edit or copy
+front = "Flash vs RAM (SRAM)"
+back = "Flash: non-volatile, holds code and const data. RAM: volatile, holds variables, stack and heap."
+priority = 1
+tags = ["memory"]
+
+[[card]]
+guid = "O5-4YDFDW7"  # permanent Anki ID: don't edit or copy
+front = "`.text`, `.data`, `.bss`"
+back = "`.text`: code (flash). `.data`: initialised globals (copied flash to RAM at startup). `.bss`: zero-initialised globals (zeroed at startup)."
+tags = ["memory", "mod07"]
+
+[[card]]
+guid = "qkiI61~pt."  # permanent Anki ID: don't edit or copy
+front = "Linker script"
+back = "Tells the linker where memory regions are (FLASH, RAM) and which sections go where."
+tags = ["mod07"]
+
+[[card]]
+guid = "n&L!:0NIK!"  # permanent Anki ID: don't edit or copy
+front = "Startup code"
+back = "Runs before `main()`: sets the stack pointer, copies .data, zeroes .bss, sets up clocks (SystemInit), then calls main."
+tags = ["mod07"]
+
+[[card]]
+guid = "uTyW<4DFq&"  # permanent Anki ID: don't edit or copy
+front = "Vector table"
+back = "Table of addresses at the start of flash: the initial stack pointer, the reset handler, then one handler address per interrupt."
+tags = ["mod04", "mod07"]
+
+[[card]]
+guid = "t*.7|,}nB,"  # permanent Anki ID: don't edit or copy
+front = "HAL vs LL vs CMSIS"
+back = "CMSIS: ARM's standard core and register definitions. LL: thin, fast ST register wrappers. HAL: high-level, portable ST API (bigger and slower)."
+tags = ["mod08"]
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "FP+!ANp#Dc"  # permanent Anki ID: don't edit or copy
+reverse = true
+priority = 1
+front = "STM32 address: Flash starts at"
+back = "`0x0800 0000`"
+
+[[card]]
+guid = "egiN!$$b[6"  # permanent Anki ID: don't edit or copy
+reverse = true
+priority = 1
+front = "STM32 address: SRAM starts at"
+back = "`0x2000 0000`"
+
+[[card]]
+guid = "gg=Y3G>.Wd"  # permanent Anki ID: don't edit or copy
+reverse = true
+priority = 1
+front = "STM32 address: peripheral registers start at"
+back = "`0x4000 0000`"
+
+[[card]]
+guid = "sBEzc6-,%I"  # permanent Anki ID: don't edit or copy
+reverse = true
+front = "Cortex-M address: core peripherals (NVIC, SysTick) at"
+back = "`0xE000 0000`"
+
+[[card]]
+guid = "O^m_i5]D^^"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Where does each kind of variable live? (local, initialised global, zero global, const global, malloc)"
+back = "local: stack\ninitialised global/static: .data (RAM, initial value copied from flash)\nzero/uninitialised global: .bss (RAM, zeroed)\nconst global: .rodata (flash)\nmalloc: heap"
+
+[[card]]
+guid = "d<sHAECG?{"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Which way does the stack grow on Cortex-M?"
+back = "Downward: it starts at the top of RAM and grows toward lower addresses."
+extra = "A stack overflow silently overwrites whatever sits below it."
+
+[[card]]
+guid = "v~nbM2Das6"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "First two entries of the Cortex-M vector table?"
+back = "[0] the initial stack pointer value\n[1] the address of the Reset_Handler"
+
+[[card]]
+guid = "cF<uZny;@("  # permanent Anki ID: don't edit or copy
+front = "Cortex-M4: word size, endianness, instruction set?"
+back = "32-bit, little-endian, Thumb-2"
+
+[[card]]
+guid = "nE&22gt]2+"  # permanent Anki ID: don't edit or copy
+front = "Output of `arm-none-eabi-size`: how do text, data, bss map to flash and RAM?"
+back = "Flash used = text + data. RAM used = data + bss."
+extra = ".data takes both: its initial values are stored in flash and copied into RAM at startup."
+
+[[card]]
+guid = "pfhE>~xl:Y"  # permanent Anki ID: don't edit or copy
+front = "What is the BOOT0 pin for?"
+back = "Selects what runs at reset: your program in main flash (normal), or ST's built-in bootloader in system memory (for flashing over UART or USB)."
+
+[[card]]
+guid = "vi7L35NO2:"  # permanent Anki ID: don't edit or copy
+front = "Flash wait states"
+back = "Flash is slower than the CPU at high clock speeds, so the CPU waits extra cycles to read it. Raise the wait states BEFORE raising the clock."
+
+[[card]]
+guid = "d>Z{*$[+1:"  # permanent Anki ID: don't edit or copy
+front = "Where are the stack and heap sizes set in an STM32 project?"
+back = "In the linker script (`_Min_Stack_Size`, `_Min_Heap_Size` in CubeIDE projects)."
+
+[[card]]
+guid = "G2UCTJ(P?u"  # permanent Anki ID: don't edit or copy
+front = "Linker script: what do MEMORY and SECTIONS do?"
+back = "MEMORY: names the regions and their addresses and sizes (FLASH, RAM). SECTIONS: says which sections (.text, .data...) go into which region."
+
+[[card]]
+guid = "yqKsTm_ELr"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "Map file"
+back = "A linker output listing where every function and variable ended up, and how big each is. Use it to find what's eating flash or RAM."

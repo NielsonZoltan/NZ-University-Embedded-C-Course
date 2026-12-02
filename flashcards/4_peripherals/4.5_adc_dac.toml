@@ -1,0 +1,57 @@
+deck = "4 Peripherals::4.5 ADC and DAC"
+description = "Analog in and out. (Module 6)"
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "l,Px9?+E=^"  # permanent Anki ID: don't edit or copy
+front = "ADC resolution"
+back = "Number of bits. A 12-bit ADC gives 4096 steps; LSB = Vref / 4096."
+priority = 1
+tags = ["mod06"]
+
+[[card]]
+guid = "jCn1n=>Zo#"  # permanent Anki ID: don't edit or copy
+front = "Convert a 12-bit ADC reading to volts"
+back = "`V = raw * Vref / 4095`"
+extra = "Some use / 4096; 4095 maps full-scale to exactly Vref."
+priority = 1
+tags = ["mod06"]
+
+[[card]]
+guid = "CM:l5QAvbG"  # permanent Anki ID: don't edit or copy
+front = "Nyquist"
+back = "Sample at more than 2x the highest signal frequency or it aliases. In practice use 5-10x."
+tags = ["mod06"]
+
+[[card]]
+guid = "t3d8S?uf)<"  # permanent Anki ID: don't edit or copy
+front = "DAC"
+back = "Digital-to-Analog Converter: turns a number into a voltage."
+tags = ["mod06"]
+# ---- added in the reorganisation ----
+
+[[card]]
+guid = "qDGkF*>Cct"  # permanent Anki ID: don't edit or copy
+front = "Size of one LSB on a 12-bit ADC with a 3.3 V reference?"
+back = "≈ 0.8 mV (3.3 V / 4096)"
+
+[[card]]
+guid = "uTH~|q(M|+"  # permanent Anki ID: don't edit or copy
+front = "Measuring a voltage above Vref (e.g. 12 V) with the ADC?"
+back = "Scale it down with a voltage divider so the pin never exceeds Vref, then multiply back in software."
+
+[[card]]
+guid = "O9XJ-4e&<("  # permanent Anki ID: don't edit or copy
+front = "Simplest way to smooth a noisy ADC reading"
+back = "Average N samples (moving average). Using N a power of 2 lets you divide with a shift."
+
+[[card]]
+guid = "pm}7{5zHS8"  # permanent Anki ID: don't edit or copy
+front = "DAC code for an output voltage V (12-bit)"
+back = "code = V / Vref × 4095"
+
+[[card]]
+guid = "uix1cv(2zM"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "ADC sample time: when do you increase it?"
+back = "When the source has high impedance (e.g. a big divider). The sampling capacitor needs time to charge."

@@ -1,0 +1,57 @@
+deck = "6 Workflow::6.1 Git"
+description = "Version control for the course. No prerequisites."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "Opw/LRbp`A"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "The everyday git loop"
+back = "`git status`, then `git add <files>`, then `git commit -m \"message\"`, then `git push`"
+
+[[card]]
+guid = "cEbwyjCMV~"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "`git pull`"
+back = "Fetch new commits from the remote and merge them into your branch."
+
+[[card]]
+guid = "Em$>.gssVn"  # permanent Anki ID: don't edit or copy
+front = "Create and switch to a new branch"
+back = "`git switch -c my-branch` (older: `git checkout -b my-branch`)"
+
+[[card]]
+guid = "vue0jp$d~>"  # permanent Anki ID: don't edit or copy
+front = "See history compactly"
+back = "`git log --oneline`"
+
+[[card]]
+guid = "2n,;GNV}>"  # permanent Anki ID: don't edit or copy
+front = "`git diff` vs `git diff --staged`"
+back = "`git diff`: changes not yet added. `--staged`: changes added, ready to commit."
+
+[[card]]
+guid = "r8cK2rT{hv"  # permanent Anki ID: don't edit or copy
+front = "Throw away uncommitted changes to one file"
+back = "`git restore <file>`"
+extra = "This can't be undone."
+
+[[card]]
+guid = "J;,@y_1cog"  # permanent Anki ID: don't edit or copy
+front = "What goes in `.gitignore` for an STM32 project?"
+back = "Build outputs (Debug/, Release/, *.o, *.elf), IDE caches, and personal settings. Commit sources, not things that get regenerated."
+
+[[card]]
+guid = "KW|XJW~,JF"  # permanent Anki ID: don't edit or copy
+front = "Merge conflict markers"
+back = "`<<<<<<<` your version, `=======`, their version `>>>>>>>`. Edit to the final version, delete the markers, then add and commit."
+
+[[card]]
+guid = "Lb`KG[5_HZ"  # permanent Anki ID: don't edit or copy
+front = "Fork vs clone"
+back = "Fork: your own copy of a repo on GitHub. Clone: a local copy on your PC."
+
+[[card]]
+guid = "Cv?kKStayr"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "What makes a good commit message?"
+back = "A short summary of what changed and why, in the imperative mood (\"Add UART ring buffer\"). One logical change per commit."

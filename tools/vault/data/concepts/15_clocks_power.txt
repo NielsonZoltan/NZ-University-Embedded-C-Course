@@ -1,0 +1,45 @@
+@ 15 Clocks and Power | clocks-power
+> Where every clock on the chip comes from, and how to spend as little power as possible. Peripherals don't work until their clock is on.
+# Clocks
+Reset and Clock Control {RCC} | The STM32 peripheral that selects clock sources, sets the PLL and enables each peripheral's clock. | Clock Tree; Peripheral Clock Enable; STM32L412 RCC
+Clock Tree | The diagram of clock sources, PLL, dividers and which peripheral gets which clock. | Reset and Clock Control; System Clock
+System Clock {SYSCLK} | The main clock the core runs from, up to 80 MHz on the STM32L412. | Clock Tree; HCLK
+HCLK | The AHB bus and core clock, SYSCLK divided by the AHB prescaler. | System Clock; AHB
+PCLK1 and PCLK2 | The APB1 and APB2 peripheral clocks. Timers on a divided APB run at twice PCLK. | APB; Timer Clock
+Peripheral Clock Enable | Turning on a peripheral's clock in RCC (e.g. RCC AHB2ENR GPIOAEN). Step one for any peripheral. | Reset and Clock Control; RCC_AHB2ENR
+HSI | High-speed internal 16 MHz RC oscillator. | HSE; MSI
+HSE | High-speed external oscillator: a crystal or clock input, accurate. | Crystal; HSI
+MSI | Multi-speed internal oscillator (100 kHz-48 MHz) on STM32L4, the default clock after reset (4 MHz). | HSI; MSI PLL Mode
+MSI PLL Mode | Locking the MSI to the LSE crystal for accuracy good enough for USB. | MSI; LSE
+LSI | Low-speed internal 32 kHz oscillator, used by the independent watchdog. | Independent Watchdog
+LSE | Low-speed external 32.768 kHz crystal, for an accurate RTC. | Real-Time Clock; Crystal
+PLL | Phase-locked loop: multiplies a clock up to a higher frequency. | System Clock; Clock Configuration
+Prescaler | A divider that slows a clock down. | Clock Divider; Timer Prescaler
+Clock Configuration | Setting up the oscillators, PLL, prescalers and flash wait states, usually in SystemClock_Config. | PLL; Flash Wait States
+Flash Wait States | Extra cycles inserted when reading flash at higher clock speeds. Raise them before raising the clock. | Flash Memory Interface; Wait State
+Flash Accelerator | ST's prefetch buffer and instruction/data caches (ART) that hide flash wait states. | Flash Wait States; Cache
+Clock Security System {CSS} | Detects an HSE failure and switches to the HSI, raising an NMI. | HSE; NMI
+Clock Output {MCO} | Outputs an internal clock on a pin (MCO) so you can measure it. | Clock Tree
+Clock Recovery System {CRS} | Trims the 48 MHz internal oscillator against USB frames, so USB works without a crystal. | USB; HSI48
+HSI48 | The 48 MHz internal oscillator for USB and the RNG. | Clock Recovery System
+Clock Accuracy | How close a clock is to its nominal frequency, in % or ppm. RC oscillators are about ±1%, crystals ±20 ppm. | Crystal; Baud Rate Error
+# Power
+Power Control (PWR) | The STM32 peripheral managing voltage scaling, low-power modes and wake-up sources. | Low-Power Modes; STM32L412 PWR
+Low-Power Modes | Sleep, Low-power run, Stop 0/1/2, Standby and Shutdown on STM32L4, trading features for current. | Sleep Mode; Stop Mode; Standby Mode
+Run Mode | Normal operation with the core running. | Low-Power Run Mode
+Low-Power Run Mode | Running from a slow clock (≤2 MHz) with the regulator in low-power mode. | Run Mode
+Sleep Mode | The core stops; peripherals keep running and any interrupt wakes it. | WFI (Thumb); Low-Power Modes
+Stop Mode | Most clocks stop, RAM and registers are kept; wakes on EXTI, RTC or some peripherals. Microamps. | Low-Power Modes; Wake-Up Source
+Standby Mode | Almost everything is off and RAM is lost (except optionally SRAM2); waking up is like a reset. | Low-Power Modes; SRAM2
+Shutdown Mode | The lowest-power mode: even the brown-out reset is off. | Standby Mode
+Wake-Up Source | What can bring the chip out of a low-power mode: wake-up pins, RTC alarm, EXTI, LPUART. | Stop Mode; Wake-Up Pin
+Wake-Up Pin | A dedicated pin that can wake the chip from Standby or Shutdown. | Wake-Up Source
+Voltage Scaling | Running the core regulator at a lower voltage (Range 2) for less power at a lower maximum clock. | Power Control (PWR)
+Current Consumption | How much current the MCU and board draw, the number that sets battery life. | Battery Life Estimation
+Battery Life Estimation | Capacity divided by average current, accounting for how long each mode lasts. | Duty Cycling; Current Consumption
+Duty Cycling | Waking briefly to work, then sleeping again, to cut average current. | Low-Power Modes
+Power Domain | A part of the chip with its own supply that can be powered separately, like VBAT for the RTC. | VBAT
+VBAT | A backup supply pin keeping the RTC and backup registers alive when main power is off. | Real-Time Clock; Backup Registers
+Power Profiling | Measuring current over time to see where the energy goes. | Current Consumption
+Leakage Current | Small currents flowing even when circuits are off. Dominates in deep sleep. | Current Consumption
+Floating Pin Power Drain | Unused inputs left floating can switch randomly and waste power. Set them to analog. | Floating Input; GPIO Analog Mode

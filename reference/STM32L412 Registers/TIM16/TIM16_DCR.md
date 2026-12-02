@@ -1,0 +1,32 @@
+---
+tags: [reference, register, stm32l412, tim]
+status: stub
+gen: 9626b41c0ad5
+---
+# TIM16_DCR
+
+**DMA control register**
+
+| | |
+|---|---|
+| Peripheral | [[STM32L412 TIM16|TIM16]] |
+| Offset | `0x048` |
+| Address | TIM16: `0x40014448` |
+| Reset value | `0x00000000` |
+| Access | read-write |
+| In C (CMSIS) | `TIM16->DCR` |
+
+## Bit fields
+| Bits | Field | Access | Description |
+|---|---|---|---|
+| [12:8] | [[TIM16_DCR.DBL|DBL]] | read-write | DMA burst length |
+| [4:0] | [[TIM16_DCR.DBA|DBA]] | read-write | DMA base address |
+
+## Related
+- [[STM32L412 TIM16]]
+
+## My notes
+
+
+## Sources
+- `STM32L412.svd` (STM32CubeIDE device database); RM0394 (STM32L41xxx/42xxx/43xxx/44xxx/45xxx/46xxx reference manual)

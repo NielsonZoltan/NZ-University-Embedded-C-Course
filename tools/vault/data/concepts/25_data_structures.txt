@@ -1,0 +1,37 @@
+@ 25 Data Structures and Algorithms | algorithms
+> The data structures firmware actually uses: fixed-size, allocation-free, and fast enough for interrupts.
+# Structures
+Data Structure | A way of organising data for the operations you need. | Algorithm
+Queue (data structure) | First in, first out. Usually a ring buffer in firmware. | Ring Buffer; FIFO
+Stack (data structure) | Last in, first out. | Stack
+Linked List | Nodes each pointing to the next. Flexible, but each access follows pointers. | Intrusive Linked List
+Intrusive Linked List | A list where the link pointers live inside the objects themselves, so no extra allocation is needed. | Linked List
+Doubly Linked List | Nodes with both next and previous pointers, for O(1) removal. | Linked List
+Hash Table | Maps keys to values via a hash function for fast lookup. | Hash Function
+Hash Function | Maps data to a fixed-size number. | CRC; Hash Table
+Binary Search Tree | A tree where left children are smaller and right children larger. | Binary Search
+Heap (data structure) | A tree where each parent is smaller (or larger) than its children: a priority queue. | Priority Queue
+Priority Queue | A queue that always returns the most important item first. | Heap (data structure)
+Bitmap | An array of bits, one per item, for flags or allocation. | Bit Mask; Population Count
+Lookup Array | An array indexed directly by a key, e.g. a command number. | Dispatch Table
+Struct of Arrays | Storing each field in its own array, which can be faster to process than an array of structs. | Struct
+Fixed-Size Pool Allocator | Hands out equal blocks from a static array using a free list. | Memory Pool
+Free List | A linked list of unused blocks. | Fixed-Size Pool Allocator
+# Algorithms
+Algorithm | A step-by-step procedure for solving a problem. | Big O Notation
+Big O Notation | How time or memory grows with input size: O(1), O(log n), O(n), O(n²). | Algorithm
+Linear Search | Checking each element in turn: O(n). | Binary Search
+Binary Search | Halving a sorted array each step: O(log n). | Linear Search; bsearch()
+Sorting Algorithm | Putting items in order: insertion sort for small arrays, quicksort or merge sort for big ones. | Insertion Sort; qsort()
+Insertion Sort | Simple O(n²) sort that is fast for small or nearly sorted arrays. | Sorting Algorithm
+Bubble Sort | The textbook O(n²) sort: swap neighbours until sorted. Rarely the right choice. | Sorting Algorithm
+Recursion vs Iteration | Firmware usually prefers loops to recursion because stack depth must be bounded. | Recursion
+String Parsing | Splitting and converting text, e.g. commands from a UART, safely with bounds checks. | Command Line Interface; strtol()
+Tokeniser | Splitting input into words or symbols. | String Parsing
+Checksum Algorithms | Sum, XOR, Fletcher, Adler and CRC: increasing strength at increasing cost. | Checksum; CRC
+Run-Length Encoding | Compressing repeated values as (value, count). | Compression
+Compression | Making data smaller: RLE, LZ-family algorithms like heatshrink for MCUs. | Run-Length Encoding
+Debounce Algorithm | Counting or shift-register methods to accept a stable input. | Debouncing
+Rate Limiting | Allowing an action at most N times per period. | Timer
+Hysteresis Algorithm | Using different thresholds for turning on and off. | Hysteresis
+Bit Twiddling Hacks | Clever bitwise tricks like testing a power of two or counting bits. | Power-of-Two Check; Population Count

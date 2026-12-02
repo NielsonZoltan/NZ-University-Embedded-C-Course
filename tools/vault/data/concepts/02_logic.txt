@@ -1,0 +1,74 @@
+@ 02 Digital Logic | logic
+> The hardware building blocks behind registers, peripherals and the CPU itself. Knowing them makes bitwise operators and timing diagrams obvious.
+# Signals
+Logic Level | The voltage ranges that count as 0 and 1 for a given logic family. | Logic Threshold; Logic Family
+Logic Threshold {VIH, VIL} | VIH is the minimum voltage read as 1, VIL the maximum read as 0. Between them the input is undefined. | Logic Level; Noise Margin
+Noise Margin | How much noise a signal can pick up and still be read correctly: the gap between output levels and input thresholds. | Logic Threshold
+Logic Family | A family of logic chips sharing voltage levels and technology: TTL, CMOS, LVCMOS. | CMOS; TTL
+CMOS | Complementary MOS logic: a P-MOSFET and N-MOSFET pair. Draws almost no current when not switching. | Logic Family; MOSFET
+TTL | Transistor-transistor logic: an older 5 V bipolar logic family; "TTL level" now loosely means 0/3.3 V or 0/5 V signals. | Logic Family
+Active High | A signal that means "on" when it is high. | Active Low
+Active Low | A signal that means "on" when it is low, often written with a bar or an n prefix (nRESET). | Active High; Pull-Up Resistor
+Rising Edge | The transition from 0 to 1. | Falling Edge; Edge Triggered
+Falling Edge | The transition from 1 to 0. | Rising Edge
+Propagation Delay | The time from an input change to the resulting output change. | Setup Time; Timing Diagram
+Rise Time | How long a signal takes to go from low to high (usually 10% to 90%). | Slew Rate; Fall Time
+Fall Time | How long a signal takes to go from high to low. | Rise Time
+Glitch | A brief unwanted pulse, usually from unequal path delays. | Propagation Delay; Race Hazard
+Race Hazard | A glitch caused by two signal paths changing at slightly different times. | Glitch
+Timing Diagram | A drawing of several signals over time, showing their order and relationships. Every datasheet protocol section has them. | Setup Time; Hold Time
+Tri-State {high-Z, hi-Z} | A third output state, high impedance: the output is effectively disconnected so another device can drive the line. | Bus Contention; Open-Drain Output
+Bus Contention | Two outputs driving the same line to different levels at once. Wastes current and can damage parts. | Tri-State
+# Gates
+Logic Gate | A circuit computing a boolean function of its inputs. | AND Gate; OR Gate; NOT Gate
+AND Gate | Output 1 only when all inputs are 1. | Bitwise AND; Logic Gate
+OR Gate | Output 1 when any input is 1. | Bitwise OR; Logic Gate
+NOT Gate {inverter} | Output is the opposite of the input. | Bitwise NOT
+NAND Gate | AND then NOT. A universal gate: any logic can be built from NANDs. | Universal Gate
+NOR Gate | OR then NOT. Also a universal gate. | Universal Gate
+XOR Gate | Output 1 when the inputs differ. | Bitwise XOR; Parity
+XNOR Gate | Output 1 when the inputs are equal. | XOR Gate
+Buffer (logic) | A gate whose output equals its input, used to strengthen or isolate a signal. | Tri-State
+Schmitt Trigger | An input with hysteresis: different thresholds for rising and falling, so slow or noisy edges switch cleanly once. | Hysteresis; Debouncing
+Universal Gate | A gate type from which any logic function can be built: NAND or NOR. | NAND Gate; NOR Gate
+Truth Table | A table listing a logic function's output for every input combination. | Boolean Algebra
+Boolean Algebra | The algebra of true/false values with AND, OR and NOT. | De Morgan's Laws; Truth Table
+De Morgan's Laws | NOT(a AND b) = NOT a OR NOT b; NOT(a OR b) = NOT a AND NOT b. | Boolean Algebra
+Karnaugh Map | A grid method for simplifying boolean expressions by hand. | Boolean Algebra
+# Combinational logic
+Combinational Logic | Logic whose output depends only on its current inputs (no memory). | Sequential Logic
+Multiplexer {mux} | Selects one of several inputs to pass to the output, using select lines. | Demultiplexer; Alternate Function
+Demultiplexer {demux} | Routes one input to one of several outputs. | Multiplexer
+Decoder | Turns an n-bit code into one active line out of 2^n, e.g. an address decoder selecting a chip. | Address Decoding
+Encoder | The reverse of a decoder: outputs the code of the active input. | Priority Encoder
+Priority Encoder | An encoder that reports the highest-priority active input, like an interrupt controller picking the most urgent request. | NVIC
+Half Adder | Adds two bits: sum = a XOR b, carry = a AND b. | Full Adder
+Full Adder | Adds two bits plus a carry-in. Chained to make multi-bit adders. | Half Adder; Carry
+Comparator (digital) | Logic that compares two binary numbers for equal, less or greater. | Analog Comparator
+Address Decoding | Logic that works out which memory or peripheral an address belongs to. | Memory Map; Decoder
+# Sequential logic
+Sequential Logic | Logic with memory: outputs depend on inputs and on past state. | Flip-Flop; State Machine
+Latch | A level-sensitive memory element: transparent while enabled, holds when disabled. | Flip-Flop; SR Latch
+SR Latch | Set-reset latch, the simplest one-bit memory. | Latch
+D Latch | A latch that copies D to Q while enabled. | Latch
+Flip-Flop | An edge-triggered memory element: samples its input on a clock edge. Registers are rows of flip-flops. | D Flip-Flop; Register (hardware)
+D Flip-Flop | On the clock edge, Q takes the value of D and holds it. | Flip-Flop
+JK Flip-Flop | A flip-flop with set, reset and toggle behaviour. | Flip-Flop
+T Flip-Flop | Toggles its output on each clock edge when T is 1. Divides a clock by two. | Flip-Flop; Clock Divider
+Register (hardware) | A group of flip-flops holding a multi-bit value. CPU and peripheral registers are built this way. | Flip-Flop; Memory-Mapped Register
+Shift Register | Flip-flops chained so the data moves one place per clock. Turns serial data into parallel and back; the core of SPI and UART. | SPI; Serial vs Parallel
+Counter (digital) | A register that adds one on each clock. Timers are counters. | Timer
+Clock Divider | A circuit producing a slower clock, e.g. a counter's top bit. | Prescaler
+Setup Time | How long data must be stable before the clock edge. | Hold Time; Metastability
+Hold Time | How long data must stay stable after the clock edge. | Setup Time
+Metastability | A flip-flop stuck between 0 and 1 because its input changed too close to the clock edge. | Synchroniser; Setup Time
+Synchroniser | Two or more flip-flops in a row that bring an asynchronous signal safely into a clock domain. | Metastability; Clock Domain Crossing
+Clock Domain Crossing | Passing a signal between parts of a design clocked by different clocks. | Synchroniser
+Finite State Machine (hardware) | Sequential logic stepping between defined states. The hardware form of a software state machine. | State Machine
+# Logic in practice
+Edge Triggered | Reacting to a signal's transition rather than its level. | Level Triggered; Rising Edge
+Level Triggered | Reacting to a signal's level for as long as it lasts. | Edge Triggered
+Wired-AND | Several open-drain outputs on one line with a pull-up: the line is high only if all release it. How I2C works. | Open-Drain Output; I2C
+Programmable Logic | Chips whose logic is defined by configuration: CPLDs and FPGAs. | FPGA
+FPGA | Field-programmable gate array: a large grid of configurable logic, programmed with a hardware description language. | Programmable Logic; HDL
+HDL | Hardware description language (Verilog, VHDL) used to describe digital circuits. | FPGA

@@ -1,0 +1,49 @@
+@ 17 Timers and PWM | timers
+> Counting time and making waveforms in hardware. Module 4 of the course, and the foundation of the motor control course.
+# Timer basics
+Timer | A hardware counter clocked by a known frequency, used to measure time, generate interrupts and make waveforms. | Timer Prescaler; Auto-Reload Register; STM32L412 TIM2
+Timer Clock | The clock feeding a timer, from APB; doubled when the APB prescaler isn't 1. | PCLK1 and PCLK2
+Timer Prescaler {PSC} | Divides the timer clock: the counter ticks at f_clk / (PSC + 1). | Prescaler; Timer
+Auto-Reload Register {ARR} | The value the counter counts up to before it rolls over: the period is ARR + 1 ticks. | Update Event; Timer
+Counter Register {CNT} | The timer's current count. | Timer
+Update Event | The event when the counter overflows or underflows; it can raise an interrupt and reload preloaded registers. | Update Interrupt; Preload Register
+Update Interrupt | The interrupt fired by the update event, for periodic tasks. | Update Event; Periodic Interrupt
+Periodic Interrupt | An interrupt at a fixed rate from a timer: the heartbeat of many firmware designs. | Update Interrupt; Time-Triggered Architecture
+Timer Frequency Formula | f_update = f_clk / ((PSC + 1) × (ARR + 1)). | Timer Prescaler; Auto-Reload Register
+Counting Mode | Up, down, or centre-aligned (up then down). | Centre-Aligned Mode
+Centre-Aligned Mode | The counter counts up then down, giving symmetric PWM. Used in motor control. | Counting Mode; PWM
+One-Pulse Mode | The timer runs one period and stops: a hardware one-shot. | Timer
+Preload Register | A shadow copy of ARR or CCR that is loaded only at the update event, so changes don't glitch the output. | Update Event
+Basic Timer | A timer with only counting and update events (TIM6), often used to trigger the DAC or ADC. | Timer
+General-Purpose Timer | A timer with capture/compare channels (TIM2, TIM15, TIM16). | Timer; Capture Compare Channel
+Advanced-Control Timer | A timer with complementary outputs, dead time and break input for motor control (TIM1). | Complementary Outputs; Dead Time; Break Input
+Low-Power Timer | LPTIM: a timer that keeps running in Stop mode from the LSE or LSI. | Stop Mode; STM32L412 LPTIM1
+SysTick Timer | The core's 24-bit timer, used for the 1 ms system tick. | SysTick; HAL Tick
+HAL Tick | HAL's 1 ms counter, driven by SysTick, behind HAL_GetTick and HAL_Delay. | SysTick Timer; HAL_Delay
+Timebase | The source of the system's notion of time: SysTick, a timer, or an RTOS tick. | HAL Tick; RTOS Tick
+# Capture and compare
+Capture Compare Channel | One of a timer's channels, used either to capture the count on an edge or to compare it and drive an output. | Input Capture; Output Compare
+Capture Compare Register {CCR} | The register a channel compares against (output) or copies the count into (input). | Capture Compare Channel
+Input Capture | Latching the counter value on an input edge, to measure a period, frequency or pulse width. | Capture Compare Channel; Frequency Measurement
+Output Compare | Changing an output (or raising an interrupt) when the counter equals CCR. | Capture Compare Channel
+Frequency Measurement | Measuring a signal's frequency by counting edges or timing periods with input capture. | Input Capture
+Pulse Width Measurement | Timing how long a pulse lasts with two captures (rising then falling). | Input Capture; PWM Input Mode
+PWM Input Mode | A timer mode that captures period and duty cycle of an incoming PWM at once. | Input Capture
+Encoder Mode | A timer mode that counts quadrature encoder pulses directly, up or down. | Quadrature Encoder Interface
+Quadrature Encoder Interface | Two signals 90° apart whose order gives direction; counting their edges gives position. | Encoder Mode; Rotary Encoder
+Timer Synchronisation | Chaining timers so one triggers or gates another. | Trigger Output
+Trigger Output {TRGO} | A timer's output event that can start an ADC conversion or another timer. | ADC Trigger; Timer Synchronisation
+# PWM
+PWM {pulse-width modulation} | A fixed-frequency square wave whose duty cycle sets an average value: LED brightness, motor speed. | Duty Cycle; PWM Mode
+PWM Mode | Output compare mode where the output is high while CNT < CCR (mode 1). Duty = CCR / (ARR + 1). | PWM; Capture Compare Register
+PWM Resolution | The number of distinct duty-cycle steps: ARR + 1. Higher frequency means fewer steps. | PWM
+PWM Frequency | The repetition rate of a PWM signal, set by PSC and ARR. | Timer Frequency Formula
+Complementary Outputs | A channel and its inverted twin (CH1, CH1N) for driving the two switches of a half-bridge. | Advanced-Control Timer; Half-Bridge
+Dead Time | A gap where both complementary outputs are off, so the two switches of a leg are never on together. | Complementary Outputs; Shoot-Through
+Shoot-Through | Both switches of a half-bridge on at once, shorting the supply. | Dead Time
+Break Input | A timer input that instantly forces its outputs to a safe state on a fault. | Advanced-Control Timer
+Servo Control | Hobby servos take a 50 Hz pulse of 1-2 ms whose width sets the angle. | PWM
+Software Timer | A timer implemented in software on top of one hardware tick. | Timebase; RTOS Software Timer
+Delay Loop | A busy loop for a crude delay. Depends on clock speed and optimisation. | Busy Waiting; HAL_Delay
+Non-Blocking Delay | Checking elapsed time (now - start) instead of waiting, so other work continues. | Timer Wraparound Arithmetic
+Timer Wraparound Arithmetic | elapsed = now - start with unsigned types gives the right answer even across a counter wrap. | Wraparound; HAL Tick

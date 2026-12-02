@@ -1,0 +1,67 @@
+deck = "3 MCU Architecture::3.3 Debugging"
+description = "Tools and methods for finding bugs on the board."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "CdA2$#qtxZ"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "SWD: what is it, and what are its two signal pins?"
+back = "Serial Wire Debug: ARM's 2-wire debug and programming interface. SWDIO (data) and SWCLK (clock), plus GND (and usually NRST)."
+extra = "JTAG does the same job with more pins: TCK, TMS, TDI, TDO."
+
+[[card]]
+guid = "lCSN0el.%="  # permanent Anki ID: don't edit or copy
+front = "ST-LINK"
+back = "ST's debug probe. It's built into Nucleo boards and also provides a virtual COM port (USB serial) for UART."
+
+[[card]]
+guid = "MWhI^$Is8A"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Breakpoint vs watchpoint"
+back = "Breakpoint: stop when execution reaches a line of code. Watchpoint: stop when a memory location is read or written."
+extra = "A watchpoint is great for finding \"who is overwriting this variable?\""
+
+[[card]]
+guid = "P:3O1R2c+G"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Step over vs step into vs step out"
+back = "Over: run the current line, including whole function calls. Into: enter the function being called. Out: run until the current function returns."
+
+[[card]]
+guid = "zJxT-aOH&W"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "The debugger says a variable is \"optimized out\". Why, and what's the fix?"
+back = "The compiler kept it in a register or removed it. Build with -O0 or -Og while debugging."
+
+[[card]]
+guid = "F^b8y^GpNp"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Logic analyzer vs oscilloscope"
+back = "Logic analyzer: many digital channels, timing, and protocol decoding (UART/SPI/I2C). Oscilloscope: a few channels showing the real analog voltage (noise, ringing, slow edges)."
+
+[[card]]
+guid = "Myhb~U>NIz"  # permanent Anki ID: don't edit or copy
+front = "printf debugging over UART: the downsides?"
+back = "It's slow and changes the timing, so it can hide or create bugs. Never use it inside an ISR."
+
+[[card]]
+guid = "x}*l`j}B;N"  # permanent Anki ID: don't edit or copy
+front = "Multimeter continuity mode is for?"
+back = "Checking that two points are connected (it beeps), with the board powered OFF. Finds broken wires and shorts."
+
+[[card]]
+guid = "j2yl#s%(+>"  # permanent Anki ID: don't edit or copy
+front = "A good debugging method"
+back = "Reproduce it reliably, then change one thing at a time. Measure instead of guessing, and check your assumptions starting with the simplest (power, clock enabled, wiring)."
+
+[[card]]
+guid = "flnV]8RH#@"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "Code works under the debugger but not when run alone. Common causes?"
+back = "Uninitialised variables, timing differences, semihosting printf (it hangs with no debugger attached), or a missing delay after power-up."
+
+[[card]]
+guid = "KoNNy!ipiw"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "How many hardware breakpoints does a Cortex-M4 have?"
+back = "6 code breakpoints and 4 watchpoints. That's why you sometimes \"run out\" of breakpoints when debugging from flash."

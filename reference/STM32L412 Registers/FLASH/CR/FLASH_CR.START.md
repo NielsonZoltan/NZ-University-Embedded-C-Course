@@ -1,0 +1,24 @@
+---
+tags: [reference, bitfield, stm32l412, flash]
+status: stub
+gen: 31bf6210bfa8
+---
+# FLASH_CR.START
+
+**Start**
+
+| | |
+|---|---|
+| Register | [[FLASH_CR]] |
+| Bits | `[16]` (1 bit) |
+| Access | read-write |
+| Reset value | `0` (`0x0`) |
+
+## Related
+- [[FLASH_CR]]
+
+## My notes
+
+
+## Sources
+- `STM32L412.svd` (STM32CubeIDE device database); RM0394 (STM32L41xxx/42xxx/43xxx/44xxx/45xxx/46xxx reference manual)

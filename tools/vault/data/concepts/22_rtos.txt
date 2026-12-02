@@ -1,0 +1,40 @@
+@ 22 RTOS | rtos
+> Real-time operating systems: running several tasks with priorities and proper synchronisation. An optional advanced topic in the course.
+# Concepts
+RTOS {real-time operating system} | A small OS that schedules tasks by priority with predictable timing. FreeRTOS is the most common. | FreeRTOS; Task; Preemptive Scheduler
+Task {thread} | An independent function with its own stack and priority, scheduled by the RTOS. | Task States; Task Stack
+Task States | Running, Ready, Blocked or Suspended. | Task; Scheduler
+Scheduler | The RTOS part that decides which task runs next. | Preemptive Scheduler; Round-Robin Scheduling
+Round-Robin Scheduling | Tasks of equal priority taking turns, each for a time slice. | Scheduler; Time Slicing
+Time Slicing | Switching between equal-priority tasks on each tick. | Round-Robin Scheduling
+RTOS Tick | The periodic interrupt (often SysTick at 1 kHz) that drives RTOS timing. | SysTick; Tickless Idle
+Tickless Idle | Stopping the tick when nothing is due so the chip can sleep longer. | Low-Power Modes; RTOS Tick
+Idle Task | The lowest-priority task, run when nothing else is ready; a good place to sleep. | Low-Power Modes
+Task Stack | Each task's own stack. Size it with margin and check for overflow. | Stack Overflow; Stack Usage Analysis
+Task Priority | A number setting which ready task runs first. | Scheduler; Rate-Monotonic Scheduling
+Rate-Monotonic Scheduling | Giving higher priority to tasks with shorter periods. | Task Priority
+Blocking Call | A call that puts the task to sleep until something happens (data arrives, a timeout passes). | Task States
+# Synchronisation
+Semaphore | A counter tasks wait on and signal; used for signalling events or counting resources. | Binary Semaphore; Counting Semaphore
+Binary Semaphore | A semaphore that is 0 or 1, used to signal an event, e.g. from an ISR to a task. | Semaphore
+Counting Semaphore | A semaphore counting available resources or pending events. | Semaphore
+Mutex | A lock for mutual exclusion that knows its owner and supports priority inheritance. | Mutual Exclusion; Priority Inheritance
+Recursive Mutex | A mutex the same task can take several times. | Mutex
+Priority Inheritance | A task holding a mutex temporarily gets the priority of the highest task waiting for it, preventing priority inversion. | Priority Inversion; Mutex
+Message Queue | A thread-safe FIFO for passing data between tasks and from ISRs. | Queue (data structure); Producer-Consumer
+Event Group {event flags} | A set of bits tasks can wait on, any or all. | Semaphore
+Task Notification | FreeRTOS's lightweight direct signal to one task, faster than a semaphore. | FreeRTOS
+RTOS Software Timer | A timer managed by the RTOS that calls a function after a delay or periodically. | Software Timer
+ISR-Safe API | RTOS functions that may be called from an interrupt (FreeRTOS FromISR versions). | Interrupt Service Routine
+Max Syscall Interrupt Priority | In FreeRTOS on Cortex-M, interrupts above this priority must not call RTOS functions. | BASEPRI; Interrupt Priority
+# FreeRTOS
+FreeRTOS | A widely used open-source RTOS (MIT licence), supported in STM32CubeMX via CMSIS-RTOS. | RTOS; CMSIS-RTOS
+CMSIS-RTOS | ARM's standard RTOS API (osThreadNew, osDelay) that ST wraps around FreeRTOS. | FreeRTOS; CMSIS
+FreeRTOSConfig.h | The configuration header for FreeRTOS: tick rate, priorities, heap size, features. | FreeRTOS
+FreeRTOS Heap Schemes | heap_1 to heap_5: allocators from never-free to coalescing. | Dynamic Memory Allocation; FreeRTOS
+Static Task Allocation | Creating tasks and queues with memory you provide, avoiding the heap. | Static Allocation
+Stack Overflow Hook | A FreeRTOS callback called when a task's stack overflow is detected. | Task Stack
+Idle Hook | A FreeRTOS callback run from the idle task. | Idle Task
+Zephyr | A Linux Foundation RTOS with device trees, drivers and networking built in. | RTOS
+ThreadX {Azure RTOS} | An RTOS now used by ST in its newer Cube packages. | RTOS
+Embedded Linux | Linux on a microprocessor: a full OS, not real-time by default. | Microprocessor

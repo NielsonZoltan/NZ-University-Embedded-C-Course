@@ -1,0 +1,55 @@
+@ 23 Debugging and Testing | debugging
+> Finding out why it doesn't work, and proving that it does. Commands are in reference/GDB Commands.
+# Debug hardware
+Debugger | A tool that halts, steps and inspects a running program: GDB with a probe, or the IDE on top of it. | GDB; Debug Probe
+Debug Probe | Hardware connecting the PC to the chip's debug port: ST-LINK, J-Link, CMSIS-DAP. | ST-LINK; SWD
+SWD {serial wire debug} | ARM's 2-wire debug interface: SWDIO and SWCLK (plus GND and usually NRST). | Debug Probe; JTAG
+JTAG | The older 4/5-wire debug and boundary-scan interface: TCK, TMS, TDI, TDO. | SWD
+SWO | Serial wire output: a one-pin trace channel for ITM printf and profiling data. | ITM; Retargeting printf
+GDB | The GNU debugger. CubeIDE drives it behind its debug view. | GDB Server; GDB Commands - Breakpoints
+GDB Server | A program (ST-LINK GDB server, OpenOCD) that GDB connects to and which talks to the probe. | OpenOCD; GDB
+OpenOCD | An open-source on-chip debugger and GDB server supporting many probes and chips. | GDB Server
+# Techniques
+Breakpoint | Stopping execution when a chosen line is reached. | Hardware Breakpoint; gdb break
+Hardware Breakpoint | A breakpoint held in the core's FPB unit; works in flash; limited to 6 on Cortex-M4. | FPB; Breakpoint
+Software Breakpoint | A breakpoint made by writing a BKPT instruction into code; needs RAM or debugger flash patching. | BKPT (Thumb)
+Conditional Breakpoint | A breakpoint that only stops when an expression is true. | Breakpoint
+Watchpoint | Stopping when a memory location is read or written: finds who corrupts a variable. | DWT; gdb watch
+Single Stepping | Running one line (or instruction) at a time: step into, step over, step out. | Debugger
+Call Stack {backtrace} | The chain of function calls that led to the current point. | Stack Frame; gdb backtrace
+Watch Expression | A variable or expression the debugger shows and updates as you step. | Live Expressions
+Live Expressions | CubeIDE's view of variables updating while the target runs. | Watch Expression
+Peripheral Register View | The debugger's view of peripheral registers (SFRs), built from the SVD file. | SVD File
+SVD File | System View Description: an XML file describing every peripheral register, used by debuggers. | Peripheral Register View; STM32L412 Register Map
+Printf Debugging | Printing values over UART or SWO to see what code is doing. Slow, and it changes timing. | Retargeting printf; SWO
+LED Debugging | Toggling a pin or LED to show code reached a point, measurable on a scope with almost no timing cost. | GPIO; Logic Analyzer
+Logic Analyzer | Captures many digital signals over time and decodes protocols (UART, SPI, I2C). | Oscilloscope; Protocol Decoder
+Protocol Decoder | Software in a logic analyzer turning captured edges into bytes and transactions. | Logic Analyzer
+HardFault Analysis | Reading the stacked PC and LR and the fault status registers to find the faulting instruction. | HardFault; Fault Status Registers; addr2line
+Core Dump | Saving memory and registers at a crash for later analysis. | HardFault Analysis
+Rubber Duck Debugging | Explaining the problem line by line to someone (or something) until you spot the mistake. | Scientific Debugging
+Scientific Debugging | Form a hypothesis, test it, change one thing at a time, measure rather than guess. | Bisection
+Bisection | Halving the search space each step: comment out half the code, or git bisect between good and bad commits. | git bisect
+Heisenbug | A bug that disappears when you try to observe it, usually timing or uninitialised memory. | Race Condition; Uninitialised Variable
+Profiling | Measuring where execution time goes. | Cycle Counter; Statistical Profiling
+Statistical Profiling | Sampling the PC periodically to see which functions take the most time. | Profiling
+Timing Measurement with GPIO | Setting a pin at the start of code and clearing it at the end, then measuring the pulse on a scope. | Profiling; LED Debugging
+# Testing
+Unit Testing | Testing one module in isolation, usually on the PC. | Test Framework; Mocking
+Test Framework | A library for writing and running tests: Unity, CppUTest, GoogleTest. | Unity (test framework); Unit Testing
+Unity (test framework) | A small C unit-test framework widely used for embedded code. | Ceedling
+Ceedling | A build and test tool around Unity and CMock for embedded C projects. | Unity (test framework); CMock
+CMock | Generates mock functions from C headers. | Mocking; Ceedling
+Mocking | Replacing a dependency (like a HAL function) with a fake that records calls and returns set values. | Dependency Injection; CMock
+Test-Driven Development {TDD} | Writing a failing test first, then the code to pass it. | Unit Testing
+Host-Based Testing | Compiling and testing firmware logic on the PC instead of the target. | Unit Testing
+Integration Testing | Testing modules working together. | Unit Testing
+Hardware-in-the-Loop Testing {HIL} | Testing firmware on the real board with simulated inputs and measured outputs. | Integration Testing
+Regression Testing | Re-running tests to make sure old features still work after a change. | Continuous Integration
+Code Coverage | The percentage of code lines or branches the tests run (gcov). | Unit Testing
+Static Analysis | Finding bugs by analysing source without running it: compiler warnings, cppcheck, clang-tidy. | MISRA C; cppcheck
+cppcheck | A free static analyser for C and C++. | Static Analysis
+Sanitizers | Runtime checks (AddressSanitizer, UBSan) that catch memory errors and UB; usable in host-based tests. | Undefined Behaviour; Host-Based Testing
+Boundary Value Testing | Testing at the edges of valid input ranges, where bugs cluster. | Unit Testing
+Fault Injection | Deliberately causing failures (bad data, unplugged sensor) to test error handling. | Error Handling
+Soak Test | Running the system for a long time to find rare bugs and leaks. | Regression Testing

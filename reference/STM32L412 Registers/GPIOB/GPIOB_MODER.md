@@ -1,0 +1,46 @@
+---
+tags: [reference, register, stm32l412, gpio]
+status: stub
+gen: a59e52c0a9f7
+---
+# GPIOB_MODER
+
+**GPIO port mode register**
+
+| | |
+|---|---|
+| Peripheral | [[STM32L412 GPIOB|GPIOB]] |
+| Offset | `0x000` |
+| Address | GPIOB: `0x48000400` |
+| Reset value | `0xFFFFFEBF` |
+| Access | read-write |
+| In C (CMSIS) | `GPIOB->MODER` |
+
+## Bit fields
+| Bits | Field | Access | Description |
+|---|---|---|---|
+| [31:30] | [[GPIOB_MODER.MODER15|MODER15]] | read-write | Port x configuration bits (y = 0..15) |
+| [29:28] | [[GPIOB_MODER.MODER14|MODER14]] | read-write | Port x configuration bits (y = 0..15) |
+| [27:26] | [[GPIOB_MODER.MODER13|MODER13]] | read-write | Port x configuration bits (y = 0..15) |
+| [25:24] | [[GPIOB_MODER.MODER12|MODER12]] | read-write | Port x configuration bits (y = 0..15) |
+| [23:22] | [[GPIOB_MODER.MODER11|MODER11]] | read-write | Port x configuration bits (y = 0..15) |
+| [21:20] | [[GPIOB_MODER.MODER10|MODER10]] | read-write | Port x configuration bits (y = 0..15) |
+| [19:18] | [[GPIOB_MODER.MODER9|MODER9]] | read-write | Port x configuration bits (y = 0..15) |
+| [17:16] | [[GPIOB_MODER.MODER8|MODER8]] | read-write | Port x configuration bits (y = 0..15) |
+| [15:14] | [[GPIOB_MODER.MODER7|MODER7]] | read-write | Port x configuration bits (y = 0..15) |
+| [13:12] | [[GPIOB_MODER.MODER6|MODER6]] | read-write | Port x configuration bits (y = 0..15) |
+| [11:10] | [[GPIOB_MODER.MODER5|MODER5]] | read-write | Port x configuration bits (y = 0..15) |
+| [9:8] | [[GPIOB_MODER.MODER4|MODER4]] | read-write | Port x configuration bits (y = 0..15) |
+| [7:6] | [[GPIOB_MODER.MODER3|MODER3]] | read-write | Port x configuration bits (y = 0..15) |
+| [5:4] | [[GPIOB_MODER.MODER2|MODER2]] | read-write | Port x configuration bits (y = 0..15) |
+| [3:2] | [[GPIOB_MODER.MODER1|MODER1]] | read-write | Port x configuration bits (y = 0..15) |
+| [1:0] | [[GPIOB_MODER.MODER0|MODER0]] | read-write | Port x configuration bits (y = 0..15) |
+
+## Related
+- [[STM32L412 GPIOB]]
+
+## My notes
+
+
+## Sources
+- `STM32L412.svd` (STM32CubeIDE device database); RM0394 (STM32L41xxx/42xxx/43xxx/44xxx/45xxx/46xxx reference manual)

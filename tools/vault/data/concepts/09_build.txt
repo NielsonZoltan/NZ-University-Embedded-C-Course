@@ -1,0 +1,56 @@
+@ 09 Build Toolchain | build
+> How source code becomes a binary on the chip: preprocess, compile, assemble, link, convert, flash. Options are listed in reference/GCC Options and reference/Linker Options.
+# Toolchain
+Toolchain | The set of programs that build code for a target: compiler, assembler, linker, binary tools, debugger. | GCC; Cross-Compiler
+Cross-Compiler | A compiler running on one machine (your PC) that produces code for another CPU (the STM32's ARM core). | Toolchain; ARM GNU Toolchain
+ARM GNU Toolchain {arm-none-eabi} | GCC, binutils, newlib and GDB targeting bare-metal ARM: arm, no OS, embedded ABI. | Toolchain; EABI
+GCC | The GNU Compiler Collection, the compiler behind STM32CubeIDE. | Compiler; Compiler Flags; GCC Options - Warnings
+Clang | The LLVM C compiler, an alternative to GCC with excellent diagnostics. | GCC
+Compiler | Translates C into assembly or machine code. | GCC; Compilation Stages
+Assembler | Translates assembly language into machine code in an object file. | Assembly Language; Object File
+Linker | Combines object files and libraries into one executable, assigning final addresses. | Linker Script; Symbol Resolution; Linker Options Index
+Binutils | GNU binary tools: as, ld, objcopy, objdump, nm, size, readelf, addr2line. | objdump; objcopy
+EABI | Embedded Application Binary Interface: ARM's rules for calling conventions and object files. | Calling Convention; AAPCS
+# Stages
+Compilation Stages | Preprocess (.i), compile (.s), assemble (.o), link (.elf). | Preprocessor; Object File; Linker
+Object File | Machine code for one translation unit with unresolved references to other files (.o). | Linker; Symbol Table
+Static Library | An archive (.a) of object files the linker pulls from as needed. | Object File; ar
+ar | The archiver that builds static libraries. | Static Library
+Symbol | A named function or variable that the linker connects across files. | Symbol Table; Symbol Resolution
+Symbol Table | The list of symbols an object file defines and needs. | nm
+Symbol Resolution | The linker matching each undefined reference to a definition. Fails with "undefined reference". | Undefined Reference Error
+Undefined Reference Error | A linker error: something was declared and used but its definition wasn't linked in. | Symbol Resolution; Declaration vs Definition
+Multiple Definition Error | A linker error: the same symbol is defined in two object files, often a variable defined in a header. | Symbol Resolution
+Weak Symbol | A symbol the linker uses only if no strong definition exists. HAL callbacks and default interrupt handlers are weak. | Callback; Default Handler
+Relocation | The linker fixing up addresses in code once it knows where everything goes. | Linker
+Link-Time Optimisation {LTO} | Optimising across files at link time (-flto). | Compiler Optimisation
+Garbage Collection of Sections | -ffunction-sections, -fdata-sections and --gc-sections let the linker drop unused functions. | ld --gc-sections; gcc -ffunction-sections
+# Outputs
+ELF File | The linker's output: code, data, addresses and debug info. Debuggers load it. | Hex File; Binary File
+Hex File {Intel HEX} | A text file of data plus addresses, for programmers and bootloaders. | ELF File
+Binary File | Raw bytes with no addresses; you give the start address when flashing. | ELF File; objcopy
+Map File | The linker's report of where every symbol and section went, and how big each is. | Linker; Flash Usage
+Flash Usage | Code size: text + data from arm-none-eabi-size. | size (tool); Text Section (.text)
+RAM Usage | Data + bss, plus stack and heap. | BSS Section (.bss); Stack
+Debug Information {DWARF} | Data in the ELF (from -g) that maps machine code back to source lines and variables. | gcc -g; GDB
+objcopy | Converts ELF to hex or binary. | Hex File; Binary File
+objdump | Disassembles object files, so you can see the instructions the compiler generated. | Disassembly
+nm | Lists the symbols in an object or ELF file. | Symbol Table
+size (tool) | Prints text, data and bss sizes of an ELF. | Flash Usage; RAM Usage
+addr2line | Turns a code address (e.g. from a crash) into a file and line. | HardFault Analysis
+readelf | Shows the sections, segments and headers of an ELF file. | ELF File
+Disassembly | Machine code shown as assembly instructions. | objdump; Assembly Language
+# Build systems
+Build System | Tools that work out what to rebuild and run the compiler: make, CMake, Ninja, IDE builders. | Make; CMake
+Make | Builds targets from rules in a Makefile, rebuilding only what changed. | Makefile; Build System
+Makefile | The rules file for make: targets, dependencies and recipes. | Make
+CMake | Generates build files (Makefiles, Ninja) from a CMakeLists.txt. Used by newer STM32 tooling. | Build System; Ninja
+Ninja | A small, fast build tool usually driven by CMake. | CMake
+Incremental Build | Rebuilding only the files affected by a change. | Make
+Clean Build | Deleting build outputs and building everything from scratch. | Incremental Build
+Build Configuration | A named set of settings, typically Debug (-O0/-Og, -g) and Release (-O2/-Os). | Optimisation Level
+Compiler Flags | Options passed to the compiler: warnings, optimisation, target CPU, defines, include paths. | GCC Options - Warnings; GCC Options - ARM Target
+Target CPU Flags | -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard for the STM32L412. | Float ABI; gcc -mcpu
+Float ABI | How floats are passed: soft (no FPU), softfp (FPU, integer registers), hard (FPU registers). All objects must match. | Floating-Point Unit; gcc -mfloat-abi
+Specs File | GCC spec files like nano.specs and nosys.specs that pick libraries and startup behaviour. | newlib-nano
+Reproducible Build | Building the same source always gives byte-identical output. | Version Information in Firmware

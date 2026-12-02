@@ -1,0 +1,68 @@
+@ 06 C Pointers Memory and Data | c-memory
+> Pointers, arrays, strings, structs and where variables live. This is the part of C that makes it a systems language.
+# Pointers
+Pointer | A variable holding a memory address. | Address-of Operator; Dereference; Pointer Arithmetic
+Null Pointer {NULL} | A pointer to nothing. Dereferencing it is undefined behaviour; on an MCU it often ends in a HardFault. | Pointer; HardFault
+Void Pointer | void *: a generic pointer to any type; must be cast before use. malloc returns one. | Pointer; malloc()
+Pointer Arithmetic | Adding n to a pointer moves it by n elements, i.e. n × sizeof(*p) bytes. | Pointer; Array Indexing
+Pointer to Pointer | A pointer holding the address of another pointer, used to let a function change which object a pointer points at. | Pointer
+Function Pointer | A pointer to a function, used for callbacks and dispatch tables. | Callback; Dispatch Table
+Dangling Pointer | A pointer to memory that no longer exists, e.g. a returned pointer to a local. | Undefined Behaviour; Stack Frame
+Wild Pointer | An uninitialised pointer holding a random address. | Dangling Pointer
+Pointer Aliasing | Two pointers referring to the same memory. Limits what the compiler can optimise. | restrict; Strict Aliasing Rule
+Const Pointer Placement | const uint8_t *p: can't change the data. uint8_t *const p: can't move the pointer. Read right to left. | const
+Pointer to Register | Casting a fixed address to a volatile pointer to read or write a hardware register. | Memory-Mapped Register; volatile
+Opaque Pointer | A pointer to a struct whose contents are hidden from users of a module. | Opaque Type
+# Arrays and strings
+Array | A fixed number of elements of one type, stored contiguously. | Array Indexing; Array Decay
+Array Indexing | arr[i] is defined as *(arr + i). | Array; Pointer Arithmetic
+Array Decay | An array used in an expression becomes a pointer to its first element, so sizeof inside a function gives the pointer size. | Array; sizeof
+Array Size Macro | sizeof(a) / sizeof(a[0]) counts the elements of a real array (not a pointer). | sizeof; Array Decay
+Multidimensional Array | An array of arrays, e.g. uint8_t frame[8][16], stored row by row. | Array
+Variable-Length Array {VLA} | An array whose size is set at run time (C99). Dangerous on small stacks; usually avoided in firmware. | Stack Overflow
+Flexible Array Member | A struct's last member declared as an array with no size, for variable-length data. | Struct
+Buffer | A block of memory holding data in transit, e.g. a UART receive buffer. | Ring Buffer; Buffer Overflow
+Buffer Overflow | Writing past the end of a buffer, corrupting neighbouring memory. | Buffer; Bounds Checking
+Bounds Checking | Checking an index or length before using it. | Buffer Overflow
+C String | A char array ending in a '\0' byte. | Null Terminator; String Literal
+String Length vs Size | strlen counts characters without the '\0'; sizeof an array includes it. | C String; strlen()
+String Comparison Trap | == on strings compares addresses; use strcmp. | strcmp()
+# Structs and unions
+Struct | A group of named members of different types stored together. | Struct Padding; typedef
+Struct Padding | Bytes the compiler adds so members are aligned. Ordering members largest first reduces it. | Alignment; Packed Struct
+Alignment | Placing data at addresses that are multiples of its size. Unaligned access is slower or faults on some CPUs. | Struct Padding; Unaligned Access
+Packed Struct | __attribute__((packed)) removes padding so a struct matches a byte-exact format. | Struct Padding; Unaligned Access
+Designated Initialiser | Setting members by name: { .pin = 3, .mode = 1 }. Unnamed members become 0. | Struct; C99
+Compound Literal | An unnamed object made inline: (Point){ 1, 2 }. | Struct; C99
+Union | Members sharing the same memory. Its size is that of its largest member. | Type Punning
+Type Punning | Reading memory as a different type than it was written as, via a union or memcpy. | Union; Strict Aliasing Rule
+Struct Bit-Field | A struct member with a bit width, e.g. uint8_t mode : 2. Layout is implementation-defined, so don't use for registers. | Bit Field (register)
+Anonymous Struct | A struct or union member with no name, whose fields are accessed directly (C11). | Struct; C11
+Opaque Type | A struct declared in a header but defined only in its .c file, hiding its internals. | Encapsulation; Opaque Pointer
+# Storage
+Scope | Where in the code a name can be seen: block, file or function prototype. | Lifetime
+Lifetime {storage duration} | How long an object exists: automatic, static, allocated or thread. | Scope
+Automatic Storage | Local variables: created when the block is entered, gone when it ends; usually on the stack. | Stack; Lifetime
+Static Storage | Objects that exist for the whole run: globals and static variables, in .data or .bss. | Data Section (.data); BSS Section (.bss)
+Global Variable | A variable defined outside every function, visible to the whole program. | Static Storage; extern
+static | On a local: keeps its value between calls. At file scope: makes the name private to the file. | Static Storage; Internal Linkage
+extern | Declares a variable defined in another file without allocating storage. | Linkage; Declaration vs Definition
+const | Read-only through this name. const globals usually live in flash. | Read-Only Data (.rodata); Const Pointer Placement
+volatile | The value may change outside the program's control, so every access must really happen. For hardware registers and data shared with ISRs. | Memory-Mapped Register; Interrupt Service Routine; Compiler Optimisation
+restrict | Promises a pointer is the only way to reach its data, so the compiler can optimise more. | Pointer Aliasing
+register (keyword) | An obsolete hint to keep a variable in a CPU register. | Keyword (C)
+Linkage | Whether a name refers to the same thing across files: external, internal or none. | extern; Internal Linkage
+Internal Linkage | A name visible only inside its own .c file (static at file scope). | Linkage; static
+Declaration vs Definition | A declaration says something exists; a definition creates it. Headers hold declarations. | Function Prototype; extern
+Initialisation | Giving a variable its first value. Globals without one are zeroed; locals without one hold garbage. | BSS Section (.bss); Uninitialised Variable
+Uninitialised Variable | A local read before being set: it holds whatever was on the stack. | Initialisation; Undefined Behaviour
+# Memory regions
+Stack | Memory for local variables and return addresses, growing and shrinking with function calls. | Stack Frame; Stack Overflow; Main Stack Pointer
+Stack Frame | The block of stack one function call uses: return address, saved registers, locals. | Stack; Calling Convention
+Stack Overflow | Using more stack than reserved, overwriting other memory. | Stack; Stack Painting
+Heap | Memory handed out at run time by malloc and freed by free. | Dynamic Memory Allocation; Heap Fragmentation
+Dynamic Memory Allocation | Getting memory at run time from the heap. Often banned in firmware because of fragmentation and timing. | malloc(); Memory Pool
+Heap Fragmentation | Free heap memory split into pieces too small to use. | Heap; Memory Pool
+Memory Leak | Allocated memory that is never freed. | Heap
+Memory Pool | Pre-allocated fixed-size blocks handed out instead of malloc: fast and fragmentation-free. | Dynamic Memory Allocation
+Static Allocation | Sizing all memory at compile time. The usual firmware approach. | Memory Pool

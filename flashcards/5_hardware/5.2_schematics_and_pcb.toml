@@ -1,0 +1,84 @@
+deck = "5 Hardware::5.2 Schematics and PCB"
+description = "Reading schematics, packages, and PCB basics."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "ypvM99W:d>"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Reference designators: R, C, L, D, Q, U, J, SW, Y"
+back = "R resistor, C capacitor, L inductor, D diode/LED, Q transistor, U IC, J connector, SW switch, Y crystal"
+extra = "Also F fuse, FB ferrite bead, TP test point."
+
+[[card]]
+guid = "E6wJY~#Ce@"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Schematic symbol vs PCB footprint"
+back = "Symbol: the logical drawing of the part's pins. Footprint: the physical copper pads it solders to. One symbol can have several footprints."
+
+[[card]]
+guid = "i|d4cU2;ba"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Two wires with the same net label on a schematic are?"
+back = "Connected, even though no line is drawn between them."
+
+[[card]]
+guid = "y*FcED*n|0"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "SMD resistor code `103`? `472`? `4R7`?"
+back = "10 kΩ (10 × 10³). 4.7 kΩ (47 × 10²). 4.7 Ω (R marks the decimal point)."
+
+[[card]]
+guid = "IwM`_w^E8?"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Capacitor code `104`? `105`?"
+back = "100 nF (10 × 10⁴ pF). 1 µF."
+extra = "The code is in pF: two digits, then the number of zeros."
+
+[[card]]
+guid = "iQ^9}qM;x9"  # permanent Anki ID: don't edit or copy
+front = "Imperial package sizes 0402, 0603, 0805, 1206 in mm"
+back = "0402: 1.0 × 0.5\n0603: 1.6 × 0.8\n0805: 2.0 × 1.25\n1206: 3.2 × 1.6"
+extra = "Careful: metric codes differ (0603 imperial = 1608 metric)."
+
+[[card]]
+guid = "NKm6y{}<=B"  # permanent Anki ID: don't edit or copy
+front = "Common packages: SOT-23, SOIC, QFN, TQFP, DIP"
+back = "SOT-23: tiny 3-6 pin (transistors, regulators). SOIC: leaded IC, 1.27 mm pitch. QFN: no leads, pads underneath. TQFP: thin with leads on 4 sides. DIP: through-hole."
+
+[[card]]
+guid = "c0vrvZj>O6"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "How do you find pin 1, and which way do the pins count?"
+back = "Look for a dot, notch, or bevelled corner. Pins count counter-clockwise when viewed from the top."
+
+[[card]]
+guid = "Q]~s{`%,#4"  # permanent Anki ID: don't edit or copy
+front = "Why use a solid ground plane?"
+back = "A low-impedance return path for every signal: less noise and EMI, and easy grounding everywhere."
+
+[[card]]
+guid = "HNy*Cd2*(X"  # permanent Anki ID: don't edit or copy
+front = "Via"
+back = "A plated hole connecting traces on different PCB layers."
+
+[[card]]
+guid = "dnNBJ:F]72"  # permanent Anki ID: don't edit or copy
+front = "ERC vs DRC"
+back = "ERC (Electrical Rules Check) checks the schematic: unconnected pins, outputs shorted together. DRC (Design Rules Check) checks the layout: clearances, track widths, unrouted nets."
+
+[[card]]
+guid = "M=tX:OGe&Y"  # permanent Anki ID: don't edit or copy
+front = "Gerber files"
+back = "The manufacturing files for a PCB, one per layer (copper, mask, silkscreen), plus a drill file."
+
+[[card]]
+guid = "Kde1iR+4$Y"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "PCB trace width: how do you choose it?"
+back = "By current. ~0.25 mm is fine for signals; power traces need more. Use an IPC-2221 calculator."
+
+[[card]]
+guid = "ti=8N+owSM"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "Resistor colour code digits 0-9"
+back = "Black, Brown, Red, Orange, Yellow, Green, Blue, Violet, Grey, White"

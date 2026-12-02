@@ -1,0 +1,362 @@
+# ISO C standard library functions: name | one-line description.
+# Functions listed here are tagged c-standard; anything else found in the headers is tagged newlib-extension.
+# assert.h
+__assert|Called by the assert() macro when an assertion fails
+# ctype.h
+isalnum|True if the character is a letter or digit
+isalpha|True if the character is a letter
+isblank|True if the character is a space or tab
+iscntrl|True if the character is a control character (0x00-0x1F, 0x7F)
+isdigit|True if the character is a decimal digit '0'-'9'
+isgraph|True if the character is printable and not a space
+islower|True if the character is a lower-case letter
+isprint|True if the character is printable, including space
+ispunct|True if the character is punctuation
+isspace|True if the character is white space (space, \t, \n, \v, \f, \r)
+isupper|True if the character is an upper-case letter
+isxdigit|True if the character is a hex digit (0-9, a-f, A-F)
+tolower|Convert a character to lower case
+toupper|Convert a character to upper case
+# errno.h
+# fenv.h
+feclearexcept|Clear floating-point exception flags
+fegetexceptflag|Save floating-point exception flags
+feraiseexcept|Raise floating-point exceptions
+fesetexceptflag|Restore floating-point exception flags
+fetestexcept|Test which floating-point exception flags are set
+fegetround|Get the floating-point rounding mode
+fesetround|Set the floating-point rounding mode
+fegetenv|Save the whole floating-point environment
+feholdexcept|Save the floating-point environment and clear the flags
+fesetenv|Restore the floating-point environment
+feupdateenv|Restore the floating-point environment and re-raise saved exceptions
+# inttypes.h
+imaxabs|Absolute value of an intmax_t
+imaxdiv|Quotient and remainder of intmax_t division
+strtoimax|Convert a string to intmax_t
+strtoumax|Convert a string to uintmax_t
+wcstoimax|Convert a wide string to intmax_t
+wcstoumax|Convert a wide string to uintmax_t
+# locale.h
+setlocale|Set or query the program's locale
+localeconv|Get the current locale's number-formatting rules
+# math.h
+acos|Arc cosine, in radians
+asin|Arc sine, in radians
+atan|Arc tangent, in radians
+atan2|Arc tangent of y/x, using the signs to pick the quadrant (-pi..pi)
+cos|Cosine of an angle in radians
+sin|Sine of an angle in radians
+tan|Tangent of an angle in radians
+acosh|Inverse hyperbolic cosine
+asinh|Inverse hyperbolic sine
+atanh|Inverse hyperbolic tangent
+cosh|Hyperbolic cosine
+sinh|Hyperbolic sine
+tanh|Hyperbolic tangent
+exp|e raised to the power x
+exp2|2 raised to the power x
+expm1|e^x - 1, accurate for small x
+frexp|Split a number into a fraction and a power of 2
+ilogb|Binary exponent of a number, as an int
+ldexp|Multiply by a power of 2: x * 2^n
+log|Natural logarithm (base e)
+log10|Base-10 logarithm
+log1p|log(1 + x), accurate for small x
+log2|Base-2 logarithm
+logb|Binary exponent of a number, as a floating-point value
+modf|Split a number into integer and fractional parts
+scalbn|Multiply by a power of the radix: x * 2^n
+scalbln|Multiply by a power of the radix, long exponent
+cbrt|Cube root
+fabs|Absolute value of a floating-point number
+hypot|sqrt(x*x + y*y) without overflow in between
+pow|x raised to the power y
+sqrt|Square root
+erf|Error function
+erfc|Complementary error function
+lgamma|Log of the absolute value of the gamma function
+tgamma|Gamma function
+ceil|Round up to the next integer
+floor|Round down to the next integer
+nearbyint|Round to an integer using the current rounding mode, no inexact exception
+rint|Round to an integer using the current rounding mode
+lrint|Round to a long using the current rounding mode
+llrint|Round to a long long using the current rounding mode
+round|Round to the nearest integer, halves away from zero
+lround|Round to the nearest long, halves away from zero
+llround|Round to the nearest long long, halves away from zero
+trunc|Round toward zero (drop the fraction)
+fmod|Floating-point remainder of x/y, same sign as x
+remainder|IEEE remainder of x/y (rounded quotient)
+remquo|IEEE remainder plus low bits of the quotient
+copysign|x's magnitude with y's sign
+nan|Make a quiet NaN
+nextafter|Next representable value after x toward y
+nexttoward|Next representable value after x toward a long double y
+fdim|Positive difference: max(x - y, 0)
+fmax|Larger of two values (ignores a NaN)
+fmin|Smaller of two values (ignores a NaN)
+fma|x*y + z with a single rounding (fused multiply-add)
+# setjmp.h
+setjmp|Save the calling environment for a later longjmp
+longjmp|Jump back to where setjmp saved the environment
+# signal.h
+signal|Set the handler for a signal
+raise|Send a signal to the current program
+# stdio.h
+remove|Delete a file
+rename|Rename a file
+tmpfile|Create a temporary file
+tmpnam|Generate a unique temporary file name
+fclose|Close a stream
+fflush|Write out a stream's buffered data
+fopen|Open a file as a stream
+freopen|Reopen a stream on a different file
+setbuf|Set a stream's buffer
+setvbuf|Set a stream's buffer and buffering mode
+fprintf|Formatted output to a stream
+fscanf|Formatted input from a stream
+printf|Formatted output to stdout
+scanf|Formatted input from stdin
+snprintf|Formatted output to a buffer, never writing past its size
+sprintf|Formatted output to a buffer (can overflow: prefer snprintf)
+sscanf|Formatted input from a string
+vfprintf|fprintf with a va_list argument
+vfscanf|fscanf with a va_list argument
+vprintf|printf with a va_list argument
+vscanf|scanf with a va_list argument
+vsnprintf|snprintf with a va_list argument
+vsprintf|sprintf with a va_list argument
+vsscanf|sscanf with a va_list argument
+fgetc|Read one character from a stream
+fgets|Read a line from a stream into a buffer, with a size limit
+fputc|Write one character to a stream
+fputs|Write a string to a stream
+getc|Read one character from a stream (may be a macro)
+getchar|Read one character from stdin
+putc|Write one character to a stream (may be a macro)
+putchar|Write one character to stdout
+puts|Write a string and a newline to stdout
+ungetc|Push a character back onto a stream
+fread|Read binary data from a stream
+fwrite|Write binary data to a stream
+fgetpos|Save the current position in a stream
+fseek|Move to a position in a stream
+fsetpos|Restore a saved position in a stream
+ftell|Current position in a stream
+rewind|Go back to the start of a stream
+clearerr|Clear a stream's end-of-file and error flags
+feof|True if a stream has hit end-of-file
+ferror|True if a stream has had an error
+perror|Print a message for the current errno to stderr
+# stdlib.h
+atof|Convert a string to double (no error checking: prefer strtod)
+atoi|Convert a string to int (no error checking: prefer strtol)
+atol|Convert a string to long (no error checking)
+atoll|Convert a string to long long (no error checking)
+strtod|Convert a string to double, reporting where parsing stopped
+strtof|Convert a string to float
+strtold|Convert a string to long double
+strtol|Convert a string to long in any base, reporting where parsing stopped
+strtoll|Convert a string to long long in any base
+strtoul|Convert a string to unsigned long in any base
+strtoull|Convert a string to unsigned long long in any base
+rand|Pseudo-random int from 0 to RAND_MAX
+srand|Seed the rand() generator
+aligned_alloc|Allocate memory with a given alignment
+calloc|Allocate zeroed memory for an array
+free|Release memory from malloc/calloc/realloc
+malloc|Allocate memory from the heap
+realloc|Resize a heap allocation
+abort|End the program abnormally, immediately
+atexit|Register a function to run at normal exit
+at_quick_exit|Register a function to run at quick_exit
+exit|End the program normally, running atexit handlers
+_Exit|End the program immediately without cleanup
+quick_exit|End the program running only at_quick_exit handlers
+getenv|Read an environment variable
+system|Run a command through the host's shell
+bsearch|Binary search in a sorted array
+qsort|Sort an array with a comparison function
+abs|Absolute value of an int
+labs|Absolute value of a long
+llabs|Absolute value of a long long
+div|Quotient and remainder of int division
+ldiv|Quotient and remainder of long division
+lldiv|Quotient and remainder of long long division
+mblen|Length of a multibyte character
+mbtowc|Convert a multibyte character to a wide character
+wctomb|Convert a wide character to a multibyte character
+mbstowcs|Convert a multibyte string to a wide string
+wcstombs|Convert a wide string to a multibyte string
+# string.h
+memcpy|Copy n bytes between memory areas that must not overlap
+memmove|Copy n bytes; the areas may overlap
+strcpy|Copy a string including its '\0' (no size check: can overflow)
+strncpy|Copy at most n chars; does NOT always add '\0'
+strcat|Append one string to another (no size check)
+strncat|Append at most n chars and a '\0'
+memcmp|Compare two memory areas byte by byte
+strcmp|Compare two strings (0 if equal)
+strcoll|Compare two strings using the locale's ordering
+strncmp|Compare at most n chars of two strings
+strxfrm|Transform a string for locale-aware comparison
+memchr|Find the first occurrence of a byte in memory
+strchr|Find the first occurrence of a char in a string
+strcspn|Length of the leading part of a string with none of the given chars
+strpbrk|Find the first char in a string that is one of the given chars
+strrchr|Find the last occurrence of a char in a string
+strspn|Length of the leading part of a string made only of the given chars
+strstr|Find a substring
+strtok|Split a string into tokens (modifies it, not re-entrant)
+memset|Fill memory with a byte value
+strerror|Message text for an errno value
+strlen|Length of a string, not counting the '\0'
+# time.h
+clock|Processor time used by the program
+difftime|Difference between two time_t values, in seconds
+mktime|Convert broken-down local time to time_t
+time|Current calendar time
+timespec_get|Current time as a timespec
+asctime|Format broken-down time as text (not thread-safe)
+ctime|Format a time_t as local-time text
+gmtime|Convert time_t to broken-down UTC time
+localtime|Convert time_t to broken-down local time
+strftime|Format broken-down time into a buffer
+# wchar.h
+fwprintf|Wide-character fprintf
+fwscanf|Wide-character fscanf
+swprintf|Wide-character snprintf
+swscanf|Wide-character sscanf
+vfwprintf|Wide-character vfprintf
+vfwscanf|Wide-character vfscanf
+vswprintf|Wide-character vsnprintf
+vswscanf|Wide-character vsscanf
+vwprintf|Wide-character vprintf
+vwscanf|Wide-character vscanf
+wprintf|Wide-character printf
+wscanf|Wide-character scanf
+fgetwc|Read a wide character from a stream
+fgetws|Read a wide string from a stream
+fputwc|Write a wide character to a stream
+fputws|Write a wide string to a stream
+fwide|Set or query a stream's orientation (byte or wide)
+getwc|Read a wide character from a stream (may be a macro)
+getwchar|Read a wide character from stdin
+putwc|Write a wide character to a stream (may be a macro)
+putwchar|Write a wide character to stdout
+ungetwc|Push a wide character back onto a stream
+wcstod|Convert a wide string to double
+wcstof|Convert a wide string to float
+wcstold|Convert a wide string to long double
+wcstol|Convert a wide string to long
+wcstoll|Convert a wide string to long long
+wcstoul|Convert a wide string to unsigned long
+wcstoull|Convert a wide string to unsigned long long
+wcscpy|Copy a wide string
+wcsncpy|Copy at most n wide characters
+wmemcpy|Copy n wide characters (no overlap)
+wmemmove|Copy n wide characters (overlap allowed)
+wcscat|Append a wide string
+wcsncat|Append at most n wide characters
+wcscmp|Compare two wide strings
+wcscoll|Compare wide strings using the locale
+wcsncmp|Compare at most n wide characters
+wcsxfrm|Transform a wide string for locale comparison
+wmemcmp|Compare n wide characters
+wcschr|Find a wide character in a wide string
+wcscspn|Wide-string version of strcspn
+wcspbrk|Wide-string version of strpbrk
+wcsrchr|Find the last occurrence of a wide character
+wcsspn|Wide-string version of strspn
+wcsstr|Find a wide substring
+wcstok|Split a wide string into tokens
+wmemchr|Find a wide character in memory
+wcslen|Length of a wide string
+wmemset|Fill memory with a wide character
+wcsftime|Wide-character strftime
+btowc|Convert a single byte to a wide character
+wctob|Convert a wide character to a single byte
+mbsinit|True if a conversion state is the initial state
+mbrlen|Restartable mblen
+mbrtowc|Restartable mbtowc
+wcrtomb|Restartable wctomb
+mbsrtowcs|Restartable mbstowcs
+wcsrtombs|Restartable wcstombs
+# wctype.h
+iswalnum|Wide-character isalnum
+iswalpha|Wide-character isalpha
+iswblank|Wide-character isblank
+iswcntrl|Wide-character iscntrl
+iswdigit|Wide-character isdigit
+iswgraph|Wide-character isgraph
+iswlower|Wide-character islower
+iswprint|Wide-character isprint
+iswpunct|Wide-character ispunct
+iswspace|Wide-character isspace
+iswupper|Wide-character isupper
+iswxdigit|Wide-character isxdigit
+iswctype|Test a wide character against a class from wctype
+wctype|Look up a character class by name
+towlower|Wide-character tolower
+towupper|Wide-character toupper
+towctrans|Map a wide character with a mapping from wctrans
+wctrans|Look up a character mapping by name
+# uchar.h
+mbrtoc16|Convert a multibyte character to char16_t
+c16rtomb|Convert a char16_t to a multibyte character
+mbrtoc32|Convert a multibyte character to char32_t
+c32rtomb|Convert a char32_t to a multibyte character
+# threads.h
+thrd_create|Start a new thread
+thrd_join|Wait for a thread to finish
+thrd_exit|End the calling thread
+thrd_yield|Let other threads run
+thrd_sleep|Sleep the calling thread
+thrd_current|ID of the calling thread
+thrd_equal|True if two thread IDs are the same thread
+thrd_detach|Let a thread clean up by itself when it ends
+mtx_init|Create a mutex
+mtx_lock|Lock a mutex, waiting if needed
+mtx_trylock|Lock a mutex if it's free, without waiting
+mtx_timedlock|Lock a mutex, waiting up to a deadline
+mtx_unlock|Unlock a mutex
+mtx_destroy|Destroy a mutex
+cnd_init|Create a condition variable
+cnd_wait|Wait on a condition variable
+cnd_timedwait|Wait on a condition variable until a deadline
+cnd_signal|Wake one thread waiting on a condition variable
+cnd_broadcast|Wake all threads waiting on a condition variable
+cnd_destroy|Destroy a condition variable
+call_once|Run a function exactly once across threads
+tss_create|Create thread-specific storage
+tss_get|Read this thread's thread-specific value
+tss_set|Set this thread's thread-specific value
+tss_delete|Delete thread-specific storage
+# stdatomic.h
+atomic_thread_fence|Memory fence for ordering between threads
+atomic_signal_fence|Compiler-only fence for ordering with a signal handler
+# complex.h
+cabs|Magnitude of a complex number
+carg|Angle (argument) of a complex number
+cimag|Imaginary part of a complex number
+creal|Real part of a complex number
+conj|Complex conjugate
+cproj|Projection onto the Riemann sphere
+cexp|Complex exponential
+clog|Complex natural logarithm
+cpow|Complex power
+csqrt|Complex square root
+csin|Complex sine
+ccos|Complex cosine
+ctan|Complex tangent
+casin|Complex arc sine
+cacos|Complex arc cosine
+catan|Complex arc tangent
+csinh|Complex hyperbolic sine
+ccosh|Complex hyperbolic cosine
+ctanh|Complex hyperbolic tangent
+casinh|Complex inverse hyperbolic sine
+cacosh|Complex inverse hyperbolic cosine
+catanh|Complex inverse hyperbolic tangent

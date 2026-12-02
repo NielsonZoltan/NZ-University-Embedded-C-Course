@@ -1,0 +1,177 @@
+deck = "2 C Language::2.5 Gotchas"
+description = "Code that compiles and is still wrong. From Module 2."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+guid = "O-#iAPCtnZ"  # permanent Anki ID: don't edit or copy
+front = "\"undeclared\" vs \"undefined reference\": which tool is complaining?"
+back = "\"undeclared\": the COMPILER (it never saw a declaration).\n\"undefined reference\": the LINKER (a declaration exists, but no definition was linked in)."
+extra = "Undefined reference usually means a .c file is missing from the build."
+priority = 1
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "L#>[myT(|N"  # permanent Anki ID: don't edit or copy
+front = "Declaration vs definition"
+back = "Declaration: says it exists (prototype, `extern int x;`). Goes in .h files.\nDefinition: creates it (function body, storage). Goes in .c files."
+priority = 1
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "lm?FUu*C[`"  # permanent Anki ID: don't edit or copy
+front = "What does an include guard do?"
+back = '''
+Stops a header's contents being processed twice in one .c file.
+```
+#ifndef LED_H
+#define LED_H
+...
+#endif
+```
+'''
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "E6rb&Q<{;)"  # permanent Anki ID: don't edit or copy
+front = "Why doesn't `void f(int x) { x = 5; }` change the caller's variable?"
+back = "C passes by value: f gets a copy. Pass a pointer (`int *x`, then `*x = 5`) to change the original."
+priority = 1
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "gAQw+6JBC("  # permanent Anki ID: don't edit or copy
+front = "What's wrong with returning `&local` from a function?"
+back = "The local lived in the function's stack frame, which is gone after return. The pointer dangles: undefined behaviour."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "LYC0/WXzJy"  # permanent Anki ID: don't edit or copy
+front = "`const uint8_t *p` vs `uint8_t *const p`"
+back = "`const uint8_t *p`: can't change the DATA, can move p.\n`uint8_t *const p`: can't move p, can change the data."
+extra = "Read right to left: \"p is a const pointer to uint8_t\"."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "ME<=#t3tm="  # permanent Anki ID: don't edit or copy
+front = "Declare a type for a pointer to a function taking `uint8_t` and returning `void`"
+back = "`typedef void (*cb_t)(uint8_t);`"
+extra = "Callbacks (like HAL's) are stored and called through these."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "qDiE*jaK4R"  # permanent Anki ID: don't edit or copy
+front = "`char s[] = \"STM32\";` sizeof(s) = ?  strlen(s) = ?"
+back = "sizeof = 6 (includes the '\\0'), strlen = 5"
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "K.,L~2clR["  # permanent Anki ID: don't edit or copy
+front = "`sizeof(arr)` inside a function that takes `char arr[]`?"
+back = "The size of a POINTER (4 on STM32, 8 on a 64-bit PC). Arrays decay to pointers when passed, so pass the length separately."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "u.e*BeQ+/D"  # permanent Anki ID: don't edit or copy
+front = "`sprintf` vs `snprintf`?"
+back = "`snprintf(buf, sizeof(buf), ...)` never writes past the buffer and always terminates. `sprintf` can overflow."
+priority = 1
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "J#d2R_y?,$"  # permanent Anki ID: don't edit or copy
+front = "Why doesn't `if (cmd == \"LED ON\")` work?"
+back = "`==` compares the ADDRESSES of the two strings, not their contents. Use `strcmp(cmd, \"LED ON\") == 0`."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "Pch&AVG[sb"  # permanent Anki ID: don't edit or copy
+front = "`uint8_t a = 200, b = 100; uint8_t s = a + b;` s = ?"
+back = "44 (300 doesn't fit in 8 bits: 300 - 256)"
+extra = "The sum is computed as int (integer promotion) and truncated when stored."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "pR])T}f=Mg"  # permanent Anki ID: don't edit or copy
+front = "`-1 < 1u` evaluates to?"
+back = "0 (false). -1 is converted to unsigned: 4294967295."
+extra = "Mixing signed and unsigned in comparisons: -Wall warns you."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "tY%,?|VZ5E"  # permanent Anki ID: don't edit or copy
+front = "Unsigned overflow vs signed overflow"
+back = "Unsigned: wraps around (well defined). Signed: undefined behaviour."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "fLW;u`0#af"  # permanent Anki ID: don't edit or copy
+front = "`3 / 4 * 100` = ?"
+back = "0 (3/4 is 0 in integer maths). Multiply first: `3 * 100 / 4` = 75."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "j79)yqKo>t"  # permanent Anki ID: don't edit or copy
+front = "Why is `for (uint8_t i = 0; i < 256; i++)` an infinite loop?"
+back = "A uint8_t maxes out at 255 and wraps to 0, so `i < 256` is always true."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "IQ2LhC&Hu$"  # permanent Anki ID: don't edit or copy
+front = "Convert a 12-bit ADC reading to millivolts without floats"
+back = "`uint32_t mv = (uint32_t)raw * 3300 / 4095;`"
+extra = "Widen BEFORE multiplying, or the product can overflow."
+priority = 1
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "EeL)=Sr_mw"  # permanent Anki ID: don't edit or copy
+front = "Undefined behaviour: three common causes"
+back = "Signed overflow, out-of-bounds array access, using a dangling or NULL pointer. (Also: reading an uninitialised variable, shifting by >= the type's width.)"
+extra = "\"It works on my board\" proves nothing."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "utWWFLrvsw"  # permanent Anki ID: don't edit or copy
+front = "`struct { uint8_t a; uint32_t b; uint8_t c; }` sizeof = ?"
+back = "12: 1 + 3 padding + 4 + 1 + 3 padding"
+extra = "Order members largest-first to cut padding: 8 bytes."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "fI*)<-}#]["  # permanent Anki ID: don't edit or copy
+front = "What does `__attribute__((packed))` do, and the risk?"
+back = "Removes struct padding (matches wire formats byte for byte). Risk: unaligned access is slow, and can fault on some cores."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "LLSEOeQ<;,"  # permanent Anki ID: don't edit or copy
+front = "Little-endian means?"
+back = "The LEAST significant byte is stored at the lowest address. `0x11223344` is stored as `44 33 22 11`."
+extra = "x86 and ARM Cortex-M are little-endian."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "K_~J/>{Sji"  # permanent Anki ID: don't edit or copy
+front = "Combine big-endian bytes `rx[0]` (MSB) and `rx[1]` into a uint16_t"
+back = "`((uint16_t)rx[0] << 8) | rx[1]`"
+extra = "Shifts work the same on any CPU, whatever its endianness."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "QdF*67!6lA"  # permanent Anki ID: don't edit or copy
+front = "Union"
+back = "All members share the same memory. Its size is the size of its largest member."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "vC%5J_MI{>"  # permanent Anki ID: don't edit or copy
+front = "Ring buffer: when is it empty, and when is it full?"
+back = "Empty: `head == tail`.\nFull: `(head + 1) % SIZE == tail` (one slot stays unused)."
+tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+guid = "mZ|]/W$1q_"  # permanent Anki ID: don't edit or copy
+front = "Why does a ring buffer between an ISR and main need no lock?"
+back = "Only the ISR writes `head` and only main writes `tail`, so each index has a single writer. Both still need `volatile`."
+extra = "This holds for one producer and one consumer, with an index that updates atomically."
+tags = ["c", "gotchas", "mod02"]

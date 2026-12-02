@@ -1,0 +1,81 @@
+@ 11 ARM Cortex-M | cortex-m
+> The CPU core inside the STM32L412: its registers, modes, exceptions and core peripherals. Core registers are in reference/Cortex-M4 Core Registers.
+# Family
+ARM | The company that designs the ARM architecture and licenses CPU cores to chip makers like ST. | ARM Cortex-M
+ARM Cortex-M | ARM's microcontroller core family: M0/M0+ (small), M3, M4 (DSP + FPU), M7, M23/M33 (TrustZone), M55/M85. | ARM Cortex-M4; ARMv7-M
+ARM Cortex-M4 | The STM32L412's core: 32-bit ARMv7E-M with DSP instructions and an optional single-precision FPU. | ARMv7-M; Floating-Point Unit; DSP Instructions
+ARM Cortex-M0+ | The smallest, lowest-power Cortex-M (ARMv6-M), a reduced instruction set. | ARM Cortex-M
+ARM Cortex-M33 | ARMv8-M core with TrustZone security, used in newer STM32s (L5, U5). | TrustZone
+ARM Cortex-M7 | The fastest Cortex-M: superscalar, with caches and a double-precision FPU option. | Cache
+ARMv7-M | The architecture of Cortex-M3/M4/M7; v7E-M adds DSP instructions. | Instruction Set Architecture; ARM Cortex-M4
+Thumb-2 | ARM's mixed 16/32-bit instruction set. Cortex-M runs only Thumb. | Instruction Encoding; Thumb Bit
+Thumb Bit | Bit 0 of a branch target address must be 1 on Cortex-M to stay in Thumb state; function pointers have it set. | Thumb-2; INVSTATE
+# Registers
+General-Purpose Registers | R0-R12: 13 32-bit registers for data and addresses. | CPU Register; AAPCS
+Main Stack Pointer {MSP} | The stack pointer used after reset and by exception handlers. | Process Stack Pointer; Stack Pointer
+Process Stack Pointer {PSP} | A second stack pointer, used by RTOS tasks so each has its own stack. | Main Stack Pointer; Context Switch
+xPSR | The combined program status register: APSR (flags), IPSR (current exception number), EPSR (Thumb bit). | Status Register; IPSR
+IPSR | Holds the number of the exception being handled; 0 in thread mode. | xPSR
+PRIMASK | When 1, masks all configurable-priority exceptions. __disable_irq() sets it. | Critical Section; BASEPRI
+FAULTMASK | When 1, masks everything except NMI, including HardFault escalation. | PRIMASK
+BASEPRI | Masks exceptions at or below a priority level, leaving more urgent ones enabled. RTOSes use it. | PRIMASK; Interrupt Priority
+CONTROL Register | Selects the stack pointer (MSP/PSP), privilege, and whether FPU context is active. | Process Stack Pointer; Privileged and Unprivileged
+Special Registers | PRIMASK, FAULTMASK, BASEPRI, CONTROL and xPSR, accessed with MRS and MSR. | MRS (Thumb); MSR (Thumb)
+# Modes
+Thread Mode | Where normal code runs. | Handler Mode
+Handler Mode | Where exception handlers run, always privileged and on the MSP. | Thread Mode; Exception (Cortex-M)
+Privileged and Unprivileged | Unprivileged code can't change system registers or mask interrupts. | Privilege Level; Memory Protection Unit
+# Exceptions
+Exception (Cortex-M) | Reset, NMI, faults, SVCall, PendSV, SysTick and external interrupts, each with a vector and a priority. | Vector Table; NVIC
+Exception Number | The index of an exception: 1 Reset, 2 NMI, 3 HardFault, ... 15 SysTick, 16+ interrupts. | IRQ Number
+IRQ Number | An external interrupt's number: exception number minus 16. CMSIS names them like TIM2_IRQn. | Exception Number; STM32L412 Interrupt List
+Reset Exception | The first exception: loads the initial SP and jumps to Reset_Handler. | Reset Handler; Vector Table
+NMI {non-maskable interrupt} | An exception that can't be disabled. On STM32 it can come from the clock security system. | Exception (Cortex-M)
+HardFault | The catch-all fault: bad memory access, invalid instruction, or an escalated fault. | HardFault Analysis; Fault Status Registers
+MemManage Fault | A fault from an MPU violation or executing from non-executable memory. | Memory Protection Unit
+BusFault | A fault from a bus error, e.g. reading an address with nothing there. | Imprecise BusFault
+UsageFault | A fault from an undefined instruction, invalid state, unaligned access or divide by zero (if enabled). | INVSTATE; UNDEFINSTR
+Imprecise BusFault | A BusFault reported some instructions after the write that caused it, so the stacked PC isn't exact. | BusFault
+INVSTATE | UsageFault flag: tried to execute with the Thumb bit clear, often a bad function pointer. | Thumb Bit; UsageFault
+UNDEFINSTR | UsageFault flag: tried to execute an undefined instruction, often jumping into data. | UsageFault
+Fault Escalation | A fault that can't be handled (disabled or too low priority) becomes a HardFault. | HardFault
+Fault Status Registers | CFSR, HFSR, MMFAR and BFAR in the SCB: why and where a fault happened. | HardFault Analysis; System Control Block
+SVCall | The exception triggered by the SVC instruction: a system call into privileged code. | SVC (Thumb); RTOS
+PendSV | A software-triggered, lowest-priority exception used by RTOSes to switch context. | Context Switch; SVCall
+SysTick | A 24-bit down-counting timer built into the core, usually ticking every 1 ms. | SysTick Timer; HAL Tick
+# Exception handling
+Vector Table | The table of initial SP and handler addresses at the start of flash (or wherever VTOR points). | VTOR; Reset Handler
+VTOR | Vector Table Offset Register: moves the vector table, e.g. for a bootloader and its application. | Vector Table; Bootloader
+Exception Entry | The core automatically pushes R0-R3, R12, LR, PC and xPSR, then jumps to the handler. | Stacking; Exception Return
+Stacking | The automatic push of eight registers on exception entry. | Exception Entry; Lazy Stacking
+Lazy Stacking | Reserving stack space for FPU registers on entry but only saving them if the handler uses the FPU. | Floating-Point Unit; Stacking
+Exception Return | Returning from a handler by loading a special EXC_RETURN value into the PC. | EXC_RETURN
+EXC_RETURN | The special value in LR inside a handler that tells the core how to return (which stack, FPU frame or not). | Exception Return; Link Register
+Tail-Chaining | Going straight from one handler to the next pending one without restoring and re-saving registers. | Exception Entry
+Late Arrival | A higher-priority interrupt arriving during stacking takes over the stacking already in progress. | Tail-Chaining
+Interrupt Latency | The time from an interrupt request to the first instruction of its handler: 12 cycles on Cortex-M4. | Exception Entry
+Preemption | A higher-priority exception interrupting a lower-priority handler. | Interrupt Priority; Nested Interrupts
+Nested Interrupts | Handlers interrupting other handlers by priority. | Preemption; NVIC
+# Core peripherals
+NVIC | Nested Vectored Interrupt Controller: enables, prioritises and pends interrupts. | Interrupt Priority; Cortex-M4 NVIC; __NVIC_EnableIRQ
+Interrupt Priority | Each interrupt's urgency. On Cortex-M a lower number is more urgent; STM32 implements 4 priority bits. | NVIC; Priority Grouping
+Priority Grouping | Splitting priority bits into preempt priority and subpriority. | Interrupt Priority
+Pending Interrupt | An interrupt that has been requested but not yet serviced. | NVIC
+System Control Block {SCB} | Core registers for system control: vector table offset, fault status, sleep settings, reset. | Cortex-M4 SCB; Fault Status Registers
+System Reset Request | Resetting the MCU from software through SCB AIRCR (NVIC_SystemReset). | System Control Block
+Sleep on Exit | A mode where the core goes back to sleep as soon as an interrupt handler returns. | Sleep Mode
+Memory Protection Unit {MPU} | Hardware that enforces access rules on memory regions, catching wild writes and stack overflows. | MemManage Fault; Cortex-M4 MPU
+Floating-Point Unit {FPU} | Hardware for float arithmetic. Cortex-M4F has single precision only and must be enabled in CPACR. | Single Precision; Float ABI; Cortex-M4 FPU
+DSP Instructions | Cortex-M4 SIMD and saturating instructions for signal processing. | Saturating Instructions; SIMD
+SIMD | Single instruction, multiple data: one instruction on several 8- or 16-bit values packed in a register. | DSP Instructions
+Saturating Instructions | SSAT and USAT clamp results instead of wrapping. | Saturation Arithmetic
+Debug Halting Control | Core registers that let a debugger halt and step the CPU. | Debugger; Cortex-M4 CoreDebug
+DWT | Data Watchpoint and Trace: hardware watchpoints and a cycle counter (CYCCNT) for timing code. | Cycle Counter; Watchpoint; Cortex-M4 DWT
+Cycle Counter | DWT CYCCNT counts CPU cycles: the most precise way to time code. | DWT; Profiling
+ITM | Instrumentation Trace Macrocell: lets firmware send printf-style data out through the SWO pin. | SWO; Cortex-M4 ITM
+TPIU | Trace Port Interface Unit: formats trace data for the SWO pin or trace port. | ITM; SWO
+FPB | Flash Patch and Breakpoint unit: provides the hardware breakpoints (6 on Cortex-M4). | Hardware Breakpoint
+Private Peripheral Bus {PPB} | The 0xE0000000 region where the core's own peripherals (NVIC, SCB, SysTick) live. | Memory Map
+CMSIS | ARM's Cortex Microcontroller Software Interface Standard: core headers, register definitions and functions shared by every Cortex-M vendor. | CMSIS-Core Functions Index; HAL vs LL vs CMSIS
+TrustZone | ARMv8-M security extension splitting the chip into secure and non-secure worlds. | ARM Cortex-M33
+Sleep Instructions | WFI waits for an interrupt; WFE waits for an event. Both put the core to sleep. | WFI (Thumb); WFE (Thumb); Sleep Mode
