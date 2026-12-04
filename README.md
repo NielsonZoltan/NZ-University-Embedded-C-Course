@@ -1,5 +1,11 @@
 # NZ Embedded C Course
 
+> Part of **[NZ University](https://github.com/NielsonZoltan)**, open courses in firmware and hardware engineering from
+> Nielson Zoltan: [Embedded C](https://github.com/NielsonZoltan/NZ-University-Embedded-C-Course) ·
+> [Motor Control](https://github.com/NielsonZoltan/NZ-University-Motor-Control-Course) ·
+> [Hardware](https://github.com/NielsonZoltan/NZ-University-Hardware-Course).
+> Questions and ideas go in [Discussions](../../discussions).
+
 Welcome to the NZ University Embedded C Training Course.
 
 This course teaches you the essential C and STM32 skills to become a firmware engineer. The course is split into numbered modules (`01_c_fundamentals`, `02_c_in_depth`, and so on), each with its own folder of instructions, examples, and challenges. Modules are ordered by what depends on what, not by the calendar: take each one at your own pace, and move on when you can pass its **Done when** list.
@@ -27,7 +33,7 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 - Course examples use STM32L412KB NUCLEO-32 board (or similar STM32 device)
 - All code is written in C, targeting bare-metal STM32 firmware
 - Each module builds on the ones before it, so work through them in order
-- Students are expected to commit code regularly and document progress
+- Commit your code regularly and note what you learned as you go
 
 ---
 
@@ -51,11 +57,15 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 
 ## 🚀 Getting Started
 
-1. **Fork this repository** under your GitHub account.
-2. Clone your fork to your development PC.
-3. Navigate to your folder inside `students/YOUR_NAME/`.
-4. Follow the instructions in each module's `README.md`, starting with `01_c_fundamentals/`.
-5. Commit and push your progress regularly.
+1. Clone it with its tools submodule:
+   `git clone --recurse-submodules https://github.com/NielsonZoltan/NZ-University-Embedded-C-Course.git`
+   (to keep your own code and progress on GitHub, fork it first and clone your fork).
+2. Follow each module's `README.md`, starting with [`01_c_fundamentals/`](01_c_fundamentals/). Move on when you can
+   pass its **Done when** list.
+3. For the theory, open the folder in [Obsidian](https://obsidian.md) (free) with *Open folder as vault* and start at
+   [Firmware - Map](Firmware%20-%20Map.md). It's plain markdown, so GitHub and any editor can read it too.
+4. Optional: load the [flashcards](flashcards/) into Anki, and check your level with the
+   [skills checklist](SKILLS_CHECKLIST.md).
 
 ---
 
@@ -84,9 +94,7 @@ New material gets a new module in the right place, and the folders after it are 
 - [`SKILLS_CHECKLIST.md`](SKILLS_CHECKLIST.md): Find your level, and see what "done" looks like
 - [`flashcards/`](flashcards/): Anki flashcards, ordered by learning dependency and tagged by priority (see its README)
 - [`ROADMAP.md`](ROADMAP.md): Proposed additions to the course
-- `tools/`: Helper scripts; `tools/nzu` is the shared NZ University tools submodule (`git submodule update --init` after cloning)
-- `students/`: Each student gets their own folder for code and solutions
-- `teacher-notes/`: (Optional) Additional private mentoring materials
+- `tools/`: Helper scripts; `tools/nzu` is the shared NZ University tools submodule (`git submodule update --init` after a plain clone)
 
 ## License
 
