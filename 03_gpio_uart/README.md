@@ -55,7 +55,7 @@ Welcome to Module 3 of the NZ Embedded C Course. In this module, you will work w
 
 ## 🏁 Done when
 
-You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+You're finished with this module when you can do these without AI (looking up exact names and values is fine), not when you've spent a set amount of time on it.
 
 - [ ] Blink an LED, and toggle it from a button interrupt, without copying the examples
 - [ ] Explain why the button is set to pull-up with a falling-edge trigger

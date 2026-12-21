@@ -47,7 +47,7 @@ Welcome to Module 6 of the NZ Embedded C Course. This module introduces analog i
 
 ## 🏁 Done when
 
-You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+You're finished with this module when you can do these without AI (looking up exact names and values is fine), not when you've spent a set amount of time on it.
 
 - [ ] Convert a raw 12-bit reading to millivolts with integer maths, without overflow (widen before you multiply)
 - [ ] Explain what a moving average does to noise, and what it costs in response time

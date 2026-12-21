@@ -292,7 +292,7 @@ int main() {
 
 ## 🏁 Done when
 
-You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+You're finished with this module when you can do these without AI (looking up exact names and values is fine), not when you've spent a set amount of time on it.
 
 - [ ] Write, compile and run a C program from an empty folder
 - [ ] Explain what `static` does to the counter in exercise 2

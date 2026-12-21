@@ -4,7 +4,7 @@ Anki cards for the things worth memorising. Get them into Anki with [`tools/nzu/
 (close Anki first):
 
 ```sh
-python tools/nzu/anki/sync_anki.py
+python tools/nzu/anki/sync_anki.py --suspend-reference
 ```
 
 Syncing keeps your review progress, even when cards are reworded, moved or reordered. New cards

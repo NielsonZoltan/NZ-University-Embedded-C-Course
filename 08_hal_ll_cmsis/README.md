@@ -44,7 +44,7 @@ Welcome to Module 8 of the NZ Embedded C Course. This module focuses on understa
 
 ## 🏁 Done when
 
-You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+You're finished with this module when you can do these without AI (looking up exact names and values is fine), not when you've spent a set amount of time on it.
 
 - [ ] Write the same LED toggle in HAL, LL and CMSIS, and say what each layer costs and buys you
 - [ ] Split a project into modules whose headers expose only what other modules need

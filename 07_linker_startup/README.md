@@ -44,7 +44,7 @@ Welcome to Module 7 of the NZ Embedded C Course. This module focuses on what hap
 
 ## 🏁 Done when
 
-You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+You're finished with this module when you can do these without AI (looking up exact names and values is fine), not when you've spent a set amount of time on it.
 
 - [ ] Explain what happens between reset and `main()`: vector table, stack pointer, `.data` copy, `.bss` zeroing
 - [ ] Find any variable in the `.map` file and say which section and memory region it ended up in, and why

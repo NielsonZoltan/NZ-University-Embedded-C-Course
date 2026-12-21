@@ -45,7 +45,7 @@ Welcome to Module 4 of the NZ Embedded C Course. This module is focused on under
 
 ## 🏁 Done when
 
-You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+You're finished with this module when you can do these without AI (looking up exact names and values is fine), not when you've spent a set amount of time on it.
 
 - [ ] Work out PSC and ARR for any period from the timer clock, on paper (flashcards: Timers and PWM)
 - [ ] Explain the path from the timer's update event to your callback running (NVIC, ISR, HAL callback)
