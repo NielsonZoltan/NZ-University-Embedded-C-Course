@@ -20,6 +20,7 @@ front = "Create and switch to a new branch"
 back = "`git switch -c my-branch` (older: `git checkout -b my-branch`)"
 
 [[card]]
+priority = 3
 guid = "vue0jp$d~>"  # permanent Anki ID: don't edit or copy
 front = "See history compactly"
 back = "`git log --oneline`"
@@ -32,7 +33,7 @@ back = "`git diff`: changes not yet added. `--staged`: changes added, ready to c
 [[card]]
 guid = "r8cK2rT{hv"  # permanent Anki ID: don't edit or copy
 front = "Throw away uncommitted changes to one file"
-back = "`git restore <file>`"
+back = "`git restore <file>` (unstaged changes). If some are already staged: `git restore --staged --worktree <file>`"
 extra = "This can't be undone."
 
 [[card]]

@@ -10,7 +10,7 @@ back = "Preprocess (.c to .i), compile (to assembly .s), assemble (to object .o)
 
 [[card]]
 guid = "dao=2G},lH"  # permanent Anki ID: don't edit or copy
-priority = 1
+priority = 3
 front = "gcc: `-c` and `-o`"
 back = "`-c`: compile only, producing a .o file (no linking). `-o name`: the output file name."
 
@@ -24,16 +24,18 @@ extra = "`-Werror` turns warnings into errors."
 [[card]]
 guid = "p@ff?nSRjI"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "gcc optimisation levels: `-O0`, `-Og`, `-Os`, `-O2`"
-back = "-O0: none (easiest to debug). -Og: light, debug-friendly. -Os: smallest code. -O2: fast code."
-extra = "Code that only works at -O0 usually has a missing volatile or undefined behaviour."
+front = "Code works at `-O0` but breaks at `-O2`. What do you suspect first?"
+back = "A missing `volatile` on something an ISR or the hardware changes, or undefined behaviour (uninitialised variable, out-of-bounds access). Then timing that relied on slow code."
+extra = "-O0: none, easiest to debug. -Og: light, debug-friendly. -Os: smallest. -O2: fast."
 
 [[card]]
+priority = 3
 guid = "cmGX5qCFVJ"  # permanent Anki ID: don't edit or copy
 front = "gcc: `-g`, `-I`, `-D`"
 back = "`-g`: include debug info. `-I path`: add an include folder. `-DNAME=value`: define a macro."
 
 [[card]]
+priority = 3
 guid = "Jyo&&XM?/_"  # permanent Anki ID: don't edit or copy
 front = "What does `arm-none-eabi-gcc` mean?"
 back = "A gcc that targets ARM, for no operating system (bare metal), using the Embedded ABI."

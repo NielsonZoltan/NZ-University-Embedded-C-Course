@@ -58,12 +58,13 @@ tags = ["mod03"]
 [[card]]
 guid = "gt^U}hu.Wi"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "Steps to set up a GPIO output with registers"
-back = "1. Enable the port's clock in RCC\n2. MODER = 01 (output)\n3. (optional) OTYPER, OSPEEDR, PUPDR\n4. Write ODR or BSRR"
+front = "You write a GPIO's output register and the pin doesn't move. What do you check?"
+back = "Is the port's clock enabled in RCC? Is the pin set to output mode? Is it the right port and pin? If it's open-drain, is there a pull-up? Is something else holding the line?"
+extra = "The clock is the classic one: without it, register writes are ignored."
 
 [[card]]
 guid = "o68lj{fw+M"  # permanent Anki ID: don't edit or copy
-priority = 1
+priority = 3
 front = "GPIOx_MODER: bits per pin, and the four modes"
 back = "2 bits per pin. 00 input, 01 output, 10 alternate function, 11 analog."
 extra = "Pin n uses bits 2n+1:2n. On STM32L4 most pins reset to analog (11) to save power."
@@ -81,11 +82,13 @@ front = "GPIOx_BSRR: how does it work, and why use it?"
 back = "Write 1 to bit n to SET pin n; write 1 to bit n+16 to RESET it. Zeros are ignored. It's atomic: no read-modify-write, so it's safe with interrupts."
 
 [[card]]
+priority = 3
 guid = "vX(~%$$llG"  # permanent Anki ID: don't edit or copy
 front = "GPIOx_PUPDR values"
 back = "00 no pull, 01 pull-up, 10 pull-down"
 
 [[card]]
+priority = 3
 guid = "mEn;4vV4]W"  # permanent Anki ID: don't edit or copy
 front = "GPIOx_OTYPER values"
 back = "0 push-pull, 1 open-drain"

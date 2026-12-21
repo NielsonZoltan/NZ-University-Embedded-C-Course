@@ -52,6 +52,7 @@ extra = "Read right to left: \"p is a const pointer to uint8_t\"."
 tags = ["c", "gotchas", "mod02"]
 
 [[card]]
+priority = 3
 guid = "ME<=#t3tm="  # permanent Anki ID: don't edit or copy
 front = "Declare a type for a pointer to a function taking `uint8_t` and returning `void`"
 back = "`typedef void (*cb_t)(uint8_t);`"
@@ -94,7 +95,7 @@ tags = ["c", "gotchas", "mod02"]
 guid = "pR])T}f=Mg"  # permanent Anki ID: don't edit or copy
 front = "`-1 < 1u` evaluates to?"
 back = "0 (false). -1 is converted to unsigned: 4294967295."
-extra = "Mixing signed and unsigned in comparisons: -Wall warns you."
+extra = "Mixing signed and unsigned in comparisons: `-Wextra` warns you in C (`-Wsign-compare`); `-Wall` alone does not."
 tags = ["c", "gotchas", "mod02"]
 
 [[card]]
@@ -119,7 +120,7 @@ tags = ["c", "gotchas", "mod02"]
 guid = "IQ2LhC&Hu$"  # permanent Anki ID: don't edit or copy
 front = "Convert a 12-bit ADC reading to millivolts without floats"
 back = "`uint32_t mv = (uint32_t)raw * 3300 / 4095;`"
-extra = "Widen BEFORE multiplying, or the product can overflow."
+extra = "Widen BEFORE multiplying. This product fits in the STM32's 32-bit int anyway, but it overflows a 16-bit int, and bigger scale factors overflow 32 bits too."
 priority = 1
 tags = ["c", "gotchas", "mod02"]
 

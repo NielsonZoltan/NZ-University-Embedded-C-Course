@@ -82,14 +82,9 @@ back = "A generic pointer to any type. You must cast it before dereferencing. `m
 
 [[card]]
 guid = "paQlpN{:{g"  # permanent Anki ID: don't edit or copy
-front = "Write to a hardware register at a fixed address in plain C"
-back = '''
-```
-#define GPIOA_ODR (*(volatile uint32_t *)0x48000014)
-GPIOA_ODR |= (1U << 5);
-```
-'''
-extra = "Cast the address to a volatile pointer, then dereference it. CMSIS headers do exactly this behind GPIOA->ODR."
+front = "What does each part of `(*(volatile uint32_t *)0x48000014)` do?"
+back = "The cast treats the number as the address of a 32-bit register. `volatile` makes every read and write really happen. The leading `*` accesses the register itself."
+extra = "CMSIS headers do exactly this behind `GPIOA->ODR`."
 
 [[card]]
 guid = "K)Q`,PvL+o"  # permanent Anki ID: don't edit or copy
@@ -120,13 +115,13 @@ back = "There's no OS to return to. If main returned, the CPU would run into wha
 
 [[card]]
 guid = "xO[7zin8!7"  # permanent Anki ID: don't edit or copy
-priority = 2
+priority = 3
 front = "`void f()` vs `void f(void)` in C"
 back = "`f(void)` takes no arguments. `f()` means \"arguments unspecified\" (before C23), so the compiler won't catch wrong calls."
 
 [[card]]
 guid = "k0d.{(pZz#"  # permanent Anki ID: don't edit or copy
-priority = 2
+priority = 3
 front = "Designated initialisers"
 back = "`PinConfig c = { .pin = 3, .mode = 1 };` Members you leave out are set to zero."
 

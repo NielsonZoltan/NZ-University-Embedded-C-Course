@@ -1,12 +1,12 @@
 ---
 tags: [concept, memory, group-startup]
 status: stub
-gen: 9576f3482852
+gen: c0b24ebd6079
 ---
 # Startup Code
 
 ## The idea
-Runs before main(): sets the stack pointer, copies .data, zeroes .bss, calls SystemInit and C++ constructors, then main.
+Runs before main(): sets the stack pointer, calls SystemInit, copies .data, zeroes .bss, runs C++ constructors, then main.
 
 ## Why it matters
 
