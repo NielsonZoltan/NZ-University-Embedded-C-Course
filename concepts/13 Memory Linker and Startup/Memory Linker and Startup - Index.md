@@ -1,7 +1,7 @@
 ---
 tags: [index, memory]
 status: index
-gen: 1c0ba39fcf78
+gen: 3049dc6fa5e7
 ---
 # Memory Linker and Startup - Index
 
@@ -33,10 +33,10 @@ Where code and data end up, and everything that happens between reset and main()
 - [[Region Overflow Error]]: A linker error: the code or data no longer fits in FLASH or RAM
 
 ## Startup
-- [[Startup Code]]: Runs before main(): sets the stack pointer, copies .data, zeroes .bss, calls SystemInit and C++ constructors, then main
+- [[Startup Code]]: Runs before main(): sets the stack pointer, calls SystemInit, copies .data, zeroes .bss, runs C++ constructors, then main
 - [[Startup File]]: startup_stm32l412xx.s: the vector table and Reset_Handler in assembly
 - [[Reset Handler]]: The first code to run after reset; it does the startup work and calls main
-- [[SystemInit]]: CMSIS function called at startup to set up the FPU and the basic clock before main
+- [[SystemInit]]: CMSIS function called at startup, before main, to enable the FPU and optionally move the vector table
 - [[Default Handler]]: A weak catch-all handler for every interrupt you didn't write a handler for
 - [[Reset]]: Bringing the chip to a known starting state
 - [[Power-On Reset]]: The reset generated when power is first applied

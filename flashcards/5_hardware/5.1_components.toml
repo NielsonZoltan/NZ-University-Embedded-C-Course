@@ -124,8 +124,8 @@ tags = ["components", "hardware"]
 [[card]]
 guid = "gVhIxcF`Rv"  # permanent Anki ID: don't edit or copy
 front = "LDO power dissipation formula"
-back = "P = (Vin - Vout) × Iout"
-extra = "5 V to 3.3 V at 300 mA = 0.51 W. Check the package θJA."
+back = "P ≈ (Vin - Vout) × Iout"
+extra = "5 V to 3.3 V at 300 mA = 0.51 W. Check the package θJA. Ignores the LDO's own ground current (adds Vin × I_GND)."
 tags = ["components", "hardware"]
 
 [[card]]
@@ -159,7 +159,8 @@ tags = ["components", "hardware"]
 [[card]]
 guid = "vL.KGss;uf"  # permanent Anki ID: don't edit or copy
 front = "Crystal vs internal RC oscillator"
-back = "Crystal: accurate (±10-50 ppm), needed for USB and reliable UART. Internal RC: ~±1%, free, may need trimming."
+back = "Crystal: accurate (±10-50 ppm), for precise timing, CAN and USB host. Internal RC: ~±1%, free, usually fine for UART."
+extra = "Some STM32s, including the L412, can run as a USB device without a crystal: the Clock Recovery System trims HSI48 against the USB frames."
 tags = ["components", "hardware"]
 
 [[card]]

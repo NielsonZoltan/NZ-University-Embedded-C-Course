@@ -42,7 +42,8 @@ tags = ["mod07"]
 [[card]]
 guid = "n&L!:0NIK!"  # permanent Anki ID: don't edit or copy
 front = "Startup code"
-back = "Runs before `main()`: sets the stack pointer, copies .data, zeroes .bss, sets up clocks (SystemInit), then calls main."
+back = "Runs before `main()`: sets the stack pointer, calls SystemInit, copies .data, zeroes .bss, runs C++ constructors, then calls main."
+extra = "On STM32L4, SystemInit only turns on the FPU (and can move the vector table). The clocks are set later, by `SystemClock_Config()` in main."
 tags = ["mod07"]
 
 [[card]]

@@ -61,7 +61,7 @@ tags = ["c", "operators", "mod01"]
 guid = "uN<}>y{jry"  # permanent Anki ID: don't edit or copy
 front = "`&` vs `&&`?"
 back = "`&` bitwise AND (every bit). `&&` logical AND (whole value true/false, short-circuits)."
-extra = "`0x2 & 0x1 == 0` but `0x2 && 0x1 == 1`"
+extra = "`(0x2 & 0x1)` is 0, but `(0x2 && 0x1)` is 1."
 tags = ["c", "operators", "mod01"]
 
 [[card]]
