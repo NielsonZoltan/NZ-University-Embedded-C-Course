@@ -9,7 +9,7 @@ Welcome to Module 3 of the NZ Embedded C Course. In this module, you will work w
 ### STM32CubeIDE
 - Open STM32CubeIDE.
 - Create a new STM32 project:
-  - Board Selector: `NUCLEO-L011K4`
+  - Board Selector: `NUCLEO-L412KB`
   - Name: `gpio_uart`
 - Generate code using the `.ioc` GUI:
   - Enable an LED pin (e.g., `PB3`) as GPIO_Output

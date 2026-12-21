@@ -10,6 +10,18 @@ priority = 1
 tags = ["mod03"]
 
 [[card]]
+front = "Pin name PB3: which port register and bit? What is `GPIO_PIN_3`?"
+back = "Port B (`GPIOB`), bit 3. `GPIO_PIN_3` is the mask `1 << 3` = `0x0008`."
+extra = "A board label like D13 is not port D: look it up in the board's user manual (UM1956 for Nucleo-32)."
+priority = 3
+tags = ["mod03"]
+
+[[card]]
+front = "GPIO port registers: which bits belong to pin n?"
+back = "1 bit per pin (IDR, ODR, OTYPER): bit n.\n2 bits per pin (MODER, OSPEEDR, PUPDR): bits 2n+1:2n.\n4 bits per pin (AF): AFRL for pins 0-7, AFRH for pins 8-15."
+priority = 3
+
+[[card]]
 guid = "Kog!xy_6$b"  # permanent Anki ID: don't edit or copy
 front = "Push-pull vs open-drain output"
 back = "Push-pull: actively drives high and low. Open-drain: only pulls low; needs a pull-up for high. Lets several devices share a line (I2C)."
@@ -88,6 +100,33 @@ front = "GPIOx_OSPEEDR: what is it, and what should you pick?"
 back = "Output slew rate (edge speed). Pick the lowest that works: faster edges mean more EMI and ringing."
 
 [[card]]
+priority = 3
+front = "Alternate function: which two settings select it, and where do you find the AF number?"
+back = "MODER = 10 for the pin, and the AF number (0-15) in AFRL (pins 0-7) or AFRH (pins 8-15), 4 bits per pin. The number is in the **datasheet's** alternate function table, per pin."
+extra = "In CMSIS: `GPIOx->AFR[0]` and `AFR[1]`. Example: USART2_TX on PA2 is AF7 on the STM32L4."
+tags = ["mod03"]
+
+[[card]]
+front = "GPIO analog mode (MODER = 11): what does it switch off, and when do you use it?"
+back = "Output buffer, Schmitt-trigger input and pulls are all off (IDR reads 0). Use it for ADC/comparator pins and for unused pins: a floating digital input can draw current, an analog one can't."
+extra = "Most STM32L4 pins reset to analog."
+
+[[card]]
+front = "In output mode, ODR says 1 but IDR says 0. What does that tell you?"
+back = "ODR is what you asked for; IDR is the real pin level (the input stays on in output mode). Something is pulling the pin down: a short, too much load, or an open-drain pin with no pull-up."
+
+[[card]]
+front = "Why write a pin's output level before switching MODER to output?"
+back = "So the pin starts driving the level you want. Otherwise it may glitch to the old ODR value for a moment, which matters for chip selects and enable lines."
+priority = 3
+
+[[card]]
+front = "GPIOx_LCKR: what does a lock freeze, and what still works?"
+back = "Freezes the pin's MODER, OTYPER, OSPEEDR, PUPDR and AF settings until the next reset. ODR/BSRR still work, so the output can still change."
+extra = "Needs a key sequence: write LCKK=1, LCKK=0, LCKK=1 (same pin mask each time), then read."
+priority = 3
+
+[[card]]
 guid = "sO~w?$mCM4"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Active-low"
@@ -98,3 +137,86 @@ extra = "Often marked with a bar or an n prefix: nRESET, CS̄."
 guid = "PteZ1$#&i("  # permanent Anki ID: don't edit or copy
 front = "How much current can an STM32 GPIO pin drive?"
 back = "About 20 mA absolute max per pin (and a total limit for the chip). Plan for a few mA. Use a transistor for anything bigger."
+
+[[card]]
+priority = 3
+front = "STM32L4 internal pull-up: rough value, and when is it too weak?"
+back = "About 40 kΩ (wide tolerance). Fine for a button; too weak for fast open-drain buses like 400 kHz I2C, which need external pull-ups of a few kΩ."
+extra = "Current through a pull-up held low = VDD / R: 3.3 V / 10 kΩ = 0.33 mA."
+
+[[card]]
+front = "When do you need an external pull-down (or pull-up) instead of the internal one?"
+back = "When the level matters during reset and before firmware runs, e.g. keeping a motor driver or MOSFET gate off at power-up. Internal pulls are off until software enables them."
+
+[[card]]
+front = "5 V on a five-volt tolerant (FT) pin: what conditions apply?"
+back = "The chip must be powered, the pin must not be in analog mode, and the internal pull-up must be off. An FT pin can't drive 5 V: use open-drain with an external pull-up to 5 V."
+extra = "FT pins are marked in the datasheet pin table; not every pin is FT."
+priority = 3
+
+[[card]]
+front = "Button to GND with the internal pull-up: what does the pin read released and pressed, and which edge marks the press?"
+back = "Released: 1 (pull-up). Pressed: 0 (shorted to GND), so active low. The press is the **falling** edge."
+priority = 2
+tags = ["mod03"]
+
+[[card]]
+front = "EXTI pending bit (PR1): how do you clear it, and what happens if you don't?"
+back = "Write 1 to its bit. If the handler doesn't clear it, the interrupt fires again as soon as the handler returns."
+extra = "`HAL_GPIO_EXTI_IRQHandler()` clears it before calling `HAL_GPIO_EXTI_Callback()`."
+priority = 3
+tags = ["mod03"]
+
+[[card]]
+front = "Why can't PA12 and PB12 both have EXTI interrupts?"
+back = "EXTI line n takes pin n from one port only, chosen in SYSCFG_EXTICR. Both pins need line 12."
+priority = 2
+tags = ["mod03"]
+
+[[card]]
+priority = 3
+front = "STM32L412 EXTI vectors: which lines share one?"
+back = "Lines 0-4 each have their own (EXTI0..EXTI4). Lines 5-9 share EXTI9_5_IRQn; lines 10-15 share EXTI15_10_IRQn, so the handler must check which pin fired."
+extra = "Module 3's button on PA12 arrives through EXTI15_10_IRQHandler."
+tags = ["mod03"]
+
+[[card]]
+priority = 3
+front = "SYSCFG: what is it for in EXTI setup, and what's the classic mistake?"
+back = "SYSCFG_EXTICR1..4 choose which port feeds each EXTI line 0-15. Its clock (SYSCFGEN in RCC_APB2ENR) must be on, or the writes are ignored and every line stays on port A."
+extra = "CubeMX enables it in HAL_MspInit()."
+
+[[card]]
+front = "How do you get an interrupt on any change of an STM32 pin, and how does the handler know which edge it was?"
+back = "Enable both the rising (RTSR1) and falling (FTSR1) trigger for its EXTI line. Read the pin (IDR) in the handler to see the new level."
+priority = 3
+
+[[card]]
+front = "Software debounce in one sentence"
+back = "Sample the input regularly and accept a new state only after it has stayed the same for the debounce time (often 10-20 ms)."
+extra = "Timing with `(now - changed_at) >= DEBOUNCE_MS` on unsigned ticks stays correct when the counter wraps."
+
+[[card]]
+priority = 3
+front = "Button matrix: pins for R rows x C columns, and what is ghosting?"
+back = "R + C pins for R x C keys. Ghosting: three pressed keys at corners of a rectangle make the fourth look pressed. A diode per key fixes it."
+
+[[card]]
+front = "Keypad scanning: why drive the rows open-drain (or as inputs when inactive)?"
+back = "With push-pull rows, two keys pressed in one column connect a row driven low to a row driven high: a short between outputs."
+priority = 3
+
+[[card]]
+front = "Charlieplexing: how many LEDs from n pins, and what makes it work?"
+back = "n(n - 1). Each pin can be high, low or high-impedance (input); one LED is lit at a time and the display is multiplexed fast."
+priority = 3
+
+[[card]]
+front = "Bit-banging: what is it, and what does it cost?"
+back = "Doing a protocol by toggling GPIOs in software. Costs CPU time, has timing jitter from interrupts, and is slower than a peripheral."
+priority = 3
+
+[[card]]
+front = "Board pinout vs chip pinout: which document is each in?"
+back = "Board (which header pin, LED or chip is wired to which MCU pin): the board user manual (UM1956 for Nucleo-32). Chip (package pins, FT, alternate functions): the MCU datasheet."
+priority = 3
