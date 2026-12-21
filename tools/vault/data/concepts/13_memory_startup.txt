@@ -24,10 +24,10 @@ Minimum Stack Size | _Min_Stack_Size: the stack space the linker script reserves
 Minimum Heap Size | _Min_Heap_Size: the heap space the linker script reserves. | Heap Section
 Region Overflow Error | A linker error: the code or data no longer fits in FLASH or RAM. | Map File; Flash Usage
 # Startup
-Startup Code | Runs before main(): sets the stack pointer, copies .data, zeroes .bss, calls SystemInit and C++ constructors, then main. | Reset Handler; Startup File
+Startup Code | Runs before main(): sets the stack pointer, calls SystemInit, copies .data, zeroes .bss, runs C++ constructors, then main. | Reset Handler; Startup File
 Startup File | startup_stm32l412xx.s: the vector table and Reset_Handler in assembly. | Startup Code; Vector Table
 Reset Handler | The first code to run after reset; it does the startup work and calls main. | Startup Code; Reset Exception
-SystemInit | CMSIS function called at startup to set up the FPU and the basic clock before main. | Startup Code; Clock Configuration
+SystemInit | CMSIS function called at startup, before main, to enable the FPU and optionally move the vector table. On STM32L4 it does not set up the clocks. | Startup Code; Clock Configuration
 Default Handler | A weak catch-all handler for every interrupt you didn't write a handler for. It usually loops forever. | Weak Symbol; Vector Table
 Reset | Bringing the chip to a known starting state. | Power-On Reset; Reset Cause
 Power-On Reset {POR} | The reset generated when power is first applied. | Reset; Brown-Out Reset

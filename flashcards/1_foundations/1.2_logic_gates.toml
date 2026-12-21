@@ -65,6 +65,7 @@ back = "Inversion (NOT) at that input or output"
 tags = ["logic", "digital"]
 
 [[card]]
+priority = 3
 guid = "h`B&Pb^PxK"  # permanent Anki ID: don't edit or copy
 front = "Which gates are 'universal'?"
 back = "NAND and NOR. Either one alone can implement any logic function."
@@ -83,6 +84,7 @@ back = "`~a & ~b`"
 tags = ["logic", "digital"]
 
 [[card]]
+priority = 3
 guid = "w+CHu=>;M["  # permanent Anki ID: don't edit or copy
 front = "XOR truth table"
 back = '''

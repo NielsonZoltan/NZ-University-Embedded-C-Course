@@ -41,7 +41,7 @@ Every card is tagged `p1`, `p2` or `p3`:
 
 - **p1: know it cold.** Rote facts you use every day: hex/binary, bit operations, type sizes, the memory map, GPIO registers. Aim for instant recall.
 - **p2: understand it.** You can explain it, given a moment to think.
-- **p3: reference.** Worth seeing once, or for depth.
+- **p3: reference.** Things you would look up. Searchable, not reviewed (sync with `--suspend-reference`).
 
 **To cram only the essentials:** in Anki, go to Tools → Create Filtered Deck, and set the search to
 `deck:"NZ Embedded C" tag:p1`.
