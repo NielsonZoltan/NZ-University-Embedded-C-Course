@@ -32,7 +32,7 @@ tags = ["comms"]
 
 [[card]]
 guid = "w>$&SDRxaG"  # permanent Anki ID: don't edit or copy
-priority = 1
+priority = 3
 front = "Two most common UART baud rates"
 back = "9600 and 115200"
 

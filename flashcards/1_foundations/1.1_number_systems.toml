@@ -225,7 +225,7 @@ extra = "`(x >> 4) & 0x0F` gets the high nibble as a number 0-15."
 [[card]]
 guid = "y9dxJb2[fh"  # permanent Anki ID: don't edit or copy
 reverse = false
-priority = 2
+priority = 3
 front = "What bit patterns are `0xAA` and `0x55`?"
 back = "`0xAA` = `1010 1010`, `0x55` = `0101 0101`"
 extra = "Alternating bits: common test patterns for memory and buses."

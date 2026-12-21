@@ -52,6 +52,7 @@ extra = "Read right to left: \"p is a const pointer to uint8_t\"."
 tags = ["c", "gotchas", "mod02"]
 
 [[card]]
+priority = 3
 guid = "ME<=#t3tm="  # permanent Anki ID: don't edit or copy
 front = "Declare a type for a pointer to a function taking `uint8_t` and returning `void`"
 back = "`typedef void (*cb_t)(uint8_t);`"

@@ -3,6 +3,7 @@ description = "Component operating profiles and what to compare when choosing pa
 priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
 
 [[card]]
+priority = 3
 guid = "I_qWLo^x,U"  # permanent Anki ID: don't edit or copy
 front = "Resistor: what to compare when choosing one?"
 back = "Resistance, tolerance (1%/5%), power rating, voltage rating, temp coefficient (ppm/°C), package size."
@@ -10,6 +11,7 @@ extra = "P = I²R. Derate to about 50% of the power rating."
 tags = ["components", "hardware"]
 
 [[card]]
+priority = 3
 guid = "L$3tzLE#+{"  # permanent Anki ID: don't edit or copy
 front = "Capacitor: key specs to compare?"
 back = "Capacitance, voltage rating, dielectric (C0G/X7R/Y5V/electrolytic), ESR, temperature range, tolerance, package."
@@ -47,6 +49,7 @@ priority = 3
 tags = ["components", "hardware"]
 
 [[card]]
+priority = 3
 guid = "Au;p=9CwOy"  # permanent Anki ID: don't edit or copy
 front = "Diode: key specs?"
 back = "Forward voltage (Vf), max reverse voltage (Vr/VRRM), forward current (If), reverse leakage, reverse recovery time."
@@ -79,6 +82,7 @@ extra = "Example: (3.3 - 2.0) / 5 mA = 260 Ω"
 tags = ["components", "hardware"]
 
 [[card]]
+priority = 3
 guid = "r&(hGL1aPs"  # permanent Anki ID: don't edit or copy
 front = "MOSFET: key specs to compare?"
 back = "Vds(max), Id, Rds(on) at YOUR Vgs, Vgs(th), gate charge Qg, Vgs(max), package/thermal resistance."
@@ -97,6 +101,7 @@ back = "N-ch: low-side switch (between load and GND), lower Rds(on) and cheaper.
 tags = ["components", "hardware"]
 
 [[card]]
+priority = 3
 guid = "l0wy!2#Ek9"  # permanent Anki ID: don't edit or copy
 front = "BJT: key specs?"
 back = "hFE (gain), Vce(sat), Ic(max), Vceo(max), power dissipation."
@@ -116,6 +121,7 @@ back = "LDO: simple, quiet, cheap, but burns (Vin-Vout)*I as heat. Buck: efficie
 tags = ["components", "hardware"]
 
 [[card]]
+priority = 3
 guid = "kbG?j`I}GI"  # permanent Anki ID: don't edit or copy
 front = "LDO: key specs?"
 back = "Dropout voltage, max output current, quiescent current (Iq), PSRR, output accuracy, stability requirements (output cap/ESR), thermal."
@@ -129,6 +135,7 @@ extra = "5 V to 3.3 V at 300 mA = 0.51 W. Check the package θJA. Ignores the LD
 tags = ["components", "hardware"]
 
 [[card]]
+priority = 3
 guid = "CdNdV}4qEo"  # permanent Anki ID: don't edit or copy
 front = "Switching regulator: key specs?"
 back = "Vin range, Iout, efficiency at YOUR load, switching frequency, Iq/light-load mode, ripple, required external parts."
@@ -171,6 +178,7 @@ priority = 3
 tags = ["components", "hardware"]
 
 [[card]]
+priority = 3
 guid = "j8:8dAaRPR"  # permanent Anki ID: don't edit or copy
 front = "Microcontroller: what to compare?"
 back = "Core and clock speed, flash/RAM, peripherals and their counts, pin count/package, supply voltage, power modes, toolchain/ecosystem, price/availability."

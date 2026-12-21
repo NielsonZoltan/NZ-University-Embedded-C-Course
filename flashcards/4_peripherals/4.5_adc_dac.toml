@@ -46,6 +46,7 @@ front = "Simplest way to smooth a noisy ADC reading"
 back = "Average N samples (moving average). Using N a power of 2 lets you divide with a shift."
 
 [[card]]
+priority = 3
 guid = "pm}7{5zHS8"  # permanent Anki ID: don't edit or copy
 front = "DAC code for an output voltage V (12-bit)"
 back = "code = V / Vref × 4095"

@@ -31,6 +31,7 @@ extra = "`int a = 5; int b = a++;` gives b=5, a=6"
 tags = ["c", "operators", "mod01"]
 
 [[card]]
+priority = 3
 guid = "IeR:c<7)cv"  # permanent Anki ID: don't edit or copy
 front = "List the 6 relational operators"
 back = "`==`  `!=`  `>`  `<`  `>=`  `<=`"
@@ -142,7 +143,7 @@ tags = ["c", "operators", "mod01"]
 guid = "r%LwdQnsuq"  # permanent Anki ID: don't edit or copy
 front = "`sizeof` returns what type? Is it evaluated at runtime?"
 back = "`size_t`. Compile time (except for VLAs)."
-priority = 2
+priority = 3
 tags = ["c", "operators", "mod01"]
 
 [[card]]
@@ -191,7 +192,7 @@ tags = ["c", "operators", "mod01"]
 
 [[card]]
 guid = "Fj5i]IX62{"  # permanent Anki ID: don't edit or copy
-priority = 2
+priority = 3
 front = "C operator precedence, highest to lowest (main groups)"
 back = "postfix `() [] -> ++`\nunary `! ~ * & (cast) sizeof`\n`* / %`\n`+ -`\n`<< >>`\n`< <= > >=`\n`== !=`\n`&` then `^` then `|`\n`&&` then `||`\n`?:`\nassignment `= += ...`\ncomma"
 extra = "The traps: bitwise & ^ | are BELOW ==. Shifts are below + and -."

@@ -41,9 +41,9 @@ tags = ["mod07"]
 
 [[card]]
 guid = "n&L!:0NIK!"  # permanent Anki ID: don't edit or copy
-front = "Startup code"
-back = "Runs before `main()`: sets the stack pointer, calls SystemInit, copies .data, zeroes .bss, runs C++ constructors, then calls main."
-extra = "On STM32L4, SystemInit only turns on the FPU (and can move the vector table). The clocks are set later, by `SystemClock_Config()` in main."
+front = "What must happen before `main()` for your globals to hold the right values?"
+back = "Startup code copies the initial values of `.data` from flash to RAM and clears `.bss` to zero."
+extra = "RAM holds garbage at power-up. Startup also sets the stack pointer and calls SystemInit; on STM32L4 the clocks are set later, by `SystemClock_Config()` in main."
 tags = ["mod07"]
 
 [[card]]
@@ -60,27 +60,35 @@ tags = ["mod08"]
 # ---- added in the reorganisation ----
 
 [[card]]
+guid = "pi`9*W3iHi"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "On an STM32, pointers hold `0x0800 1234`, `0x2000 0400` and `0x4800 0014`. What does each point at?"
+back = "Flash (code and constants), RAM (variables), and a peripheral register."
+extra = "Recognising the region is the quick check when a HardFault or a debugger shows you a raw address."
+
+[[card]]
 guid = "FP+!ANp#Dc"  # permanent Anki ID: don't edit or copy
 reverse = true
-priority = 1
+priority = 3
 front = "STM32 address: Flash starts at"
 back = "`0x0800 0000`"
 
 [[card]]
 guid = "egiN!$$b[6"  # permanent Anki ID: don't edit or copy
 reverse = true
-priority = 1
+priority = 3
 front = "STM32 address: SRAM starts at"
 back = "`0x2000 0000`"
 
 [[card]]
 guid = "gg=Y3G>.Wd"  # permanent Anki ID: don't edit or copy
 reverse = true
-priority = 1
+priority = 3
 front = "STM32 address: peripheral registers start at"
 back = "`0x4000 0000`"
 
 [[card]]
+priority = 3
 guid = "sBEzc6-,%I"  # permanent Anki ID: don't edit or copy
 reverse = true
 front = "Cortex-M address: core peripherals (NVIC, SysTick) at"
@@ -101,11 +109,12 @@ extra = "A stack overflow silently overwrites whatever sits below it."
 
 [[card]]
 guid = "v~nbM2Das6"  # permanent Anki ID: don't edit or copy
-priority = 1
+priority = 3
 front = "First two entries of the Cortex-M vector table?"
 back = "[0] the initial stack pointer value\n[1] the address of the Reset_Handler"
 
 [[card]]
+priority = 3
 guid = "cF<uZny;@("  # permanent Anki ID: don't edit or copy
 front = "Cortex-M4: word size, endianness, instruction set?"
 back = "32-bit, little-endian, Thumb-2"
@@ -127,6 +136,7 @@ front = "Flash wait states"
 back = "Flash is slower than the CPU at high clock speeds, so the CPU waits extra cycles to read it. Raise the wait states BEFORE raising the clock."
 
 [[card]]
+priority = 3
 guid = "d>Z{*$[+1:"  # permanent Anki ID: don't edit or copy
 front = "Where are the stack and heap sizes set in an STM32 project?"
 back = "In the linker script (`_Min_Stack_Size`, `_Min_Heap_Size` in CubeIDE projects)."

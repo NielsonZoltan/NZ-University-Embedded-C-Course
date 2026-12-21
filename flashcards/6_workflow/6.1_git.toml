@@ -20,6 +20,7 @@ front = "Create and switch to a new branch"
 back = "`git switch -c my-branch` (older: `git checkout -b my-branch`)"
 
 [[card]]
+priority = 3
 guid = "vue0jp$d~>"  # permanent Anki ID: don't edit or copy
 front = "See history compactly"
 back = "`git log --oneline`"

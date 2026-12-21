@@ -42,6 +42,7 @@ priority = 1
 tags = ["c", "practices"]
 
 [[card]]
+priority = 3
 guid = "Aq~G+v1TXX"  # permanent Anki ID: don't edit or copy
 front = "Pattern: give a macro a default that the build can override"
 back = '''
@@ -55,6 +56,7 @@ extra = "Override from a config header or with `gcc -DUART_BAUD=9600`."
 tags = ["c", "practices"]
 
 [[card]]
+priority = 3
 guid = "Bh8,1fgnhM"  # permanent Anki ID: don't edit or copy
 front = "How do you define a macro from the compiler command line?"
 back = "`-DNAME` (defined as 1) or `-DNAME=value`"
@@ -62,12 +64,14 @@ extra = "In STM32CubeIDE: Project Properties > C/C++ Build > Settings > Preproce
 tags = ["c", "practices"]
 
 [[card]]
+priority = 3
 guid = "m0-UifX(pS"  # permanent Anki ID: don't edit or copy
 front = "`#error` is used for?"
 back = "Stopping the build with a message, e.g. in the `#else` of an `#if/#elif` chain when no valid option was set."
 tags = ["c", "practices"]
 
 [[card]]
+priority = 3
 guid = "Fy81@G)Qrs"  # permanent Anki ID: don't edit or copy
 front = "Pattern: a debug log macro that compiles to nothing when off"
 back = '''
@@ -114,16 +118,19 @@ front = "Why wrap multi-statement macros in `do { ... } while (0)`?"
 back = "So the macro acts like a single statement: it works inside an if/else without braces, and it needs a semicolon after it."
 
 [[card]]
+priority = 3
 guid = "OSSRl7b[;6"  # permanent Anki ID: don't edit or copy
 front = "`#pragma once`"
 back = "A non-standard but widely supported replacement for include guards."
 
 [[card]]
+priority = 3
 guid = "GxYo|k/ZX%"  # permanent Anki ID: don't edit or copy
 front = "`static_assert` (C11)"
 back = "A compile-time check: `static_assert(sizeof(Packet) == 8, \"Packet size changed\");` The build fails if it's false."
 
 [[card]]
+priority = 3
 guid = "GGesONhj_M"  # permanent Anki ID: don't edit or copy
 front = "`__FILE__`, `__LINE__`, `__func__`"
 back = "The current file name, line number, and function name. Useful in error and log macros."
