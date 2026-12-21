@@ -46,7 +46,7 @@ Welcome to Module 5 of the NZ Embedded C Course. This module covers two key seri
 
 ## 🏁 Done when
 
-You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+You're finished with this module when you can do these without AI (looking up exact names and values is fine), not when you've spent a set amount of time on it.
 
 - [ ] Explain SPI modes (CPOL/CPHA) and which edge data is sampled on
 - [ ] Explain I2C start/stop, the address byte, and ACK/NACK

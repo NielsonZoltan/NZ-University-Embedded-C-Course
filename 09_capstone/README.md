@@ -46,7 +46,7 @@ Design a firmware application that meets the following goals:
 
 ## 🏁 Done when
 
-You're finished with this module when you can do these without notes or AI, not when you've spent a set amount of time on it.
+You're finished with this module when you can do these without AI (looking up exact names and values is fine), not when you've spent a set amount of time on it.
 
 - [ ] The capstone works, built mostly by you
 - [ ] You've written up one bug you hit, and how you found it
