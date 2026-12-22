@@ -4,7 +4,7 @@
 Peripheral | A hardware block on the MCU beside the CPU (GPIO, UART, timer, ADC), controlled through memory-mapped registers. | Memory-Mapped Register; STM32L412 Register Map
 Peripheral Initialisation Sequence | Enable the clock, configure pins, configure the peripheral, enable its interrupt, then start it. | Peripheral Clock Enable
 Status Register (peripheral) | A register of flags reporting a peripheral's state and events. | Interrupt Flag
-Control Register | A register of settings that configure a peripheral. | Memory-Mapped Register
+Control Register (peripheral) | A memory-mapped register whose fields configure how a peripheral operates, such as the GPIO port mode register. | Memory-Mapped Register; Status Register (peripheral); GPIO Mode
 Data Register | The register you read received data from or write data to send. | Memory-Mapped Register
 Reset Value | A register's value after reset, given in the reference manual. | Memory-Mapped Register
 Reserved Bits | Register bits with no function. Keep them at their reset value: read-modify-write. | Read-Modify-Write

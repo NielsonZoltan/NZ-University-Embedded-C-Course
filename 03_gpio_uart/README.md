@@ -2,6 +2,8 @@
 
 Welcome to Module 3 of the NZ Embedded C Course. In this module, you will work with STM32CubeIDE and the NUCLEO-32 STM32L412KB board to build real firmware, interact with GPIO, and send data over UART.
 
+Start with the [reference-manual lab](gpio-reference-manual-lab.md) before configuring GPIO in the module project below. It uses the same onboard LED as Task 1.
+
 ---
 
 ## 🛠️ Development Environment Setup
@@ -57,6 +59,7 @@ Welcome to Module 3 of the NZ Embedded C Course. In this module, you will work w
 
 You're finished with this module when you can do these without AI (looking up exact names and values is fine), not when you've spent a set amount of time on it.
 
+- [ ] Use the STM32L412 datasheet and reference manual to configure PB3, then match your register and LED predictions against the board and CubeMX output
 - [ ] Blink an LED, and toggle it from a button interrupt, without copying the examples
 - [ ] Explain why the button is set to pull-up with a falling-edge trigger
 - [ ] Say why your code has to go between the `USER CODE` markers

@@ -1,7 +1,7 @@
 ---
 tags: [index, c-memory]
 status: index
-gen: 5a1d46023555
+gen: c91a206ad2f9
 ---
 # C Pointers Memory and Data - Index
 
@@ -50,7 +50,7 @@ Pointers, arrays, strings, structs and where variables live. This is the part of
 - [[Opaque Type]]: A struct declared in a header but defined only in its .c file, hiding its internals
 
 ## Storage
-- [[Scope]]: Where in the code a name can be seen: block, file or function prototype
+- [[Scope (C)]]: The region of C source in which an identifier is visible
 - [[Lifetime]]: How long an object exists: automatic, static, allocated or thread
 - [[Automatic Storage]]: Local variables: created when the block is entered, gone when it ends; usually on the stack
 - [[Static Storage]]: Objects that exist for the whole run: globals and static variables, in .data or .bss
