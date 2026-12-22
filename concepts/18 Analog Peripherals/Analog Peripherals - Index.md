@@ -1,7 +1,7 @@
 ---
 tags: [index, analog]
 status: index
-gen: 98d7605a9de7
+gen: 0423d9d23145
 ---
 # Analog Peripherals - Index
 
@@ -14,7 +14,7 @@ Turning voltages into numbers and back. Module 6 of the course.
 - [[ADC Resolution]]: The number of bits: 12 bits gives 4096 steps; one LSB is Vref / 4096
 - [[ADC Reference Voltage]]: The voltage that full scale corresponds to
 - [[VREFINT]]: The internal reference voltage channel, used to work out the real VDDA
-- [[ADC Raw to Volts]]: volts = raw × Vref / 4095 (or 4096): widen to 32 bits before multiplying
+- [[ADC Raw to Volts]]: volts = raw × Vref / 4096 for a 12-bit ADC: widen to 32 bits before multiplying
 - [[ADC Channel]]: One analog input the ADC can select
 - [[ADC Sample Time]]: How long the ADC's sampling capacitor connects to the input
 - [[ADC Conversion Time]]: Sample time plus about 12.5 cycles for 12 bits

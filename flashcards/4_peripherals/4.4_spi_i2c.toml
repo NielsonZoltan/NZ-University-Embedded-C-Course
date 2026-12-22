@@ -60,7 +60,7 @@ extra = "HAL wants the shifted address: `HAL_I2C_Master_Transmit(&hi2c1, 0x48 <<
 guid = "wgMnRD@sqb"  # permanent Anki ID: don't edit or copy
 front = "Why can an I2C pull-up be neither too big nor too small?"
 back = "Too big: the bus capacitance charges slowly, so edges are too slow for the clock. Too small: the devices can't sink enough current to pull the line properly low."
-extra = "Choose a resistance that meets the rise-time limit with your bus capacitance and keeps low-level sink current within ratings."
+extra = "4.7 kΩ is a common start; lower (e.g. 2.2 kΩ) for 400 kHz or long buses. Then choose a resistance that meets the rise-time limit with your bus capacitance and keeps low-level sink current within ratings."
 
 [[card]]
 guid = "n!K$Ov,=}-"  # permanent Anki ID: don't edit or copy
