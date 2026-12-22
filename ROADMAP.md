@@ -42,9 +42,9 @@ One short section per module README: the concept, a code snippet, and one "predi
 
 In priority order. Each one could be a new module or slot into an existing one.
 
-1. **Reading the reference manual and datasheet.** The most important skill in the field, and not
-   yet practised directly. Exercise: configure a peripheral using only the reference manual,
-   then compare with what CubeMX generates.
+1. **Reading the reference manual and datasheet.** Available in Module 3 as the
+   [GPIO reference-manual lab](03_gpio_uart/gpio-reference-manual-lab.md). Configure one pin
+   from the manufacturer documentation, then compare with what CubeMX generates.
 2. **Debugging.** Breakpoints, watch windows, the HardFault handler, reading a call stack; using
    a logic analyzer on the module 5 SPI/I2C buses.
 3. **DMA.** Mentioned throughout, but no module has a task on it. UART RX through DMA into a ring buffer.

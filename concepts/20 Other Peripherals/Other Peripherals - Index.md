@@ -1,7 +1,7 @@
 ---
 tags: [index, peripherals]
 status: index
-gen: 81234e2cae5b
+gen: c077ffe26f37
 ---
 # Other Peripherals - Index
 
@@ -11,7 +11,7 @@ DMA, watchdogs, the RTC, flash programming and the smaller helpers. Each links t
 - [[Peripheral]]: A hardware block on the MCU beside the CPU (GPIO, UART, timer, ADC), controlled through memory-mapped registers
 - [[Peripheral Initialisation Sequence]]: Enable the clock, configure pins, configure the peripheral, enable its interrupt, then start it
 - [[Status Register (peripheral)]]: A register of flags reporting a peripheral's state and events
-- [[Control Register]]: A register of settings that configure a peripheral
+- [[Control Register (peripheral)]]: A memory-mapped register whose fields configure how a peripheral operates, such as the GPIO port mode register
 - [[Data Register]]: The register you read received data from or write data to send
 - [[Reset Value]]: A register's value after reset, given in the reference manual
 - [[Reserved Bits]]: Register bits with no function

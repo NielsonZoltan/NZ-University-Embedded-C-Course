@@ -2,7 +2,7 @@
 tags: [concept, c-memory, group-storage]
 status: stub
 aliases: ["storage duration"]
-gen: 1173fb29023b
+gen: 8760bd889a17
 ---
 # Lifetime
 
@@ -16,7 +16,7 @@ How long an object exists: automatic, static, allocated or thread.
 
 
 ## Related
-- [[Scope]]
+- [[Scope (C)]]
 - [[C Pointers Memory and Data - Index]]
 
 ## Check yourself
