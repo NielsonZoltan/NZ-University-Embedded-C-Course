@@ -51,6 +51,8 @@ You can bring up a peripheral and debug it when it doesn't work.
 - [ ] Explain UART framing, SPI modes (CPOL/CPHA), and I2C addressing with ACK/NACK
 - [ ] Explain what happens between reset and `main()` (vector table, .data copy, .bss zeroing)
 - [ ] Use breakpoints, watch variables, and step through code in the debugger
+- [ ] Bring up an unfamiliar board one step at a time, and say what each step proves
+- [ ] Choose between loading a program and loading only its symbols
 - [ ] Find the register you need in the reference manual, starting from the peripheral name
 
 **Test:** take any example from modules 3 to 6 and explain every line out loud, including why each

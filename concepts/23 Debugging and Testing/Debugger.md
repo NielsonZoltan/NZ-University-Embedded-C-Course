@@ -1,7 +1,7 @@
 ---
 tags: [concept, debugging, group-debug-hardware]
 status: stub
-gen: c1670c0acc0a
+gen: 68f5374fbb48
 ---
 # Debugger
 
@@ -15,6 +15,7 @@ A tool that halts, steps and inspects a running program: GDB with a probe, or th
 
 
 ## Related
+- [[First Bring-Up with a Debugger]]
 - [[GDB]]
 - [[Debug Probe]]
 - [[Debugging and Testing - Index]]

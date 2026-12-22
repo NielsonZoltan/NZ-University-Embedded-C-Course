@@ -39,7 +39,7 @@ The path through firmware programming, in learning order. Every base concept alr
 - [[STM32 Ecosystem - Index|STM32 ecosystem]]: [[STM32CubeIDE]], [[STM32CubeMX]], [[HAL vs LL vs CMSIS]], [[Reference Manual]]. Every driver function: [[HAL Drivers Index]], [[LL Drivers Index]], [[CMSIS-Core Functions Index]]
 - [[Embedded Software Design - Index|Embedded software design]]: [[Super Loop]], [[State Machine]], [[Ring Buffer]], [[Device Driver]], [[Error Handling]]
 - [[Data Structures and Algorithms - Index|Data structures and algorithms]]: [[Queue (data structure)]], [[Memory Pool]], [[Binary Search]]
-- [[Debugging and Testing - Index|Debugging and testing]]: [[Debugger]], [[Breakpoint]], [[Watchpoint]], [[HardFault Analysis]], [[Logic Analyzer]], [[Unit Testing]]. Every gdb command: [[GDB Commands - Breakpoints]], [[GDB Commands - Data]], [[GDB Commands - Running]]
+- [[Debugging and Testing - Index|Debugging and testing]]: start with [[First Bring-Up with a Debugger]] and [[Debug Connections]], then [[Debugger]], [[Breakpoint]], [[Watchpoint]], [[HardFault Analysis]], [[Logic Analyzer]], [[Unit Testing]]. Every gdb command: [[GDB Commands - Breakpoints]], [[GDB Commands - Data]], [[GDB Commands - Running]]
 
 ## 6. Beyond the course
 - [[RTOS - Index|RTOS]]: [[Task]], [[Mutex]], [[Message Queue]], [[Priority Inversion]], [[FreeRTOS]]

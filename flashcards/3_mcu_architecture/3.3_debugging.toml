@@ -10,9 +10,40 @@ back = "Serial Wire Debug: ARM's 2-wire debug and programming interface. SWDIO (
 extra = "JTAG does the same job with more pins: TCK, TMS, TDI, TDO."
 
 [[card]]
+guid = "CC;p4U)>hP"  # permanent Anki ID: don't edit or copy
+front = "Why wire NRST to the debug connector when SWD works without it?"
+back = "So the probe can connect under reset: hold the chip before its firmware can take over the SWD pins or go to sleep."
+
+[[card]]
+guid = "b[XrIqqg9p"  # permanent Anki ID: don't edit or copy
+front = "The board is powered but the probe finds no target. Which connector wire is easy to forget besides ground?"
+back = "The target voltage reference. On most probes it's an input that tells the probe your logic level, not a supply."
+
+[[card]]
+guid = "xzs34*l.$E"  # permanent Anki ID: don't edit or copy
+front = "SWO vs RTT for live printf?"
+back = "SWO: one extra pin, and the speed must match the chip's clock. RTT: no extra pin, the probe reads a RAM buffer over SWD while the core runs."
+
+[[card]]
 guid = "lCSN0el.%="  # permanent Anki ID: don't edit or copy
 front = "ST-LINK"
 back = "ST's debug probe. It's built into Nucleo boards and also provides a virtual COM port (USB serial) for UART."
+
+[[card]]
+guid = "eRTIE*CG}c"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Load program vs load symbols only?"
+back = "Load program writes the code to the chip and gives the debugger its names. Symbols only gives the names and leaves the chip untouched, so use it to inspect a board that's already running."
+
+[[card]]
+guid = "d,E+Dkvvy0"  # permanent Anki ID: don't edit or copy
+front = "First power-up of a new board: why read the chip's ID before loading any code?"
+back = "It proves power, ground, the debug wires and a living chip, with none of your code involved."
+
+[[card]]
+guid = "g=U6/wm*DN"  # permanent Anki ID: don't edit or copy
+front = "It runs with the probe attached but not on its own. What do you check besides timing?"
+back = "Boot mode (some chips boot differently with a probe attached) and semihosting, which waits for a debugger."
 
 [[card]]
 guid = "MWhI^$Is8A"  # permanent Anki ID: don't edit or copy

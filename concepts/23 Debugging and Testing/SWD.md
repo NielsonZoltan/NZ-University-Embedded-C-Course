@@ -2,7 +2,7 @@
 tags: [concept, debugging, group-debug-hardware]
 status: stub
 aliases: ["serial wire debug"]
-gen: b1ecfe015c43
+gen: fc7a874d680c
 ---
 # SWD
 
@@ -16,6 +16,7 @@ ARM's 2-wire debug interface: SWDIO and SWCLK (plus GND and usually NRST).
 
 
 ## Related
+- [[Debug Connections]]
 - [[Debug Probe]]
 - [[JTAG]]
 - [[Debugging and Testing - Index]]

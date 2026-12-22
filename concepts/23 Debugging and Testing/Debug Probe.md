@@ -1,7 +1,7 @@
 ---
 tags: [concept, debugging, group-debug-hardware]
 status: stub
-gen: 158bc9b0b94c
+gen: 03d4d572f025
 ---
 # Debug Probe
 
@@ -17,6 +17,7 @@ Hardware connecting the PC to the chip's debug port: ST-LINK, J-Link, CMSIS-DAP.
 ## Related
 - [[ST-LINK]]
 - [[SWD]]
+- [[Debug Connections]]
 - [[Debugging and Testing - Index]]
 
 ## Check yourself

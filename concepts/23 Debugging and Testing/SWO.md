@@ -1,7 +1,7 @@
 ---
 tags: [concept, debugging, group-debug-hardware]
 status: stub
-gen: a25cd858035f
+gen: d60c4129a346
 ---
 # SWO
 
@@ -15,6 +15,7 @@ Serial wire output: a one-pin trace channel for ITM printf and profiling data.
 
 
 ## Related
+- [[Debug Connections]]
 - [[ITM]]
 - [[Retargeting printf]]
 - [[Debugging and Testing - Index]]
