@@ -20,7 +20,7 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc) {
                 sum += adc_buffer[i];
             }
             float avg = sum / (float)BUFFER_SIZE;
-            float voltage = (avg * 3.3f) / 4095.0f;
+            float voltage = (avg * 3.3f) / 4096.0f;  // one step is Vref / 4096
             char msg[64];
             snprintf(msg, sizeof(msg), "ADC Filtered Avg: %.2f V\r\n", voltage);
             HAL_UART_Transmit(&huart2, (uint8_t *)msg, strlen(msg), HAL_MAX_DELAY);

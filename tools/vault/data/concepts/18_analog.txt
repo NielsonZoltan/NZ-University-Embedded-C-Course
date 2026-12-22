@@ -7,7 +7,7 @@ Sigma-Delta ADC | An ADC that oversamples with a 1-bit modulator and filters: hi
 ADC Resolution | The number of bits: 12 bits gives 4096 steps; one LSB is Vref / 4096. | ADC; Least Significant Bit
 ADC Reference Voltage {VREF} | The voltage that full scale corresponds to. | Voltage Reference; VREFINT
 VREFINT | The internal reference voltage channel, used to work out the real VDDA. | ADC Reference Voltage; ADC Calibration
-ADC Raw to Volts | volts = raw × Vref / 4095 (or 4096): widen to 32 bits before multiplying. | Fixed-Point Arithmetic
+ADC Raw to Volts | volts = raw × Vref / 4096 for a 12-bit ADC: widen to 32 bits before multiplying. | Fixed-Point Arithmetic
 ADC Channel | One analog input the ADC can select. | ADC; Regular and Injected Channels
 ADC Sample Time | How long the ADC's sampling capacitor connects to the input. High-impedance sources need longer. | Source Impedance; ADC
 ADC Conversion Time | Sample time plus about 12.5 cycles for 12 bits. | ADC Sample Time

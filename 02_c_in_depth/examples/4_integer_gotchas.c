@@ -42,9 +42,9 @@ int main(void)
     //    On a 32-bit MCU the product below fits easily; the classic bug is a
     //    16-bit intermediate. Simulate that with an explicit uint16_t:
     uint16_t raw = 2048;                              // 12-bit ADC reading
-    uint32_t mv  = (uint32_t)raw * 3300 / 4095;       // widen BEFORE multiplying
+    uint32_t mv  = (uint32_t)raw * 3300 / 4096;       // widen BEFORE multiplying
     uint16_t product16 = (uint16_t)(raw * 3300);      // 6,758,400 doesn't fit in 16 bits
-    uint16_t bad = product16 / 4095;
+    uint16_t bad = product16 / 4096;
     printf("7. mv=%lu  wrong=%u\n", (unsigned long)mv, bad);
     return 0;
 }

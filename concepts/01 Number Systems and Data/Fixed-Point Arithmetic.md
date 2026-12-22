@@ -18,7 +18,7 @@ Two rules:
 ```c
 // 12-bit ADC, 3.3 V reference -> millivolts, no floats
 uint16_t adc_to_mv(uint16_t raw) {
-    return (uint16_t)(((uint32_t)raw * 3300u) / 4095u);
+    return (uint16_t)(((uint32_t)raw * 3300u) / 4096u);  // one step is Vref / 4096
 }
 ```
 
@@ -41,7 +41,7 @@ uint16_t adc_to_mv(uint16_t raw) {
 - [[Number Systems and Data - Index]]
 
 ## Check yourself
-- Why does `uint16_t raw = 2048; uint16_t mv = raw * 3300 / 4095;` give the wrong answer when computed in 16 bits?
+- Why does `uint16_t raw = 2048; uint16_t mv = raw * 3300 / 4096;` give the wrong answer when computed in 16 bits?
 - What is 0.5 in Q15? What is −1.0?
 - In `adc_to_mv`, should you divide by 4095 or 4096? Argue both sides.
 
