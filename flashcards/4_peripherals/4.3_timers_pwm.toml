@@ -4,15 +4,15 @@ priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
 
 [[card]]
 guid = "w;8s.:k$@."  # permanent Anki ID: don't edit or copy
-front = "Timer prescaler (PSC) and auto-reload (ARR)"
-back = "PSC divides the input clock. ARR is the count the timer counts up to before it overflows."
-extra = "f_update = f_clk / ((PSC+1) * (ARR+1))"
+front = "An STM32 timer is upcounting periodically. What do PSC and ARR control?"
+back = "PSC divides the input clock by PSC + 1. The counter runs from 0 through ARR, so each period has ARR + 1 counter ticks."
+extra = "With an update on every rollover, f_update = f_clk / ((PSC + 1) × (ARR + 1))."
 tags = ["mod04"]
 
 [[card]]
 guid = "Fxq:NDEjbT"  # permanent Anki ID: don't edit or copy
 front = "PWM and duty cycle"
-back = "Pulse Width Modulation: a fixed-frequency square wave. Duty cycle = on-time / period. On STM32 it is set by CCR relative to ARR."
+back = "Pulse-width modulation varies how much of a period the signal is active. Duty cycle is active time divided by period."
 tags = ["mod04"]
 # ---- added in the reorganisation ----
 
@@ -26,9 +26,9 @@ extra = "The +1 matters: PSC and ARR both count from 0."
 [[card]]
 guid = "8=f%H<SA{"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "PWM duty cycle from the registers"
-back = "duty = CCR / (ARR + 1)"
-extra = "ARR = 999, CCR = 250 gives 25%"
+front = "STM32 edge-aligned, upcounting PWM mode 1: active-high duty from the registers?"
+back = "`CCR / (ARR + 1)` for `CCR ≤ ARR`; above ARR, the output stays active."
+extra = "ARR = 999 and CCR = 250 gives 25%. See ST RM0394, PWM edge-aligned mode."
 
 [[card]]
 guid = "Ic|KxRDbgz"  # permanent Anki ID: don't edit or copy
@@ -38,8 +38,8 @@ back = "On an edge at the pin, the timer copies its counter into a CCR register.
 [[card]]
 guid = "e_^kfJ6XJP"  # permanent Anki ID: don't edit or copy
 front = "Elapsed time across a counter wrap-around"
-back = "`elapsed = now - start;` using unsigned types of the counter's width. Unsigned subtraction wraps correctly."
-extra = "Works with `HAL_GetTick()` too, even after its 49-day rollover."
+back = "Reduce `now - start` to the counter's bit width. For a 16-bit counter, use `(uint16_t)(now - start)` because integer promotion may compute the subtraction in signed `int`."
+extra = "The elapsed interval must be shorter than one full counter period. For a timer reloading below its maximum, use the timer's actual modulus."
 
 [[card]]
 guid = "ND]Ds#?Zu^"  # permanent Anki ID: don't edit or copy

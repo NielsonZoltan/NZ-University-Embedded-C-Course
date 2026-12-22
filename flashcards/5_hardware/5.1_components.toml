@@ -26,14 +26,15 @@ tags = ["components", "hardware"]
 [[card]]
 guid = "s5P_{[Otg/"  # permanent Anki ID: don't edit or copy
 front = "Ceramic capacitor DC bias derating"
-back = "Class II ceramics (X7R/X5R) lose capacitance at applied DC voltage. A 10 µF at its rated voltage may be only 3-5 µF. Check the curve and oversize the voltage rating."
+back = "Many class II ceramic capacitors lose effective capacitance under DC bias. Check the manufacturer's curve for the specific part at the operating voltage."
 tags = ["components", "hardware"]
 
 [[card]]
 guid = "h3n;?<8v^F"  # permanent Anki ID: don't edit or copy
-front = "Why put a 100 nF cap at every IC power pin?"
-back = "Decoupling: supplies fast local current and shunts high-frequency noise to ground. Place it as close to the pin as possible."
+front = "Why place a decoupling capacitor close to an IC supply pin?"
+back = "It supplies transient current locally. Keep the loop through the supply pin, capacitor and return short to limit inductance."
 tags = ["components", "hardware"]
+extra = "Follow the IC's decoupling recommendations for values and placement."
 
 [[card]]
 guid = ")c}yiRf}-"  # permanent Anki ID: don't edit or copy
@@ -91,14 +92,15 @@ tags = ["components", "hardware"]
 [[card]]
 guid = "xx0YV@&A-{"  # permanent Anki ID: don't edit or copy
 front = "'Logic-level' MOSFET"
-back = "Fully on (low Rds(on) is specified) at 3.3-5 V gate drive. Vgs(th) is where it only BARELY turns on, so don't pick by threshold."
+back = "Look for a guaranteed R_DS(on) at the gate-to-source voltage your driver can deliver. V_GS(th) is measured at a small drain current and is not a usable on-state specification."
 tags = ["components", "hardware"]
 
 [[card]]
 guid = "pP=zQfn7|V"  # permanent Anki ID: don't edit or copy
 front = "N-channel vs P-channel MOSFET as a switch"
-back = "N-ch: low-side switch (between load and GND), lower Rds(on) and cheaper. P-ch: high-side switch (between supply and load), simple to drive from GPIO."
+back = "An N-channel FET is easy to drive low-side because its source is near ground. A P-channel FET is convenient high-side because pulling its gate below its source turns it on."
 tags = ["components", "hardware"]
+extra = "Both are controlled by gate voltage relative to source. A high-side P-channel gate may need level shifting and V_GS limiting."
 
 [[card]]
 priority = 3
@@ -117,7 +119,7 @@ tags = ["components", "hardware"]
 [[card]]
 guid = "w5`Aay>M_v"  # permanent Anki ID: don't edit or copy
 front = "LDO vs buck (switching) regulator"
-back = "LDO: simple, quiet, cheap, but burns (Vin-Vout)*I as heat. Buck: efficient (85-95%) but noisy, needs an inductor, and the layout is critical."
+back = "An LDO dissipates roughly `(Vin − Vout) × Iout` when ground current is small. A buck can reduce the loss, but needs switching components and careful layout."
 tags = ["components", "hardware"]
 
 [[card]]

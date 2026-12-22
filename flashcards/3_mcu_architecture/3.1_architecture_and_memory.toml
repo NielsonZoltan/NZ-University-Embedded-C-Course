@@ -49,7 +49,7 @@ tags = ["mod07"]
 [[card]]
 guid = "uTyW<4DFq&"  # permanent Anki ID: don't edit or copy
 front = "Vector table"
-back = "Table of addresses at the start of flash: the initial stack pointer, the reset handler, then one handler address per interrupt."
+back = "The first entries hold the initial stack pointer and reset handler address, then come vectors for other exceptions and interrupts. The table can be relocated on the STM32L412."
 tags = ["mod04", "mod07"]
 
 [[card]]
@@ -98,7 +98,8 @@ back = "`0xE000 0000`"
 guid = "O^m_i5]D^^"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Where does each kind of variable live? (local, initialised global, zero global, const global, malloc)"
-back = "local: stack\ninitialised global/static: .data (RAM, initial value copied from flash)\nzero/uninitialised global: .bss (RAM, zeroed)\nconst global: .rodata (flash)\nmalloc: heap"
+back = "Typically, automatic locals use registers or the stack, nonzero-initialized writable statics use .data in RAM, zero-initialized statics use .bss in RAM, read-only data uses flash, and malloc uses the heap."
+extra = "The compiler and linker determine placement. Optimized-out objects occupy no memory."
 
 [[card]]
 guid = "d<sHAECG?{"  # permanent Anki ID: don't edit or copy
@@ -122,13 +123,14 @@ back = "32-bit, little-endian, Thumb-2"
 [[card]]
 guid = "nE&22gt]2+"  # permanent Anki ID: don't edit or copy
 front = "Output of `arm-none-eabi-size`: how do text, data, bss map to flash and RAM?"
-back = "Flash used = text + data. RAM used = data + bss."
-extra = ".data takes both: its initial values are stored in flash and copied into RAM at startup."
+back = "Typical estimate: flash = text + data; static RAM = data + bss."
+extra = "A linker map shows gaps, custom sections, and stack or heap reservations that the simple totals may miss."
 
 [[card]]
 guid = "pfhE>~xl:Y"  # permanent Anki ID: don't edit or copy
 front = "What is the BOOT0 pin for?"
-back = "Selects what runs at reset: your program in main flash (normal), or ST's built-in bootloader in system memory (for flashing over UART or USB)."
+back = "BOOT0 helps select the boot source at reset. Option bytes determine whether the pin is used and which boot sources are available, such as main flash and system memory."
+extra = "See ST RM0394 for STM32L412 boot configuration."
 
 [[card]]
 guid = "vi7L35NO2:"  # permanent Anki ID: don't edit or copy

@@ -18,16 +18,17 @@ tags = ["mod05", "comms"]
 [[card]]
 guid = "wQKy%c:>AC"  # permanent Anki ID: don't edit or copy
 front = "I2C"
-back = "Synchronous, half-duplex, 2 wires (SDA, SCL), open-drain with pull-ups, 7-bit addresses, multi-device bus. Slower than SPI."
+back = "A clocked, bidirectional two-wire bus using SDA and SCL, normally with open-drain drivers and pull-ups. 7-bit addresses are common; the standard also defines 10-bit addresses."
 priority = 1
 tags = ["mod05", "comms"]
 
 [[card]]
 guid = "t<8@+y2m3+"  # permanent Anki ID: don't edit or copy
 front = "I2C ACK / NACK"
-back = "After each byte the receiver pulls SDA low (ACK). Leaving it high (NACK) means no device or end of read."
+back = "On the ninth clock, low SDA is ACK and high is NACK. An address NACK may mean no target answered. During a read, the controller NACKs the last byte to end the read."
 tags = ["mod05", "comms"]
 # ---- added in the reorganisation ----
+extra = "A receiver can also NACK when it cannot accept more data. See NXP UM10204."
 
 [[card]]
 priority = 3
@@ -40,7 +41,7 @@ extra = "Mode 0 is the most common. The device's datasheet says which it needs."
 guid = "ha:)V0-6.H"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "SPI chip select: active high or low?"
-back = "Active LOW. Pull CS low to talk to the device, high to release it."
+back = "Usually active-low. Check the peripheral's CS polarity and timing in its datasheet."
 
 [[card]]
 guid = "BT_ltD[Z@q"  # permanent Anki ID: don't edit or copy
@@ -59,7 +60,7 @@ extra = "HAL wants the shifted address: `HAL_I2C_Master_Transmit(&hi2c1, 0x48 <<
 guid = "wgMnRD@sqb"  # permanent Anki ID: don't edit or copy
 front = "Why can an I2C pull-up be neither too big nor too small?"
 back = "Too big: the bus capacitance charges slowly, so edges are too slow for the clock. Too small: the devices can't sink enough current to pull the line properly low."
-extra = "4.7 kΩ is a common start; lower (e.g. 2.2 kΩ) for 400 kHz or long buses."
+extra = "Choose a resistance that meets the rise-time limit with your bus capacitance and keeps low-level sink current within ratings."
 
 [[card]]
 guid = "n!K$Ov,=}-"  # permanent Anki ID: don't edit or copy
@@ -81,6 +82,6 @@ back = "SPI: speed (MHz+), full-duplex, simple; costs a CS pin per device. I2C: 
 guid = "iz]`Qj)!|&"  # permanent Anki ID: don't edit or copy
 front = "Software (bit-banged) SPI, mode 0: the steps for one bit"
 back = "Put the bit on MOSI, raise SCK (both sides sample here), read MISO, lower SCK. Repeat 8 times, MSB first."
-extra = "Bit-banged SPI tolerates interrupts mid-byte because the clock line carries the timing."
+extra = "Check the device's bit order and timing limits. Some devices limit the time between edges or how long CS may stay active."
 priority = 3
 tags = ["mod05", "comms"]

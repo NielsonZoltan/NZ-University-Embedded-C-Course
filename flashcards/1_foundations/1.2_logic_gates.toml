@@ -22,7 +22,7 @@ tags = ["logic", "digital"]
 guid = "v4hNJh(Kfx"  # permanent Anki ID: don't edit or copy
 front = "NOT gate (inverter)"
 back = "Output is the opposite of the input"
-extra = "C: `~a` (bitwise) / `!a` (logical). Symbol: triangle with a bubble."
+extra = "In C, `~a` flips all bits of the promoted integer and `!a` maps zero to 1 and nonzero to 0. Symbol: triangle with a bubble."
 priority = 1
 tags = ["logic", "digital"]
 
@@ -52,9 +52,9 @@ tags = ["logic", "digital"]
 
 [[card]]
 guid = "iu&3Pj#cwi"  # permanent Anki ID: don't edit or copy
-front = "XNOR gate: output is 1 when?"
+front = "Two-input XNOR gate: output is 1 when?"
 back = "Inputs are equal"
-extra = "C: `~(a ^ b)`. Equality comparator."
+extra = "For a single pair of bits, XNOR tests whether the inputs are equal."
 priority = 1
 tags = ["logic", "digital"]
 

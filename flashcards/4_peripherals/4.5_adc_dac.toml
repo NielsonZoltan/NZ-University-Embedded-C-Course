@@ -11,17 +11,18 @@ tags = ["mod06"]
 
 [[card]]
 guid = "jCn1n=>Zo#"  # permanent Anki ID: don't edit or copy
-front = "Convert a 12-bit ADC reading to volts"
-back = "`V = raw * Vref / 4095`"
-extra = "Some use / 4096; 4095 maps full-scale to exactly Vref."
+front = "Estimate the voltage from a 12-bit STM32 ADC code with the ideal LSB size"
+back = "`V ≈ raw × Vref / 4096`"
+extra = "4096 is the number of codes and 4095 is the largest code. `raw / 4095` is endpoint scaling. See ST AN2834."
 priority = 1
 tags = ["mod06"]
 
 [[card]]
 guid = "CM:l5QAvbG"  # permanent Anki ID: don't edit or copy
 front = "Nyquist"
-back = "Sample at more than 2x the highest signal frequency or it aliases. In practice use 5-10x."
+back = "For baseband sampling, the sample rate must exceed twice the highest frequency allowed into the ADC. An analog anti-alias filter attenuates higher frequencies before sampling."
 tags = ["mod06"]
+extra = "Choose the margin based on filter rolloff and sampling requirements."
 
 [[card]]
 guid = "t3d8S?uf)<"  # permanent Anki ID: don't edit or copy
@@ -38,7 +39,8 @@ back = "≈ 0.8 mV (3.3 V / 4096)"
 [[card]]
 guid = "uTH~|q(M|+"  # permanent Anki ID: don't edit or copy
 front = "Measuring a voltage above Vref (e.g. 12 V) with the ADC?"
-back = "Scale it down with a voltage divider so the pin never exceeds Vref, then multiply back in software."
+back = "Use a divider sized for the highest expected input, including tolerances and transients. Keep the pin within its permitted range, then use the divider ratio to recover the input voltage."
+extra = "The divider impedance affects settling during the ADC sample time."
 
 [[card]]
 guid = "O9XJ-4e&<("  # permanent Anki ID: don't edit or copy
@@ -48,8 +50,9 @@ back = "Average N samples (moving average). Using N a power of 2 lets you divide
 [[card]]
 priority = 3
 guid = "pm}7{5zHS8"  # permanent Anki ID: don't edit or copy
-front = "DAC code for an output voltage V (12-bit)"
-back = "code = V / Vref × 4095"
+front = "12-bit, unipolar DAC with an ideal step of Vref / 4096: what code approximates an output voltage?"
+back = "Round `4096 × V / Vref`, then limit the result to 0–4095."
+extra = "Check the actual DAC transfer function and output swing. The STM32L412 has no onboard DAC."
 
 [[card]]
 guid = "uix1cv(2zM"  # permanent Anki ID: don't edit or copy

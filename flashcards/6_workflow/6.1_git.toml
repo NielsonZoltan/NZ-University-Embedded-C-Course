@@ -12,7 +12,7 @@ back = "`git status`, then `git add <files>`, then `git commit -m \"message\"`, 
 guid = "cEbwyjCMV~"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "`git pull`"
-back = "Fetch new commits from the remote and merge them into your branch."
+back = "Fetches from the remote and integrates the selected upstream branch. Options and configuration decide whether it fast-forwards, merges, or rebases."
 
 [[card]]
 guid = "Em$>.gssVn"  # permanent Anki ID: don't edit or copy

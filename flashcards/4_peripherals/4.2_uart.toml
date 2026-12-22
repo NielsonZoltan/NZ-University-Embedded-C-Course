@@ -40,7 +40,7 @@ back = "9600 and 115200"
 guid = "g|o&=&Er2O"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "How do you wire UART between two boards?"
-back = "TX to RX, RX to TX (crossed), and GND to GND."
+back = "For compatible logic-level UARTs, cross TX to RX and connect the grounds. Verify each receiver accepts the other board's signal levels."
 
 [[card]]
 guid = "vSd_:%@<3:"  # permanent Anki ID: don't edit or copy
@@ -49,7 +49,7 @@ back = "≈ 11,520. Each byte takes 10 bits on the wire (start + 8 data + stop).
 
 [[card]]
 guid = "y)D)nKo[5J"  # permanent Anki ID: don't edit or copy
-front = "UART line level when idle, and the start bit?"
+front = "Noninverted logic-level UART: idle level and start bit?"
 back = "Idle is HIGH. The start bit pulls the line LOW."
 
 [[card]]

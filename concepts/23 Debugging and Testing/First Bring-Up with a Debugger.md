@@ -9,21 +9,21 @@ Getting a new board from no power to your own code running, one proven step at a
 
 A new board can fail in the power, the soldering, the debug link, the clock, the build or your code. Load a full
 application first and a failure could be any of them. So climb a ladder where **each step adds one unknown**. When a step
-fails, the fault is in what you just added.
+fails, start with what you just added and revisit the earlier checks as needed.
 
-| Step | Do this | What it proves | If it fails, suspect |
+| Step | Do this | What it checks | If it fails, suspect |
 |---|---|---|---|
 | 1 | Check for shorts, then power up from a current-limited supply | no short, rails correct | soldering, wrong part, a part rotated |
 | 2 | Measure the reset pin | the chip is allowed to run | reset held low, missing pull-up, supply too low |
-| 3 | Connect the probe and read the chip's ID | power, ground, debug wires, a living chip | [[Debug Connections]] |
+| 3 | Connect the probe and read the chip's ID | the debug port responds | [[Debug Connections]] |
 | 4 | Read some memory, then write and read back RAM | the link is reliable, not just alive | clock too fast, long wires |
 | 5 | Load a tiny program and halt at `main` | flash, linker script, start-up code | wrong chip selected, boot mode |
 | 6 | Toggle one pin and measure its **period** | your code runs, and the clock is what you think | clock setup, crystal |
 | 7 | Print one line | a peripheral, its pins and its baud rate | pin mapping, clock |
 | 8 | Unplug the probe and power-cycle | the board works on its own | boot mode, semihosting |
 
-Step 3 is the big one. Once the ID reads correctly, most of the hardware around the core is working. Step 8 is the one
-people skip.
+Once the ID reads correctly, move on to memory access and execution. Each reaches parts of the chip that an ID read
+doesn't exercise. Keep the final power-cycle check with the probe disconnected.
 
 ### What's in the file you load
 The build makes an **ELF file** (`.elf`; TI's tools call it `.out`). It holds two different things:
@@ -37,7 +37,7 @@ That explains the debugger's menu:
 | Choice | Writes to the chip? | Gives the debugger names? | Use it when |
 |---|---|---|---|
 | **Load program** | yes | yes | you changed the code |
-| **Load symbols only** | no | yes | the right code is already there, and you want to look without disturbing it |
+| **Load symbols only** | no | yes | the right code is already there and you want to inspect it without downloading again |
 | **Flash only** (a programmer tool) | yes | no | production, or no debugging needed |
 
 Load symbols and **attach without reset** to examine a board that's stuck right now: loading the program would wipe out the

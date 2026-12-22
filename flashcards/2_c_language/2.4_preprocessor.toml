@@ -7,7 +7,7 @@ guid = "Pl9uc]!^!@"  # permanent Anki ID: don't edit or copy
 id = "define-vs-const"
 front = "When to use `#define` vs a `const` variable?"
 back = "`#define`: sizes and compile-time switches (e.g. `#define USE_DEVICE_DELAY 1`).\n`const`: values you want typed or visible in the debugger."
-extra = "`#define` is text substitution by the preprocessor: no type, and the name is gone before compiling, so the debugger can't see it."
+extra = "A macro has no C type or storage. Some builds include macro definitions in debug info, such as GCC with `-g3`."
 priority = 1
 tags = ["c", "practices"]
 
@@ -88,15 +88,15 @@ tags = ["c", "practices"]
 [[card]]
 guid = "p_NTL)z``b"  # permanent Anki ID: don't edit or copy
 front = "`#if USE_X` vs a plain `if (USE_X)` in code?"
-back = "Both remove the dead code when optimising. With `#if` the off code is never compiled. With `if` it is still compiled and type-checked, so it can't silently stop building."
-extra = "`if (USE_X)` needs USE_X to always be defined as 0 or 1."
+back = "`#if` discards the off branch before compilation. `if` still requires both branches to compile and type-check. The compiler can omit an unreachable branch from machine code."
+extra = "The ordinary `if` needs USE_X to be a declared or defined C expression."
 tags = ["c", "practices"]
 
 [[card]]
 guid = "Fr.:DUug~e"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "`#include <file.h>` vs `#include \"file.h\"`"
-back = "`<>`: system and library headers (searches the include paths). `\"\"`: your own headers (searches the current folder first)."
+back = "With GCC, quotes search the directory containing the including file first, then configured paths. Angle brackets skip that initial directory search."
 
 [[card]]
 guid = "ORSTPHO`$="  # permanent Anki ID: don't edit or copy
@@ -110,7 +110,7 @@ guid = "pE%41;F_(}"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Bug: `#define SQ(x) x*x`. What is `SQ(1+2)`?"
 back = "5, because it expands to `1+2*1+2`. Parenthesise everything: `#define SQ(x) ((x)*(x))`."
-extra = "SQ(i++) still increments twice. Prefer static inline functions."
+extra = "`SQ(i++)` has undefined behavior: the two increments are unsequenced. Prefer a `static inline` function."
 
 [[card]]
 guid = "I7+woy.]aZ"  # permanent Anki ID: don't edit or copy
@@ -128,6 +128,7 @@ priority = 3
 guid = "GxYo|k/ZX%"  # permanent Anki ID: don't edit or copy
 front = "`static_assert` (C11)"
 back = "A compile-time check: `static_assert(sizeof(Packet) == 8, \"Packet size changed\");` The build fails if it's false."
+extra = "In C11/C17, include `<assert.h>` for `static_assert` or use `_Static_assert` without the header."
 
 [[card]]
 priority = 3

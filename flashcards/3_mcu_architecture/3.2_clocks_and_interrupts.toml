@@ -5,12 +5,12 @@ priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
 [[card]]
 guid = "rJ(-X~0)/P"  # permanent Anki ID: don't edit or copy
 front = "Clock tree / PLL"
-back = "How the system clock is sourced (HSI/HSE/MSI) and multiplied or divided (PLL, prescalers) for the CPU and buses. Peripherals need their clock enabled (RCC) before use."
+back = "How the system clock is sourced (HSI/HSE/MSI) and multiplied or divided (PLL, prescalers) for the CPU and buses. For a clock-gated peripheral, enable its RCC clock before accessing its registers."
 
 [[card]]
 guid = "ANZ5:EsnmB"  # permanent Anki ID: don't edit or copy
 front = "RCC"
-back = "Reset and Clock Control: the STM32 peripheral that enables and configures clocks. Step 1 for any peripheral: enable its clock."
+back = "Reset and Clock Control. It configures clock sources and dividers and gates clocks to many peripherals."
 priority = 1
 
 [[card]]
@@ -36,7 +36,7 @@ tags = ["mod04"]
 [[card]]
 guid = "xgS#)Y,p;{"  # permanent Anki ID: don't edit or copy
 front = "Race condition"
-back = "Result depends on the timing between contexts (for example main and an ISR both touching a shared variable). Fix with `volatile` plus atomic access or by briefly disabling interrupts."
+back = "The result depends on the timing of two contexts accessing shared state. Protect the whole operation with a critical section or use an appropriate atomic operation. `volatile` is not synchronization."
 priority = 1
 tags = ["mod04"]
 
@@ -66,31 +66,31 @@ back = "Highest. A lower number means a more urgent interrupt."
 [[card]]
 guid = "v*YT*zMu>+"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "What happens if an ISR doesn't clear its interrupt flag?"
-back = "The interrupt fires again as soon as the ISR returns, forever. The main loop never runs."
-extra = "HAL handlers clear the flag for you; with LL/registers you do it yourself."
+front = "What happens if a peripheral interrupt source remains asserted when its ISR returns?"
+back = "The interrupt can immediately re-pend and run again, starving the main loop."
+extra = "Clear or service the source as its register documentation requires. If using HAL, check which flags its specific handler clears."
 
 [[card]]
 guid = "f:`p]g,v,l"  # permanent Anki ID: don't edit or copy
 front = "SysTick"
-back = "A 24-bit timer built into every Cortex-M core. HAL uses it for the 1 ms tick behind `HAL_Delay()` and `HAL_GetTick()`."
+back = "A core 24-bit timer. STM32 HAL normally uses SysTick for a 1 ms tick behind `HAL_Delay()` and `HAL_GetTick()`, but can use another time base."
 
 [[card]]
 guid = "tNbxB#QXq4"  # permanent Anki ID: don't edit or copy
 front = "Why not call `HAL_Delay()` inside an ISR?"
-back = "It waits for the SysTick count to change. If SysTick can't interrupt the current ISR (same or lower priority), the delay never ends."
+back = "It waits for the HAL tick to advance. If the tick interrupt cannot preempt your current ISR, the delay can hang."
 
 [[card]]
 guid = "p*o1MzE?K<"  # permanent Anki ID: don't edit or copy
 front = "Critical section on Cortex-M"
-back = "`__disable_irq();` ... touch shared data ... `__enable_irq();` Keep it as short as possible."
-extra = "Used to read or update multi-byte data shared with an ISR."
+back = "Save the previous mask, disable configurable interrupts, do the short operation, then restore the mask.\n`uint32_t mask = __get_PRIMASK();`\n`__disable_irq();`\n`/* access shared data */`\n`__set_PRIMASK(mask);`"
+extra = "Restoring PRIMASK preserves an outer critical section. CMSIS-Core, Core Register Access."
 
 [[card]]
 guid = "kAK+4b^_p,"  # permanent Anki ID: don't edit or copy
 front = "Common causes of a HardFault"
-back = "Dereferencing NULL or a bad pointer, stack overflow, executing from an invalid address, unaligned access (on some cores)."
-extra = "In the debugger, look at the stacked PC to find the instruction that faulted."
+back = "Common causes include stack corruption, invalid instruction or memory accesses, and escalated configurable faults."
+extra = "Inspect the stacked PC and the fault status registers. In C, a null dereference is undefined and need not fault."
 
 [[card]]
 guid = "y_Zq]7LlTc"  # permanent Anki ID: don't edit or copy

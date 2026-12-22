@@ -5,7 +5,7 @@ priority = 1  # default for this file: 1 know cold, 2 understand, 3 reference
 [[card]]
 guid = "s%pDVe8}<]"  # permanent Anki ID: don't edit or copy
 front = "`volatile`"
-back = "Tells the compiler the value can change outside normal program flow (hardware register, ISR, DMA), so every access must really read or write memory. It is never cached or optimised away."
+back = "Makes accesses through a volatile-qualified lvalue observable to the compiler, as needed for memory-mapped registers. It supplies neither atomicity nor memory ordering for other data, and it does not bypass hardware caches."
 tags = ["c"]
 
 [[card]]
@@ -29,7 +29,7 @@ tags = ["c"]
 [[card]]
 guid = "v}THq*P|RJ"  # permanent Anki ID: don't edit or copy
 front = "`extern`"
-back = "Declares a variable or function defined in another file. It does not allocate storage."
+back = "Declares a name whose definition may be elsewhere. `extern int x;` without an initializer does not define storage. `extern int x = 1;` at file scope is a definition."
 tags = ["c"]
 
 [[card]]
@@ -41,7 +41,7 @@ tags = ["c"]
 [[card]]
 guid = "vQ7+i>/man"  # permanent Anki ID: don't edit or copy
 front = "Pointer"
-back = "A variable that holds a memory address."
+back = "A pointer value can designate an object or function, be null, or point one past an array. A pointer variable stores such a value."
 tags = ["c"]
 
 [[card]]
@@ -61,7 +61,7 @@ tags = ["c"]
 [[card]]
 guid = "fW,M,kLWow"  # permanent Anki ID: don't edit or copy
 front = "`arr[i]` is defined as?"
-back = "`*(arr + i)`. An array name used in an expression becomes a pointer to its first element: `&arr[0]`."
+back = "`*(arr + i)`. In most expressions, the array converts to a pointer to its first element. `sizeof arr` and `&arr` operate on the array itself."
 
 [[card]]
 guid = "g>5cjOKLP/"  # permanent Anki ID: don't edit or copy
@@ -71,14 +71,14 @@ back = "4 bytes: `sizeof(*p)`. Pointer arithmetic counts in elements, not bytes.
 [[card]]
 guid = "bBKU5Y]&1P"  # permanent Anki ID: don't edit or copy
 front = "`NULL`"
-back = "A pointer to nothing (address 0). Dereferencing it is undefined behaviour; on an STM32 it usually ends in a HardFault or garbage."
-extra = "Check pointers that might be NULL before using them."
+back = "A macro for a null pointer constant. A null pointer points to no object or function. Dereferencing it is undefined behavior and need not fault."
+extra = "STM32 address zero may be mapped, so a successful read is not evidence that a null dereference was valid."
 
 [[card]]
 guid = "A[JU&.)jqV"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "`void *`"
-back = "A generic pointer to any type. You must cast it before dereferencing. `malloc` returns one."
+back = "A generic object pointer. Convert it to the appropriate object-pointer type before dereferencing. C permits the conversion by assignment, as in `uint8_t *p = malloc(n);`."
 
 [[card]]
 guid = "paQlpN{:{g"  # permanent Anki ID: don't edit or copy
@@ -117,7 +117,7 @@ back = "There's no OS to return to. If main returned, the CPU would run into wha
 guid = "xO[7zin8!7"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "`void f()` vs `void f(void)` in C"
-back = "`f(void)` takes no arguments. `f()` means \"arguments unspecified\" (before C23), so the compiler won't catch wrong calls."
+back = "Before C23, `void f(void);` declares a function taking no arguments. `void f();` declares it without specifying parameter types. In C23 both declare a function taking no arguments."
 
 [[card]]
 guid = "k0d.{(pZz#"  # permanent Anki ID: don't edit or copy

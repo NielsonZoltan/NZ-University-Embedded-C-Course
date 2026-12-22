@@ -61,14 +61,14 @@ extra = "3.3 V across 1 kΩ: I = 3.3 mA"
 
 [[card]]
 guid = "QcM]Qt9f["  # permanent Anki ID: don't edit or copy
-front = "Electrical power: three forms"
+front = "Electrical power in a resistor: three forms"
 back = "P = V × I = I² × R = V² / R"
 
 [[card]]
 guid = "y4wG-I~XvR"  # permanent Anki ID: don't edit or copy
-front = "Voltage divider output"
+front = "Unloaded resistive voltage divider: what is the output?"
 back = "Vout = Vin × R2 / (R1 + R2)"
-extra = "R2 is the bottom resistor (to ground). Two equal resistors halve the voltage."
+extra = "R2 goes to ground. If a load draws current from the output, treat its resistance as parallel with R2."
 
 [[card]]
 guid = "zNN,G4dKkZ"  # permanent Anki ID: don't edit or copy
@@ -118,5 +118,5 @@ back = "f_c = 1 / (2π R C)"
 
 [[card]]
 guid = "QA~}P(C{/0"  # permanent Anki ID: don't edit or copy
-front = "Why must connected boards share a ground?"
-back = "Voltages are measured relative to ground. Without a common ground, a signal's \"high\" and \"low\" mean nothing to the other board."
+front = "Why do boards sharing a direct, single-ended signal need a common reference?"
+back = "The receiver measures the signal relative to its own ground. A ground connection supplies a reference and a return path for signal current."

@@ -22,7 +22,7 @@ back = "The target voltage reference. On most probes it's an input that tells th
 [[card]]
 guid = "xzs34*l.$E"  # permanent Anki ID: don't edit or copy
 front = "SWO vs RTT for live printf?"
-back = "SWO: one extra pin, and the speed must match the chip's clock. RTT: no extra pin, the probe reads a RAM buffer over SWD while the core runs."
+back = "SWO uses one extra pin. The probe must decode at the trace bit rate set by the target's SWO clock and divider. RTT uses the existing debug link to read a RAM buffer."
 
 [[card]]
 guid = "lCSN0el.%="  # permanent Anki ID: don't edit or copy
@@ -33,12 +33,13 @@ back = "ST's debug probe. It's built into Nucleo boards and also provides a virt
 guid = "eRTIE*CG}c"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Load program vs load symbols only?"
-back = "Load program writes the code to the chip and gives the debugger its names. Symbols only gives the names and leaves the chip untouched, so use it to inspect a board that's already running."
+back = "Load program downloads the code and gives the debugger its symbols. Load symbols only reads the symbol data on the host without downloading code."
+extra = "Use the ELF from the same build. Configure attach without reset separately to inspect the current state."
 
 [[card]]
 guid = "d,E+Dkvvy0"  # permanent Anki ID: don't edit or copy
 front = "First power-up of a new board: why read the chip's ID before loading any code?"
-back = "It proves power, ground, the debug wires and a living chip, with none of your code involved."
+back = "A correct ID shows the debug port responds before you rely on your own firmware. Test RAM access and code execution separately."
 
 [[card]]
 guid = "g=U6/wm*DN"  # permanent Anki ID: don't edit or copy
@@ -49,7 +50,7 @@ back = "Boot mode (some chips boot differently with a probe attached) and semiho
 guid = "MWhI^$Is8A"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Breakpoint vs watchpoint"
-back = "Breakpoint: stop when execution reaches a line of code. Watchpoint: stop when a memory location is read or written."
+back = "Breakpoint: stop when execution reaches an instruction or source location. A hardware data watchpoint can stop on a read, write, or either, depending on its configuration."
 extra = "A watchpoint is great for finding \"who is overwriting this variable?\""
 
 [[card]]
@@ -62,7 +63,7 @@ back = "Over: run the current line, including whole function calls. Into: enter 
 guid = "zJxT-aOH&W"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "The debugger says a variable is \"optimized out\". Why, and what's the fix?"
-back = "The compiler kept it in a register or removed it. Build with -O0 or -Og while debugging."
+back = "Optimizations removed the variable or made its current value unavailable in the debug info. Try a debug build with `-Og` or `-O0`."
 
 [[card]]
 guid = "F^b8y^GpNp"  # permanent Anki ID: don't edit or copy
@@ -94,5 +95,6 @@ back = "Uninitialised variables, timing differences, semihosting printf (it hang
 [[card]]
 guid = "KoNNy!ipiw"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "How many hardware breakpoints does a Cortex-M4 have?"
-back = "6 code breakpoints and 4 watchpoints. That's why you sometimes \"run out\" of breakpoints when debugging from flash."
+front = "Why do hardware breakpoints and watchpoints run out?"
+back = "They use a finite number of hardware comparators. The count depends on the implemented debug blocks and the probe, so check the target documentation."
+extra = "Flash breakpoints often need hardware support because the debugger cannot just patch flash like writable code memory."

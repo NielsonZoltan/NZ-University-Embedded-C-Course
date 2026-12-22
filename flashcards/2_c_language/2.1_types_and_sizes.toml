@@ -22,7 +22,7 @@ extra = "64-bit Windows keeps long at 4."
 
 [[card]]
 guid = "t`hMgzQ=NU"  # permanent Anki ID: don't edit or copy
-front = "Size of `float` and `double`"
+front = "Size and rough decimal precision of `float` and `double` on STM32 with the Arm ABI?"
 back = "float 4 bytes (~7 significant digits). double 8 bytes (~15 digits)."
 
 [[card]]
@@ -52,7 +52,7 @@ back = "≈ -2.15 billion to +2.15 billion (-2^31 .. 2^31 - 1)"
 guid = "q2XEnsT6v%"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Is plain `char` signed or unsigned?"
-back = "Implementation-defined: unsigned on ARM GCC, signed on x86. Use `uint8_t` for bytes, `char` only for text."
+back = "Implementation-defined. Arm GCC commonly defaults to unsigned and x86 GCC to signed. Use an explicitly signed, unsigned or fixed-width type when signedness matters."
 
 [[card]]
 guid = "O<&RaD8_:b"  # permanent Anki ID: don't edit or copy
@@ -80,14 +80,14 @@ back = "signed int, unsigned int, hex, single char, string"
 priority = 3
 guid = "sHe.JZug{d"  # permanent Anki ID: don't edit or copy
 front = "printf a byte as two-digit upper-case hex"
-back = "`printf(\"%02X\", b);`"
+back = "`printf(\"%02X\", (unsigned)b);`"
 extra = "`0` pads with zeros, `2` is the minimum width. 0x0A prints as 0A."
 
 [[card]]
 guid = "zujG1l0<RT"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "printf: `%lu`, `%p`, `%f`, `%%`"
-back = "unsigned long, pointer address, float/double, a literal % sign"
+back = "`%lu`: unsigned long. `%p`: void pointer (cast object pointers to `void *`). `%f`: double, including float arguments promoted to double. `%%`: literal percent."
 
 [[card]]
 guid = "A@ZX5nTfAN"  # permanent Anki ID: don't edit or copy
