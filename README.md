@@ -71,8 +71,8 @@ This course teaches you the essential C and STM32 skills to become a firmware en
 
 ## 🎓 Learn with the AI teacher
 Open the course in [Claude Code](https://claude.com/claude-code) and ask it to teach or test you. It starts with the
-tests, so you skip what you can already do. Your progress goes in [`my-notes/`](my-notes/), never in the
-course files, so pulling course updates doesn't conflict.
+tests, so you skip what you can already do. Your progress stays in one private file on your computer,
+`~/NZ-University/Progress.md`, shared by every course. Notes you choose to write go in [`my-notes/`](my-notes/).
 
 ---
 
@@ -100,7 +100,7 @@ New material gets a new module in the right place, and the folders after it are 
 - [`Firmware - Map.md`](Firmware%20-%20Map.md): Start of the **Obsidian vault**. Open this folder as a vault in Obsidian; `concepts/` has a note per idea, `reference/` covers every register, driver function and tool option
 - [`SKILLS_CHECKLIST.md`](SKILLS_CHECKLIST.md): Find your level, and see what "done" looks like
 - [`flashcards/`](flashcards/): Anki flashcards, ordered by learning dependency and tagged by priority (see its README)
-- [`my-notes/`](my-notes/): Your own progress and notes, if you want any
+- [`my-notes/`](my-notes/): Your own notes, if you want any
 - [`ROADMAP.md`](ROADMAP.md): Proposed additions to the course
 - `tools/`: Helper scripts; `tools/nzu` is the shared NZ University tools submodule (`git submodule update --init` after a plain clone)
 
