@@ -1,11 +1,13 @@
 @ 23 Debugging and Testing | debugging
 > Finding out why it doesn't work, and proving that it does. Commands are in reference/GDB Commands.
 # Debug hardware
-Debugger | A tool that halts, steps and inspects a running program: GDB with a probe, or the IDE on top of it. | GDB; Debug Probe
-Debug Probe | Hardware connecting the PC to the chip's debug port: ST-LINK, J-Link, CMSIS-DAP. | ST-LINK; SWD
-SWD {serial wire debug} | ARM's 2-wire debug interface: SWDIO and SWCLK (plus GND and usually NRST). | Debug Probe; JTAG
-JTAG | The older 4/5-wire debug and boundary-scan interface: TCK, TMS, TDI, TDO. | SWD
-SWO | Serial wire output: a one-pin trace channel for ITM printf and profiling data. | ITM; Retargeting printf
+Debug Connections | Which wires join the probe to the chip, and what each buys you: SWD, JTAG, reset, SWO, RTT and trace. | SWD; JTAG; SWO
+First Bring-Up with a Debugger | Getting a new board from no power to your own code running, one proven step at a time. | Debugger; Debug Connections
+Debugger | A tool that halts, steps and inspects a running program: GDB with a probe, or the IDE on top of it. | First Bring-Up with a Debugger; GDB; Debug Probe
+Debug Probe | Hardware connecting the PC to the chip's debug port: ST-LINK, J-Link, CMSIS-DAP. | ST-LINK; SWD; Debug Connections
+SWD {serial wire debug} | ARM's 2-wire debug interface: SWDIO and SWCLK (plus GND and usually NRST). | Debug Connections; Debug Probe; JTAG
+JTAG | The older 4/5-wire debug and boundary-scan interface: TCK, TMS, TDI, TDO. | Debug Connections; SWD
+SWO | Serial wire output: a one-pin trace channel for ITM printf and profiling data. | Debug Connections; ITM; Retargeting printf
 GDB | The GNU debugger. CubeIDE drives it behind its debug view. | GDB Server; GDB Commands - Breakpoints
 GDB Server | A program (ST-LINK GDB server, OpenOCD) that GDB connects to and which talks to the probe. | OpenOCD; GDB
 OpenOCD | An open-source on-chip debugger and GDB server supporting many probes and chips. | GDB Server

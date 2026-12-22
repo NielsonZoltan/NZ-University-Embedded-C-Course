@@ -1,13 +1,15 @@
 ---
 tags: [index, debugging]
 status: index
-gen: b367a52d3378
+gen: 5092e3ac95a9
 ---
 # Debugging and Testing - Index
 
 Finding out why it doesn't work, and proving that it does. Commands are in reference/GDB Commands.
 
 ## Debug hardware
+- [[Debug Connections]]: Which wires join the probe to the chip, and what each buys you: SWD, JTAG, reset, SWO, RTT and trace
+- [[First Bring-Up with a Debugger]]: Getting a new board from no power to your own code running, one proven step at a time
 - [[Debugger]]: A tool that halts, steps and inspects a running program: GDB with a probe, or the IDE on top of it
 - [[Debug Probe]]: Hardware connecting the PC to the chip's debug port: ST-LINK, J-Link, CMSIS-DAP
 - [[SWD]]: ARM's 2-wire debug interface: SWDIO and SWCLK (plus GND and usually NRST)

@@ -1,7 +1,7 @@
 ---
 tags: [concept, debugging, group-debug-hardware]
 status: stub
-gen: 46eb0cde0ad2
+gen: fc174206998a
 ---
 # JTAG
 
@@ -15,6 +15,7 @@ The older 4/5-wire debug and boundary-scan interface: TCK, TMS, TDI, TDO.
 
 
 ## Related
+- [[Debug Connections]]
 - [[SWD]]
 - [[Debugging and Testing - Index]]
 
