@@ -12,7 +12,7 @@ tags = ["c", "operators", "mod01"]
 [[card]]
 guid = "mD=`MZ?izS"  # permanent Anki ID: don't edit or copy
 front = "What does `%` do, and what types does it work on?"
-back = "Modulo (remainder of integer division). Integers only."
+back = "Remainder after integer division. In C, `-7 % 3` is `-1` because division truncates toward zero."
 extra = "`7 % 3 == 1`. For floats use `fmod()`."
 tags = ["c", "operators", "mod01"]
 
@@ -55,7 +55,7 @@ tags = ["c", "operators", "mod01"]
 guid = "zS]ks2{]cR"  # permanent Anki ID: don't edit or copy
 front = "What is short-circuit evaluation?"
 back = "`&&` stops at the first false operand; `||` stops at the first true. The right side may never run."
-extra = "`if (p != NULL && p->x)` is safe because of this."
+extra = "`if (p != NULL && p->x)` skips the dereference when `p` is null."
 tags = ["c", "operators", "mod01"]
 
 [[card]]
@@ -109,15 +109,15 @@ tags = ["c", "operators", "mod01"]
 
 [[card]]
 guid = "iK~,<oL4Ke"  # permanent Anki ID: don't edit or copy
-front = "`x << 3` is equivalent to?"
-back = "`x * 8` (multiply by 2^3)"
-extra = "`x >> 3` = `x / 8` for unsigned values"
+front = "When does `x << 3` behave like `x * 8`?"
+back = "The product must be representable for a nonnegative signed `x`. For unsigned operands after integer promotions, left shift gives the product modulo one more than the largest value of the result type."
+extra = "For unsigned `x`, `x >> 3` gives `x / 8`."
 tags = ["c", "operators", "mod01"]
 
 [[card]]
 guid = "dt4_9RX]P`"  # permanent Anki ID: don't edit or copy
 front = "Why `1U << n` instead of `1 << n`?"
-back = "`1` is a signed int; `1 << 31` overflows into the sign bit (undefined behaviour). `1U` is unsigned."
+back = "The unsigned mask can use the high bit. With a 32-bit `int`, `1 << 31` is undefined in C11 and C17. The shift count must still be below the width of the promoted left operand."
 tags = ["c", "operators", "mod01"]
 
 [[card]]

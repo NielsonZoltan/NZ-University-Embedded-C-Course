@@ -15,7 +15,7 @@ back = "Normal: stops after N transfers. Circular: wraps back to the start of th
 [[card]]
 guid = "ipiWpWP4C`"  # permanent Anki ID: don't edit or copy
 front = "DMA half-transfer and transfer-complete interrupts are used for?"
-back = "Double buffering: process the first half of the buffer while DMA fills the second, then swap."
+back = "In circular mode, start processing the first half after half-transfer and the second half after transfer-complete. Finish processing each half before DMA wraps back to overwrite it."
 
 [[card]]
 guid = "GE?54BNQv="  # permanent Anki ID: don't edit or copy
@@ -26,7 +26,8 @@ back = "Peripheral address: fixed (it's always the same data register). Memory a
 guid = "b<[Eb(<&%C"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Gotcha: handing DMA a pointer to a local buffer"
-back = "If the function returns, the buffer is gone but DMA keeps writing into the stack. DMA buffers must be static or global."
+back = "DMA can still access the buffer after the function returns and its automatic storage is gone. Keep the buffer alive until the transfer has completed or been stopped."
+extra = "Static storage is one option. Also ensure the memory is reachable by the DMA controller."
 
 [[card]]
 guid = "AW]/mF2U;f"  # permanent Anki ID: don't edit or copy

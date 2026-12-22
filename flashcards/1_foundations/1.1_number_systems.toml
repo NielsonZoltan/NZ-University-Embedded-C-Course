@@ -161,11 +161,12 @@ tags = ["number-systems", "mod01"]
 
 [[card]]
 guid = "xo5{uIR_]5"  # permanent Anki ID: don't edit or copy
-front = "How do you negate a number in two's complement?"
-back = "Invert all bits, then add 1"
+front = "How do you negate an n-bit two's-complement bit pattern?"
+back = "Invert all n bits and add 1 modulo 2^n."
 reverse = false
 tags = ["number-systems", "mod01"]
 # ---- added in the reorganisation ----
+extra = "The most negative pattern stays the same because its positive counterpart is out of range."
 
 [[card]]
 guid = "J&Kb(1VX^3"  # permanent Anki ID: don't edit or copy
@@ -207,7 +208,7 @@ guid = "rW^H&lC11H"  # permanent Anki ID: don't edit or copy
 reverse = false
 front = "2^32 (roughly)"
 back = "≈ 4.29 billion (4,294,967,296)"
-extra = "Values in a uint32_t. A 32-bit CPU can address 4 GiB."
+extra = "This is the number of uint32_t values and the size in bytes of a 32-bit byte-addressed address space."
 
 [[card]]
 guid = "D7KylAbs_S"  # permanent Anki ID: don't edit or copy
@@ -239,7 +240,7 @@ back = "16 and 256"
 [[card]]
 guid = "QIP<ScMfz6"  # permanent Anki ID: don't edit or copy
 reverse = false
-front = "`0xFF` stored in an `int8_t` is?"
+front = "How does `int8_t` interpret the bit pattern `0xFF`?"
 back = "-1"
 extra = "Two's complement: all ones is -1 at any width."
 
@@ -247,7 +248,7 @@ extra = "Two's complement: all ones is -1 at any width."
 guid = "r%YH:R:Y.2"  # permanent Anki ID: don't edit or copy
 reverse = false
 priority = 2
-front = "`0x80` stored in an `int8_t` is?"
+front = "How does `int8_t` interpret the bit pattern `0x80`?"
 back = "-128 (the most negative 8-bit value)"
 
 [[card]]
@@ -262,5 +263,5 @@ guid = "y8M_+g#`3{"  # permanent Anki ID: don't edit or copy
 reverse = false
 priority = 3
 front = "Q15 fixed-point format"
-back = "A 16-bit signed integer that represents value / 32768, covering -1.0 to just under +1.0."
+back = "A signed 16-bit stored integer divided by 32768, giving a represented value from −1 to 1 − 1/32768."
 extra = "Common in DSP code. 0x4000 = 0.5"

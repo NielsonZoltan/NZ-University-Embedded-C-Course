@@ -18,8 +18,8 @@ back = "Symbol: the logical drawing of the part's pins. Footprint: the physical 
 [[card]]
 guid = "i|d4cU2;ba"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "Two wires with the same net label on a schematic are?"
-back = "Connected, even though no line is drawn between them."
+front = "When do two wires with the same schematic net label connect?"
+back = "When their labels refer to the same net in the same scope. Local labels can be separate on different sheets. Global and hierarchical labels follow the tool's scope rules."
 
 [[card]]
 guid = "y*FcED*n|0"  # permanent Anki ID: don't edit or copy
@@ -51,7 +51,7 @@ back = "SOT-23: tiny 3-6 pin (transistors, regulators). SOIC: leaded IC, 1.27 mm
 guid = "c0vrvZj>O6"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "How do you find pin 1, and which way do the pins count?"
-back = "Look for a dot, notch, or bevelled corner. Pins count counter-clockwise when viewed from the top."
+back = "Find the package's dot, notch or bevel and confirm it in the datasheet. Also check the drawing view; a bottom view reverses the apparent numbering direction."
 
 [[card]]
 guid = "Q]~s{`%,#4"  # permanent Anki ID: don't edit or copy
@@ -71,13 +71,14 @@ back = "ERC (Electrical Rules Check) checks the schematic: unconnected pins, out
 [[card]]
 guid = "M=tX:OGe&Y"  # permanent Anki ID: don't edit or copy
 front = "Gerber files"
-back = "The manufacturing files for a PCB, one per layer (copper, mask, silkscreen), plus a drill file."
+back = "Gerbers describe manufacturing layers such as copper, mask and silkscreen. Drill data is usually supplied as separate files."
 
 [[card]]
 guid = "Kde1iR+4$Y"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "PCB trace width: how do you choose it?"
-back = "By current. ~0.25 mm is fine for signals; power traces need more. Use an IPC-2221 calculator."
+back = "For power, consider current, allowed temperature rise and voltage drop, copper thickness, and whether the layer is internal or external. For controlled-impedance signals, choose width from the stack-up."
+extra = "IPC-2152 can guide current and temperature-rise estimates."
 
 [[card]]
 guid = "ti=8N+owSM"  # permanent Anki ID: don't edit or copy

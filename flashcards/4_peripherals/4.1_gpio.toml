@@ -100,6 +100,7 @@ guid = "9ZlzLb=r7"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "GPIOx_OSPEEDR: what is it, and what should you pick?"
 back = "Output slew rate (edge speed). Pick the lowest that works: faster edges mean more EMI and ringing."
+extra = "For open-drain outputs the pull-up and bus capacitance govern much of the rising edge."
 
 [[card]]
 guid = "mFVwtSE-.}"  # permanent Anki ID: don't edit or copy
@@ -112,7 +113,7 @@ tags = ["mod03"]
 [[card]]
 guid = "n@>8L,lm+,"  # permanent Anki ID: don't edit or copy
 front = "GPIO analog mode (MODER = 11): what does it switch off, and when do you use it?"
-back = "Output buffer, Schmitt-trigger input and pulls are all off (IDR reads 0). Use it for ADC/comparator pins and for unused pins: a floating digital input can draw current, an analog one can't."
+back = "Analog mode disables the output buffer, digital input buffer, and pulls. Use it for ADC and comparator inputs or unused pins to avoid input-buffer current from a floating pin."
 extra = "Most STM32L4 pins reset to analog."
 
 [[card]]
@@ -124,7 +125,7 @@ back = "ODR is what you asked for; IDR is the real pin level (the input stays on
 guid = "Ov7n0)=^#-"  # permanent Anki ID: don't edit or copy
 front = "Why write a pin's output level before switching MODER to output?"
 back = "So the pin starts driving the level you want. Otherwise it may glitch to the old ODR value for a moment, which matters for chip selects and enable lines."
-priority = 3
+priority = 2
 
 [[card]]
 guid = "lh?2S(x(@t"  # permanent Anki ID: don't edit or copy
@@ -142,8 +143,9 @@ extra = "Often marked with a bar or an n prefix: nRESET, CS̄."
 
 [[card]]
 guid = "PteZ1$#&i("  # permanent Anki ID: don't edit or copy
-front = "How much current can an STM32 GPIO pin drive?"
-back = "About 20 mA absolute max per pin (and a total limit for the chip). Plan for a few mA. Use a transistor for anything bigger."
+front = "How do you choose a usable GPIO drive current on an STM32L412?"
+back = "Check the pin's guaranteed VOH and VOL at the intended current and supply, then check per-pin and aggregate limits. The datasheet specifies up to ±8 mA at its normal output levels and ±20 mA at relaxed levels for applicable pins."
+extra = "PC13–PC15 have lower drive limits. See the STM32L412xx datasheet, I/O port characteristics and absolute maximum ratings."
 
 [[card]]
 guid = "i.HdsKDfF-"  # permanent Anki ID: don't edit or copy
@@ -155,13 +157,14 @@ extra = "Current through a pull-up held low = VDD / R: 3.3 V / 10 kΩ = 0.33 mA.
 [[card]]
 guid = "xy8Q947//J"  # permanent Anki ID: don't edit or copy
 front = "When do you need an external pull-down (or pull-up) instead of the internal one?"
-back = "When the level matters during reset and before firmware runs, e.g. keeping a motor driver or MOSFET gate off at power-up. Internal pulls are off until software enables them."
+back = "Use an external pull when the signal needs a defined level before firmware configures it. Check the pin's reset state so the external resistor dominates any reset pull."
+extra = "This matters for enables, resets, and gates that must stay off during power-up."
 
 [[card]]
 guid = "I8kHFx:@o{"  # permanent Anki ID: don't edit or copy
 front = "5 V on a five-volt tolerant (FT) pin: what conditions apply?"
-back = "The chip must be powered, the pin must not be in analog mode, and the internal pull-up must be off. An FT pin can't drive 5 V: use open-drain with an external pull-up to 5 V."
-extra = "FT pins are marked in the datasheet pin table; not every pin is FT."
+back = "Check the exact pin, mode, and supply conditions in the datasheet. Keep the internal pulls disabled above their rated level, and do not feed 5 V into an active analog path."
+extra = "An FT input rating does not make push-pull output 5 V. Verify open-drain tolerance for the pin and power sequencing before using a 5 V pull-up. See ST AN4899."
 priority = 3
 
 [[card]]
@@ -203,9 +206,10 @@ extra = "CubeMX enables it in HAL_MspInit()."
 
 [[card]]
 guid = "mL{cDK[/%="  # permanent Anki ID: don't edit or copy
-front = "How do you get an interrupt on any change of an STM32 pin, and how does the handler know which edge it was?"
-back = "Enable both the rising (RTSR1) and falling (FTSR1) trigger for its EXTI line. Read the pin (IDR) in the handler to see the new level."
+front = "How do you request EXTI interrupts on both edges, and what can IDR tell you?"
+back = "Enable both triggers in RTSR1 and FTSR1. IDR shows the current level, which may no longer match the edge that set the pending flag."
 priority = 3
+extra = "To distinguish closely spaced edges, use a suitable timer input-capture configuration. See STM32L412 reference manual RM0394."
 
 [[card]]
 guid = "lbYAPX5#}8"  # permanent Anki ID: don't edit or copy

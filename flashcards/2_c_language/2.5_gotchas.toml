@@ -40,8 +40,8 @@ tags = ["c", "gotchas", "mod02"]
 
 [[card]]
 guid = "gAQw+6JBC("  # permanent Anki ID: don't edit or copy
-front = "What's wrong with returning `&local` from a function?"
-back = "The local lived in the function's stack frame, which is gone after return. The pointer dangles: undefined behaviour."
+front = "What's wrong with returning `&local` when `local` has automatic storage?"
+back = "The object's lifetime ends when the function returns. The returned pointer cannot be used to access it."
 tags = ["c", "gotchas", "mod02"]
 
 [[card]]
@@ -68,15 +68,16 @@ tags = ["c", "gotchas", "mod02"]
 [[card]]
 guid = "K.,L~2clR["  # permanent Anki ID: don't edit or copy
 front = "`sizeof(arr)` inside a function that takes `char arr[]`?"
-back = "The size of a POINTER (4 on STM32, 8 on a 64-bit PC). Arrays decay to pointers when passed, so pass the length separately."
+back = "The size of a pointer. A parameter declared `char arr[]` is adjusted to `char *arr`; the function needs the array length separately."
 tags = ["c", "gotchas", "mod02"]
 
 [[card]]
 guid = "u.e*BeQ+/D"  # permanent Anki ID: don't edit or copy
 front = "`sprintf` vs `snprintf`?"
-back = "`snprintf(buf, sizeof(buf), ...)` never writes past the buffer and always terminates. `sprintf` can overflow."
+back = "`snprintf(buf, capacity, ...)` limits output to `capacity` bytes including the terminator. With a valid buffer and positive capacity it terminates the output. `sprintf` takes no capacity."
 priority = 1
 tags = ["c", "gotchas", "mod02"]
+extra = "Check the return: negative signals an error; a nonnegative count at least as large as capacity signals truncation."
 
 [[card]]
 guid = "J#d2R_y?,$"  # permanent Anki ID: don't edit or copy
@@ -118,9 +119,9 @@ tags = ["c", "gotchas", "mod02"]
 
 [[card]]
 guid = "IQ2LhC&Hu$"  # permanent Anki ID: don't edit or copy
-front = "Convert a 12-bit ADC reading to millivolts without floats"
-back = "`uint32_t mv = (uint32_t)raw * 3300 / 4095;`"
-extra = "Widen BEFORE multiplying. This product fits in the STM32's 32-bit int anyway, but it overflows a 16-bit int, and bigger scale factors overflow 32 bits too."
+front = "Estimate millivolts from a 12-bit STM32 ADC using integer arithmetic and a 3300 mV reference"
+back = "`uint32_t mv = ((uint32_t)raw * 3300U) / 4096U;`"
+extra = "The ideal ADC step is Vref / 4096. Widen before multiplying, and make sure the product fits. ST AN2834, ideal transfer plot."
 priority = 1
 tags = ["c", "gotchas", "mod02"]
 
@@ -133,7 +134,7 @@ tags = ["c", "gotchas", "mod02"]
 
 [[card]]
 guid = "utWWFLrvsw"  # permanent Anki ID: don't edit or copy
-front = "`struct { uint8_t a; uint32_t b; uint8_t c; }` sizeof = ?"
+front = "Under the STM32 Arm ABI, `struct { uint8_t a; uint32_t b; uint8_t c; }` sizeof = ?"
 back = "12: 1 + 3 padding + 4 + 1 + 3 padding"
 extra = "Order members largest-first to cut padding: 8 bytes."
 tags = ["c", "gotchas", "mod02"]
@@ -141,14 +142,14 @@ tags = ["c", "gotchas", "mod02"]
 [[card]]
 guid = "fI*)<-}#]["  # permanent Anki ID: don't edit or copy
 front = "What does `__attribute__((packed))` do, and the risk?"
-back = "Removes struct padding (matches wire formats byte for byte). Risk: unaligned access is slow, and can fault on some cores."
+back = "GCC minimizes member alignment and padding. Packed fields can be unaligned. A packed struct also does not establish byte order, so decode wire formats explicitly."
 tags = ["c", "gotchas", "mod02"]
 
 [[card]]
 guid = "LLSEOeQ<;,"  # permanent Anki ID: don't edit or copy
 front = "Little-endian means?"
 back = "The LEAST significant byte is stored at the lowest address. `0x11223344` is stored as `44 33 22 11`."
-extra = "x86 and ARM Cortex-M are little-endian."
+extra = "x86 and the STM32L412 use little-endian data."
 tags = ["c", "gotchas", "mod02"]
 
 [[card]]
@@ -161,7 +162,7 @@ tags = ["c", "gotchas", "mod02"]
 [[card]]
 guid = "QdF*67!6lA"  # permanent Anki ID: don't edit or copy
 front = "Union"
-back = "All members share the same memory. Its size is the size of its largest member."
+back = "Members overlap in storage. The union is large enough for its largest member and can include trailing padding to satisfy alignment."
 tags = ["c", "gotchas", "mod02"]
 
 [[card]]
@@ -172,7 +173,7 @@ tags = ["c", "gotchas", "mod02"]
 
 [[card]]
 guid = "mZ|]/W$1q_"  # permanent Anki ID: don't edit or copy
-front = "Why does a ring buffer between an ISR and main need no lock?"
-back = "Only the ISR writes `head` and only main writes `tail`, so each index has a single writer. Both still need `volatile`."
-extra = "This holds for one producer and one consumer, with an index that updates atomically."
+front = "What must an ISR-to-main single-producer/single-consumer ring buffer preserve to work without a lock?"
+back = "Each index has one writer and must be accessed atomically. The producer publishes head only after storing data, and the consumer releases tail only after reading it."
+extra = "Use acquire/release atomics when supported, or a target-appropriate critical section. `volatile` alone does not order the buffer data."
 tags = ["c", "gotchas", "mod02"]
