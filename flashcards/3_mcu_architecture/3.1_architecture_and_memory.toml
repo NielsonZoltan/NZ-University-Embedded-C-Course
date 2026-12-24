@@ -153,3 +153,8 @@ guid = "yqKsTm_ELr"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "Map file"
 back = "A linker output listing where every function and variable ended up, and how big each is. Use it to find what's eating flash or RAM."
+
+[[card]]
+front = "Why use a fixed-size pool allocator instead of `malloc` at runtime?"
+back = "Allocate and free are O(1) and it can't fragment; the pool size is fixed at compile time, so 'pool empty' is a known, testable condition."
+tags = ["memory", "dsa"]

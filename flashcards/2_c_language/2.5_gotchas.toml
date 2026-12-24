@@ -177,3 +177,18 @@ front = "What must an ISR-to-main single-producer/single-consumer ring buffer pr
 back = "Each index has one writer and must be accessed atomically. The producer publishes head only after storing data, and the consumer releases tail only after reading it."
 extra = "Use acquire/release atomics when supported, or a target-appropriate critical section. `volatile` alone does not order the buffer data."
 tags = ["c", "gotchas", "mod02"]
+
+[[card]]
+front = "Binary search: why `mid = lo + (hi - lo) / 2` instead of `(lo + hi) / 2`?"
+back = "`lo + hi` can overflow for large indexes; `lo + (hi - lo) / 2` can't."
+tags = ["c", "gotchas", "dsa"]
+
+[[card]]
+front = "`handlers[cmd]()` where `cmd` is a byte from the UART: what's missing?"
+back = "A range check (`if (cmd < CMD_COUNT)`). Without it a bad byte reads past the table and jumps to a garbage address."
+tags = ["c", "gotchas", "dsa"]
+
+[[card]]
+front = "Why does firmware avoid recursion?"
+back = "Each call uses stack, the MCU stack is small with no guard, and depth that depends on input can overflow silently. MISRA C forbids it; use a loop (with an explicit fixed stack if needed)."
+tags = ["c", "gotchas", "dsa"]
