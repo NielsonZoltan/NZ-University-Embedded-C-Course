@@ -144,6 +144,16 @@ front = "Where are the stack and heap sizes set in an STM32 project?"
 back = "In the linker script (`_Min_Stack_Size`, `_Min_Heap_Size` in CubeIDE projects)."
 
 [[card]]
+front = "`float x; y = sin(x) * 2.0;` is slow on a Cortex-M4F. Why?"
+back = "`sin` and `2.0` are double. The M4F's FPU is single precision, so double maths runs in software. Use `sinf(x) * 2.0f`; `-Wdouble-promotion` catches it."
+tags = ["fpu", "stdlib"]
+
+[[card]]
+front = "On bare metal, what stops the heap growing into the stack?"
+back = "Only `_sbrk`. CubeIDE's version refuses to pass `_estack - _Min_Stack_Size`, so `malloc` returns NULL: check it. Many projects avoid `malloc` after startup."
+tags = ["memory", "stdlib"]
+
+[[card]]
 guid = "G2UCTJ(P?u"  # permanent Anki ID: don't edit or copy
 front = "Linker script: what do MEMORY and SECTIONS do?"
 back = "MEMORY: names the regions and their addresses and sizes (FLASH, RAM). SECTIONS: says which sections (.text, .data...) go into which region."

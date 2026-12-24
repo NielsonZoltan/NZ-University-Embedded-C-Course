@@ -55,3 +55,13 @@ guid = "Q%BYE_5eAk"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "What does a Makefile (or CMake) do?"
 back = "Describes how to build the project and rebuilds only the files that changed. STM32CubeIDE generates makefiles for you."
+
+[[card]]
+front = "`printf(\"%.2f\", v)` prints nothing on the STM32. First thing to check?"
+back = "newlib-nano leaves float formatting out by default. Link with `-u _printf_float` (CubeIDE: *Use float with printf from newlib-nano*)."
+tags = ["stdlib", "newlib"]
+
+[[card]]
+front = "Bare-metal `printf`: how do the characters reach the UART?"
+back = "newlib's stdio calls `_write()` (CubeIDE's `syscalls.c` passes each byte to a weak `__io_putchar`). You implement one of them to send on the UART."
+tags = ["stdlib", "newlib", "mod03"]
