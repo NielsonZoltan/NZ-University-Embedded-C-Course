@@ -11,8 +11,7 @@ Splitting and converting text, e.g. commands from a UART, safely with bounds che
 Text from a UART or network is untrusted. Parsing it safely means bounding every copy, rejecting overlong lines, checking every number conversion, and never assuming the terminator is there.
 
 ## In our designs
-- Collect a line into a fixed buffer from a ring buffer, stop at `
-` or when full (then discard to the next newline), tokenise in place, convert numbers with `strtol` and check `end` and `errno`.
+- Collect a line into a fixed buffer from a ring buffer, stop at `\n` or when full (then discard to the next newline), tokenise in place, convert numbers with `strtol` and check `end` and `errno`.
 - Test the parser on a PC with bad input: empty lines, overlong lines, `0x` with no digits, negative numbers.
 
 ## Related
