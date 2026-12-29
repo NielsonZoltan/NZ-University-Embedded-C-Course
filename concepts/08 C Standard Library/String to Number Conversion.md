@@ -1,7 +1,6 @@
 ---
 tags: [concept, c-library, group-memory-and-strings]
-status: stub
-gen: 04858a589f3b
+status: seed
 ---
 # String to Number Conversion
 
@@ -9,10 +8,11 @@ gen: 04858a589f3b
 strtol and strtoul report errors and where parsing stopped; atoi reports nothing.
 
 ## Why it matters
-
+`atoi("abc")` returns 0, the same as `atoi("0")`, and overflow is undefined behaviour, so bad input goes unnoticed. `strtol`/`strtoul` give an end pointer (did anything parse? was there trailing junk?) and set `errno = ERANGE` on overflow.
 
 ## In our designs
-
+- For UART commands: `errno = 0; long v = strtol(arg, &end, 0); if (end == arg || *end != '\0' || errno == ERANGE) reject;`. Base 0 also accepts `0x1F` and `017`.
+- `strtoul` accepts a leading minus sign and negates the value, so check for it if negatives are invalid.
 
 ## Related
 - [[strtol()]]
@@ -20,10 +20,11 @@ strtol and strtoul report errors and where parsing stopped; atoi reports nothing
 - [[C Standard Library - Index]]
 
 ## Check yourself
-- 
+- How do you tell "0" from "junk" with `strtol`?
+- What does base 0 accept that base 10 doesn't?
 
 ## My notes
 
 
 ## Sources
--
+- `strtol` family: ISO/IEC 9899:2011 (C11) 7.22.1.4; `atoi` (behaviour on unrepresentable value undefined): 7.22.1.2.

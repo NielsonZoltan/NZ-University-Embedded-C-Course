@@ -1,7 +1,6 @@
 ---
 tags: [concept, c-library, group-formatted-i-o]
-status: stub
-gen: f7b3a6f76478
+status: seed
 ---
 # snprintf Safety
 
@@ -9,10 +8,11 @@ gen: f7b3a6f76478
 snprintf takes the buffer size and never writes past it; sprintf can overflow.
 
 ## Why it matters
-
+`snprintf(buf, size, ...)` writes at most `size - 1` characters plus a `'\0'`, and returns the length it *would* have written, so `ret >= size` means truncation. `sprintf` has no size and overflows on long input.
 
 ## In our designs
-
+- The course examples format with `snprintf(msg, sizeof(msg), ...)` and then send with `HAL_UART_Transmit` (Modules 5 and 6).
+- Use the return value for the transmit length, clamped to the buffer: `n = snprintf(...); if (n >= sizeof msg) n = sizeof msg - 1;`.
 
 ## Related
 - [[snprintf()]]
@@ -20,10 +20,12 @@ snprintf takes the buffer size and never writes past it; sprintf can overflow.
 - [[C Standard Library - Index]]
 
 ## Check yourself
-- 
+- `snprintf(b, 8, "%s", "overflowing")` returns what, and what is in `b`?
+- Why is `sizeof(msg)` safe here but not inside a helper that takes `char *msg`?
 
 ## My notes
 
 
 ## Sources
--
+- `snprintf`: ISO/IEC 9899:2011 (C11) 7.21.6.5 (return value paragraph 3); `sprintf`: 7.21.6.6.
+- Module 5 examples `05_spi_i2c/examples/*.c`.

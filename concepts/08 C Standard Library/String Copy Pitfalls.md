@@ -1,7 +1,6 @@
 ---
 tags: [concept, c-library, group-memory-and-strings]
-status: stub
-gen: b4da8d37f4c5
+status: seed
 ---
 # String Copy Pitfalls
 
@@ -9,10 +8,11 @@ gen: b4da8d37f4c5
 strcpy has no bounds check, and strncpy may not add a '\0'. Use snprintf or a bounded copy.
 
 ## Why it matters
-
+`strcpy` writes until the source's `'\0'`, however big the destination is: a buffer overflow waiting for a long input. `strncpy` stops at n bytes but then leaves the result without a terminator, and pads with zeros otherwise.
 
 ## In our designs
-
+- Copy with `snprintf(dst, sizeof dst, "%s", src)`, which always terminates and truncates safely, or check the length first and use `memcpy`.
+- Watch for `sizeof` on a pointer parameter: inside a function, `sizeof dst` is 4 on the STM32, not the buffer size. Pass the size in.
 
 ## Related
 - [[strcpy()]]
@@ -20,10 +20,11 @@ strcpy has no bounds check, and strncpy may not add a '\0'. Use snprintf or a bo
 - [[C Standard Library - Index]]
 
 ## Check yourself
-- 
+- After `char d[4]; strncpy(d, "hello", sizeof d);`, is `d` a valid string?
+- Why is `sizeof(dst)` wrong inside `void copy(char *dst, const char *src)`?
 
 ## My notes
 
 
 ## Sources
--
+- `strcpy`: ISO/IEC 9899:2011 (C11) 7.24.2.3; `strncpy` (no terminator when n is reached, zero padding): 7.24.2.4.
