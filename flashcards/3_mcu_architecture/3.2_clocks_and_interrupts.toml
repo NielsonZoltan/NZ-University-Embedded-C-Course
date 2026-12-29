@@ -81,6 +81,11 @@ front = "Why not call `HAL_Delay()` inside an ISR?"
 back = "It waits for the HAL tick to advance. If the tick interrupt cannot preempt your current ISR, the delay can hang."
 
 [[card]]
+front = "Why not call `printf` or `malloc` from an ISR?"
+back = "They aren't reentrant: if the ISR interrupts the main loop in the middle of the same call, shared state (buffers, heap lists, locks) gets corrupted or deadlocks. Set a flag or queue the data; print from the main loop."
+tags = ["mod04", "stdlib"]
+
+[[card]]
 guid = "p*o1MzE?K<"  # permanent Anki ID: don't edit or copy
 front = "Critical section on Cortex-M"
 back = "Save the previous mask, disable configurable interrupts, do the short operation, then restore the mask.\n`uint32_t mask = __get_PRIMASK();`\n`__disable_irq();`\n`/* access shared data */`\n`__set_PRIMASK(mask);`"

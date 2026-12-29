@@ -80,6 +80,40 @@ tags = ["c", "gotchas", "mod02"]
 extra = "Check the return: negative signals an error; a nonnegative count at least as large as capacity signals truncation."
 
 [[card]]
+front = "`memcpy(buf, buf + 1, n)`: what's wrong, and what do you use instead?"
+back = "The areas overlap, and `memcpy` with overlap is undefined (it may copy in any order). Use `memmove`, which handles overlap."
+extra = "Classic case: dropping a parsed command from the front of a receive buffer."
+priority = 1
+tags = ["c", "gotchas", "stdlib"]
+
+[[card]]
+front = "After `char d[4]; strncpy(d, \"hello\", sizeof d);` is `d` a valid string?"
+back = "No. `strncpy` stopped at 4 bytes and wrote no `'\\0'`. Use `snprintf(d, sizeof d, \"%s\", src)`, which always terminates."
+tags = ["c", "gotchas", "stdlib"]
+
+[[card]]
+front = "`atoi(s)` vs `strtol(s, &end, 10)` for parsing a UART command?"
+back = "`atoi` returns 0 for junk (same as \"0\") and overflow is undefined. `strtol` gives `end` (did anything parse? trailing junk?) and sets `errno = ERANGE` on overflow."
+extra = "Pattern: errno = 0; v = strtol(arg, &end, 0); reject if end == arg, *end != '\\0' or errno == ERANGE."
+tags = ["c", "gotchas", "stdlib"]
+
+[[card]]
+front = "Why is `printf(rx_buf)` dangerous?"
+back = "The received text is used as the format. `%x`/`%s` in it make printf read arguments that were never passed (leaks or crashes). Write `printf(\"%s\", rx_buf)`."
+tags = ["c", "gotchas", "stdlib"]
+
+[[card]]
+front = "What happens to `assert(init() == 0)` in a build with `NDEBUG` defined?"
+back = "The whole assert disappears, so `init()` is never called. Never put side effects inside `assert`."
+tags = ["c", "gotchas", "stdlib"]
+
+[[card]]
+front = "Why cast in `isdigit((unsigned char)c)`?"
+back = "The ctype functions need `EOF` or an `unsigned char` value. A plain `char` above 0x7F is negative where `char` is signed (most PCs), which is undefined."
+extra = "ARM GCC's `char` is unsigned, so the bug shows up only when the same parser runs in a PC test."
+tags = ["c", "gotchas", "stdlib"]
+
+[[card]]
 guid = "J#d2R_y?,$"  # permanent Anki ID: don't edit or copy
 front = "Why doesn't `if (cmd == \"LED ON\")` work?"
 back = "`==` compares the ADDRESSES of the two strings, not their contents. Use `strcmp(cmd, \"LED ON\") == 0`."
