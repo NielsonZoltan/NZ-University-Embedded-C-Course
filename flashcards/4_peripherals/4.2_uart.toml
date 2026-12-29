@@ -57,3 +57,9 @@ guid = "F$`tQ~SwsC"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "RS-232 vs TTL UART"
 back = "Same protocol, different voltages. RS-232 uses ±3 to ±15 V, inverted. Connecting it directly to an MCU pin can kill the pin; it needs a transceiver (e.g. MAX3232)."
+
+[[card]]
+front = "A packet uses a plain byte-sum checksum. Which error does it always miss?"
+back = "Bytes in the wrong order (a swap leaves the sum unchanged). Fletcher or a CRC catches it."
+extra = "For anything that crosses a wire or must survive a power loss, use a CRC (the L412 has a hardware CRC unit)."
+tags = ["comms", "dsa"]

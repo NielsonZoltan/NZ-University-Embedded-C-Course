@@ -59,3 +59,8 @@ guid = "uix1cv(2zM"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "ADC sample time: when do you increase it?"
 back = "When the source has high impedance (e.g. a big divider). The sampling capacitor needs time to charge."
+
+[[card]]
+front = "A fan switched at one temperature threshold turns on and off rapidly. Fix?"
+back = "Hysteresis: turn on above a higher threshold and off below a lower one, with the gap wider than the measurement noise."
+tags = ["mod06", "dsa"]

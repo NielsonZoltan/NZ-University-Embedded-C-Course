@@ -202,3 +202,9 @@ guid = "dkU4{f{azA"  # permanent Anki ID: don't edit or copy
 front = "`!0x01` vs `~0x01`?"
 back = "`!0x01` = 0 (logical NOT: non-zero becomes 0).\n`~0x01` flips every bit: `0xFE` in a byte."
 extra = "`~` on a uint8_t promotes to int first: it's really `0xFFFFFFFE`. Cast back to uint8_t."
+
+[[card]]
+front = "What does `x & (x - 1)` do, and what does `(x & (x - 1)) == 0` test?"
+back = "It clears the lowest set bit. The test is true when x has at most one bit set: a power of two (or 0)."
+extra = "Power-of-two sizes let `i % size` become `i & (size - 1)`."
+tags = ["c", "operators", "dsa"]
