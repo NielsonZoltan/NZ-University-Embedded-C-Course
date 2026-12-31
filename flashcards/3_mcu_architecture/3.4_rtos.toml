@@ -1,0 +1,84 @@
+deck = "3 MCU Architecture::3.4 RTOS"
+description = "FreeRTOS on Cortex-M: tasks, scheduling, synchronisation and interrupt rules."
+priority = 2  # default for this file: 1 know cold, 2 understand, 3 reference
+
+[[card]]
+priority = 1
+front = "FreeRTOS task priority vs NVIC priority: which way round is 'more urgent'?"
+back = "FreeRTOS tasks: higher number = higher priority (0 is idle). NVIC: lower number = more urgent (0 is the most urgent)."
+
+[[card]]
+priority = 1
+front = "The four FreeRTOS task states"
+back = "Running, Ready (waiting for the CPU), Blocked (waiting for an event or timeout), Suspended (waits until explicitly resumed)."
+
+[[card]]
+front = "In a task, why use vTaskDelay() instead of HAL_Delay()?"
+back = "vTaskDelay blocks the task, so lower-priority tasks and the idle task run. HAL_Delay spins on the tick count and holds the CPU."
+
+[[card]]
+front = "What must a FreeRTOS task function never do, and how does a task end properly?"
+back = "Never return. It loops forever, or calls vTaskDelete(NULL) to end itself."
+
+[[card]]
+priority = 1
+front = "Calling the RTOS from an ISR: which API, and what do you do with the 'woken' flag?"
+back = "Use the FromISR versions (they never block). Pass &woken, then call portYIELD_FROM_ISR(woken) so a woken higher-priority task runs right after the ISR."
+
+[[card]]
+front = "configMAX_SYSCALL_INTERRUPT_PRIORITY: which interrupts may call FreeRTOS functions?"
+back = "Only those at that priority or less urgent (numerically equal or higher on the NVIC). More urgent ones are never masked by the kernel but must not call the API."
+extra = "The Cortex-M port masks with BASEPRI. CubeMX default library value is 5 with 4 priority bits: ISRs at 0-4 can't use the API."
+
+[[card]]
+front = "Mutex vs binary semaphore?"
+back = "A mutex has an owner and does priority inheritance: use it to protect a shared resource. A binary semaphore has no owner and can be given from an ISR: use it to signal an event."
+
+[[card]]
+front = "Priority inversion, and what bounds it?"
+back = "A high task waits for a mutex held by a low task, which a medium task keeps preempting, so the high task waits on the medium one. Priority inheritance raises the holder to the waiter's priority, bounding the wait."
+extra = "The 1997 Mars Pathfinder resets were caused by this."
+
+[[card]]
+front = "Why can a binary semaphore lose events?"
+back = "Its count can't go above 1: two gives before the task takes leave one pending event. Use a counting semaphore or counting task notification instead."
+
+[[card]]
+front = "Task notification: advantage and limit compared with a semaphore?"
+back = "Built into each task: faster and uses no extra object or RAM. But it targets one known task, which is the only receiver."
+
+[[card]]
+front = "A queue item is passed by value or by reference?"
+back = "By value: xQueueSend copies the item in, xQueueReceive copies it out. For large buffers, queue a pointer and be clear who owns the buffer."
+
+[[card]]
+front = "xTaskCreate stack depth: units on Cortex-M?"
+back = "Words (StackType_t, 4 bytes), not bytes. CMSIS-RTOS2's stack_size is in bytes."
+
+[[card]]
+front = "How do you size a task stack?"
+back = "Run the worst case, read uxTaskGetStackHighWaterMark(), then add margin. Turn on configCHECK_FOR_STACK_OVERFLOW during development."
+
+[[card]]
+front = "Why can vTaskDelay(1) give almost no delay?"
+back = "Delays count whole ticks: the next tick may come just after the call. For a fixed-rate loop use xTaskDelayUntil()."
+
+[[card]]
+front = "Rate-monotonic scheduling: the rule and the bound for many tasks?"
+back = "Shorter period gets higher priority. Guaranteed schedulable if total CPU use is at most n(2^(1/n) - 1), about 69% (ln 2) for many tasks."
+extra = "About 83% for 2 tasks, 78% for 3. Sufficient, not necessary."
+
+[[card]]
+priority = 3
+front = "FreeRTOS heap_1 / heap_4 / heap_5"
+back = "heap_1: allocate only, never free. heap_4: first fit, merges free blocks (general default). heap_5: heap_4 across several RAM regions."
+
+[[card]]
+priority = 3
+front = "Which three Cortex-M exceptions does the FreeRTOS port use?"
+back = "SysTick for the tick, PendSV for context switches (lowest priority), SVC to start the first task."
+
+[[card]]
+priority = 3
+front = "Why doesn't default FreeRTOS tickless idle reach Stop mode on an STM32L4?"
+back = "It reprograms SysTick and uses WFI (Sleep mode). SysTick stops in Stop modes, so deeper sleep needs your own implementation using an LPTIM."
