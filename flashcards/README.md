@@ -29,6 +29,7 @@ introduces new cards in this order when you study the top-level **NZ Embedded C*
 | 3.1 | Architecture and Memory | 2.3 |
 | 3.2 | Clocks and Interrupts | 3.1 |
 | 3.3 | Debugging | 3.1, 2.6 |
+| 3.4 | RTOS | 3.2 |
 | 4.1-4.5 | GPIO, UART, Timers, SPI/I2C, ADC/DAC | section 3, plus 1.3 for the electrical cards |
 | 4.6 | DMA | 3.2 and the peripherals it feeds |
 | 5.1 | Components | 1.3 |
